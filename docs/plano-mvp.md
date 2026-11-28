@@ -683,17 +683,17 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 ### 28/11/2026 — Etapa 0 concluída
 
 - Marca definida: **Futuro Servidor**; configuração em `lib/brand.ts` e brandbook em `docs/marca.md`.
-- Repositório Git inicializado com dois commits (protótipo + fundação).
+- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor) com quatro commits.
 - Estrutura de rotas: públicas, autenticação, área do aluno e health check.
 - Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno).
 - Quatro migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas e grants mínimos.
 - RLS ativa nas 14 tabelas; lint de schema sem erros; advisors de performance limpos.
 - Smoke test de RLS: catálogo público `200` para `anon`; dados sensíveis `401`.
 - `lib/database.types.ts` gerado.
-- Projeto Vercel **trilha** criado em `gru1` (nome interno), sem deploy.
-- CI com lint, typecheck e build.
+- Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
+- CI no GitHub Actions: lint, typecheck e build passando.
 - `.env.local` local preenchido e ignorado pelo Git.
 
-**Pendências da Etapa 0:** conectar um repositório GitHub ao Vercel e configurar as variáveis de ambiente de produção. Isso não bloqueia a Etapa 1.
+**Pendências da Etapa 0:** adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel e configurar o domínio definitivo. Não bloqueia o início da Etapa 1.
 
 **Próxima etapa:** autenticação com Supabase, middleware, seed do catálogo e integração da home ao banco.
