@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
 import { brand } from '@/lib/brand'
 
@@ -49,6 +50,13 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
           boxShadow: '0 24px 80px rgba(0, 0, 0, 0.35)',
         }}
       >
+        <Image
+          src="/brand/logo-dark.svg"
+          alt="Futuro Servidor — Escola de Concursos"
+          width={276}
+          height={50}
+          style={{ display: 'block', marginBottom: 24 }}
+        />
         <span
           style={{
             color: '#8fa9cc',

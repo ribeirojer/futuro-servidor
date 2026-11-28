@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Futuro Servidor">
+  
+  <rect width="32" height="32" rx="8.5" fill="#0F172A"/>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  <path d="M9 8.2 C9 7.6 9.4 7.2 10 7.2 H16.8 C17.4 7.2 17.8 7.6 17.8 8.2 V9.4 C17.8 10 17.4 10.4 16.8 10.4 H11.8 V14 H15.8 C16.4 14 16.8 14.4 16.8 15 V16.2 C16.8 16.8 16.4 17.2 15.8 17.2 H11.8 V23.8 C11.8 24.4 11.4 24.8 10.8 24.8 H9.6 C9 24.8 8.6 24.4 8.6 23.8 V8.2 Z" fill="#F8FAFC"/>
+  <path d="M26.2 11.2 C26.2 8.4 24.6 7.2 22.6 7.2 C20.6 7.2 19.2 8.4 19.2 10.4 C19.2 12.4 20.4 13.4 22.4 14 C24.6 14.6 26.2 15.8 26.2 18.2 C26.2 21.2 24.6 24.8 22.6 24.8 C20.6 24.8 19.2 22.8 19.2 20.8" fill="none" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="27.4" cy="24.8" r="1.8" fill="#F97316"/>
+</svg>

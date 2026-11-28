@@ -154,8 +154,26 @@ Para o modo leitura, usar `#f5f7fb` como fundo e `#1e293b` como texto. Se quiser
 
 ### 9.3 Símbolo
 
-- Monograma **FS** ou wordmark “futuro servidor.” com o ponto laranja.
-- A ideia visual é um **caminho/portal**: a passagem do estudo para a posse.
+O monograma é **FS.** — o **F** sólido, o **S** desenhado como um traço contínuo e o **ponto laranja**. O ponto é o mesmo do wordmark: fecha a frase e marca o começo da posse. O S contínuo sugere o caminho; o F, a estrutura.
+
+| Arquivo | Uso |
+|---|---|
+| `public/brand/monogram.svg` | Ícone principal, fundo azul |
+| `public/brand/monogram-dark.svg` | Ícone para fundos escuros |
+| `public/brand/mark.svg` | Marca transparente para containers coloridos |
+| `public/brand/logo.svg` | Lockup horizontal para fundos claros |
+| `public/brand/logo-dark.svg` | Lockup horizontal para fundos escuros |
+| `public/brand/og.png` | Imagem padrão de compartilhamento (1200×630) |
+| `public/icon.svg`, `public/icon-*.png`, `public/apple-icon.png` | Favicons |
+
+Os arquivos `logo.svg` e `logo-dark.svg` têm o wordmark em curvas; não dependem da fonte instalada.
+
+Regras:
+
+- Área de respiro mínima: 1/4 da largura do ícone.
+- Tamanho mínimo do monograma: 24 px (16 px apenas em favicon).
+- Não mover o ponto, não inclinar, não aplicar contorno, não usar sobre foto sem overlay.
+- O wordmark é sempre lowercase, com o ponto laranja.
 - Evitar clichês: capelo, martelo de juiz, balança, coluna grega, bandeira, terno.
 
 ### 9.4 Sistema gráfico
@@ -187,7 +205,7 @@ Usar com moderação. A linha é um detalhe, não o logo.
 
 ### 10.1 App e site
 
-- Wordmark na sidebar: **futuro servidor.** + descritor **ESCOLA DE CONCURSOS**.
+- Sidebar: monograma **FS.** (`public/brand/monogram.svg`) + wordmark **futuro servidor.** + descritor **ESCOLA DE CONCURSOS**.
 - Título do site: **Futuro Servidor — Preparação para Concursos Públicos**.
 - Home: promessa clara + catálogo + prova social + CTA para o pacote.
 - Checkout: “Sua aprovação mais perto” no topo; “A aprovação é o começo.” em campanhas e no pós-compra.
@@ -241,6 +259,6 @@ Usar com moderação. A linha é um detalhe, não o logo.
 
 1. Registro do domínio e dos handles.
 2. Busca e registro no INPI.
-3. Logo e monograma definitivos.
+3. Validar o logo e o monograma com o público e refinar.
 4. Teste de nome com o público.
 5. Aplicação da identidade nas páginas legais e e-mails.

@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Image from 'next/image'
 import { Award, BookOpen, Bookmark, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Download, FileText, Home, ListChecks, Maximize, Menu, MessageSquare, Moon, MoreHorizontal, Pause, Play, Plus, Search, Settings2, ShieldCheck, Sun, Target, Video, Volume2, X } from 'lucide-react'
 import { CatalogPage } from '@/components/catalog-page'
 import { brand } from '@/lib/brand'
@@ -42,7 +43,7 @@ export default function Page() {
 
   return <div className={`app-shell ${light ? 'light-mode' : ''}`}>
     <aside className={`sidebar ${sidebarOpen ? '' : 'sidebar-collapsed'} ${mobileMenu ? 'mobile-open' : ''}`}>
-      <div className="brand"><div className="brand-mark"><BookOpen size={18} /></div>{sidebarOpen && <div><strong>{brand.wordmark}<span>.</span></strong><small>{brand.descriptor.toUpperCase()}</small></div>}<button className="icon-button sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Recolher menu"><ChevronLeft size={16} /></button></div>
+      <div className="brand"><div className="brand-mark"><Image src="/brand/monogram.svg" alt="" width={31} height={31} priority /></div>{sidebarOpen && <div><strong>{brand.wordmark}<span>.</span></strong><small>{brand.descriptor.toUpperCase()}</small></div>}<button className="icon-button sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Recolher menu"><ChevronLeft size={16} /></button></div>
       {sidebarOpen && <div className="exam-switch"><div className="exam-icon"><ShieldCheck size={18} /></div><div><span>MEU CONCURSO</span><strong>Tribunal de Justiça — SP</strong><small>Escrevente técnico judiciário</small></div><ChevronDown size={15} /></div>}
       <div className="nav-label">{sidebarOpen && 'ESTUDAR'}</div>
       <nav className="main-nav" aria-label="Navegação principal">{navItems.map(item => <button key={item.id} onClick={() => { setView(item.id); setMobileMenu(false) }} className={`nav-item ${view === item.id ? 'active' : ''}`} title={!sidebarOpen ? item.label : undefined}><item.icon size={18} /><span>{sidebarOpen && item.label}</span>{item.id === 'sala' && sidebarOpen && <span className="nav-dot" />}</button>)}</nav>

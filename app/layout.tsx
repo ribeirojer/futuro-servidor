@@ -18,6 +18,20 @@ export const metadata: Metadata = {
     title: `${brand.name} — Preparação para Concursos Públicos`,
     description: brand.description,
     url: brand.url,
+    images: [
+      {
+        url: '/brand/og.png',
+        width: 1200,
+        height: 630,
+        alt: `${brand.name} — ${brand.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${brand.name} — Preparação para Concursos Públicos`,
+    description: brand.description,
+    images: ['/brand/og.png'],
   },
   icons: {
     icon: [
