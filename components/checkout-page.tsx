@@ -60,7 +60,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
 
   async function copyPix() {
     try {
-      await navigator.clipboard.writeText('00020126580014BR.GOV.BCB.PIX0136trilha.checkout.demo.2026.0001')
+      await navigator.clipboard.writeText('00020126580014BR.GOV.BCB.PIX0136futuroservidor.checkout.demo.2026.0001')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
@@ -69,7 +69,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
   }
 
   function applyCoupon() {
-    if (coupon.trim().toLocaleUpperCase('pt-BR') === 'TRILHA5') {
+    if (coupon.trim().toLocaleUpperCase('pt-BR') === 'FUTURO5') {
       setCouponApplied(true)
       setCouponMessage('Cupom aplicado: 5% extra de desconto.')
     } else {
@@ -84,7 +84,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
       <span className="checkout-eyebrow">MATRÍCULA CONFIRMADA</span>
       <h1 id="success-title">Sua próxima conquista começa agora.</h1>
       <p>Pagamento aprovado para <strong>{course.title}</strong>. O acesso ao seu pacote já está liberado.</p>
-      <div className="checkout-order"><div><span>NÚMERO DO PEDIDO</span><strong>#TR-{orderNumber}</strong></div><div><span>RESUMO</span><strong>{course.title} · Pix</strong></div><div><span>TOTAL PAGO</span><strong>{money(total)}</strong></div><div><span>ACESSO</span><strong>Imediato · 12 meses</strong></div></div>
+      <div className="checkout-order"><div><span>NÚMERO DO PEDIDO</span><strong>#FS-{orderNumber}</strong></div><div><span>RESUMO</span><strong>{course.title} · Pix</strong></div><div><span>TOTAL PAGO</span><strong>{money(total)}</strong></div><div><span>ACESSO</span><strong>Imediato · 12 meses</strong></div></div>
       <button className="checkout-primary checkout-access" onClick={onAccess}>Acessar Minha Sala de Estudos Agora <ArrowRight size={17}/></button>
       <span className="checkout-receipt"><CheckCircle2 size={14}/> Recibo e instruções de acesso enviados para {email || 'seu e-mail'}</span>
     </section>
@@ -130,7 +130,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
         <div className="checkout-course-thumb"><div className="checkout-thumb-grid"/><div><span>{course.category.toUpperCase()} · PREPARATÓRIO</span><strong>{course.title}</strong></div><span className="checkout-thumb-board">{course.board}</span></div>
         <div className="checkout-course-info"><strong>{course.role}</strong><span><CheckCircle2 size={13}/> Acesso imediato por 12 meses + Atualizações pós-edital</span></div>
         <div className="checkout-coupon"><label htmlFor="checkout-coupon">Cupom de Desconto</label><div><input id="checkout-coupon" placeholder="Digite seu cupom" value={coupon} onChange={event => setCoupon(event.target.value)} disabled={couponApplied}/><button onClick={applyCoupon} disabled={couponApplied}>{couponApplied ? 'Aplicado' : 'Aplicar'}</button></div>{couponMessage && <small className={couponApplied ? 'coupon-success' : 'coupon-error'} role="status">{couponMessage}</small>}</div>
-        <div className="checkout-price-lines"><div><span>Valor original</span><s>{money(original)}</s></div><div><span>Desconto Pix 10%</span><strong>− {money(pixDiscount)}</strong></div>{couponApplied && <div><span>Cupom extra TRILHA5</span><strong>− {money(couponDiscount)}</strong></div>}<div className="checkout-total"><span>Total a pagar</span><strong>{money(total)}</strong></div><small>{method === 'pix' ? 'Preço com desconto Pix aplicado' : 'Até 12x no cartão de crédito'}</small></div>
+        <div className="checkout-price-lines"><div><span>Valor original</span><s>{money(original)}</s></div><div><span>Desconto Pix 10%</span><strong>− {money(pixDiscount)}</strong></div>{couponApplied && <div><span>Cupom extra FUTURO5</span><strong>− {money(couponDiscount)}</strong></div>}<div className="checkout-total"><span>Total a pagar</span><strong>{money(total)}</strong></div><small>{method === 'pix' ? 'Preço com desconto Pix aplicado' : 'Até 12x no cartão de crédito'}</small></div>
         <div className="checkout-trust"><span><Zap size={14}/> Acesso Imediato</span><span><ShieldCheck size={14}/> Garantia Incondicional de 7 Dias</span><span><LockKeyhole size={14}/> Pagamento 100% Seguro</span></div>
         <div className="checkout-summary-footer"><Smartphone size={14}/> Acesso pelo computador, tablet ou celular</div>
       </aside>

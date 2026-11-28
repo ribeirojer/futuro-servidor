@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 export function GET() {
   return Response.json({
     status: 'ok',
-    service: 'trilha',
+    service: 'futuro-servidor',
     timestamp: new Date().toISOString(),
   })
 }

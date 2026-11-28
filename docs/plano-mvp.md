@@ -1,15 +1,15 @@
-# Plano do MVP — Trilha
+# Plano do MVP — Futuro Servidor
 
 > **Status:** Etapa 0 concluída em 28/11/2026 · próximas etapas: 1 a 4
-> **Pendências:** marca/domínio, preço/reembolso e calendário de conteúdo
+> **Pendências:** registro do domínio, preço/reembolso e calendário de conteúdo
 > **Base:** protótipo em Next.js 16 + shadcn já presente no repositório
-> **Nome:** "Trilha" é o nome provisório usado no protótipo
+> **Marca:** "Futuro Servidor" · tagline "A aprovação é o começo." · detalhes em [`marca.md`](marca.md)
 
 ---
 
 ## 1. Resumo executivo
 
-A Trilha vai vender pacotes preparatórios para concursos públicos, com aulas em vídeo, materiais de apoio e acompanhamento de progresso. O MVP cobre a jornada completa do aluno:
+O Futuro Servidor vende pacotes preparatórios para concursos públicos, com aulas em vídeo, materiais de apoio e acompanhamento de progresso. O MVP cobre a jornada completa do aluno:
 
 **catálogo → página do pacote → cadastro/login → checkout com Pix ou cartão → liberação automática do acesso → player de vídeo → progresso**
 
@@ -31,7 +31,7 @@ O que **não** entra no MVP: painel administrativo completo, simulados, edital v
 - **Login obrigatório no checkout** — não haverá compra como visitante.
 - **Acesso por 12 meses** a partir da confirmação do pagamento.
 - **Cupom simples** — percentual, um por pedido, sem empilhamento.
-- **Marca provisória** — "Trilha" segue como nome de trabalho, centralizado em configuração para troca fácil.
+- **Marca definida** — "Futuro Servidor", com a tagline "A aprovação é o começo.", centralizada em `lib/brand.ts`.
 - **Conteúdo em produção** — o desenvolvimento usa seed/demo; o lançamento depende do calendário de gravação.
 
 ### Estimativa
@@ -322,7 +322,7 @@ O protótipo atual é ótimo para validar visual, mas precisa de ajustes antes d
 - SMTP customizado no Supabase Auth para e-mails de verificação e reset.
 - API para e-mails transacionais de compra e acesso.
 - Configurar SPF, DKIM e DMARC no domínio.
-- Templates em React Email (ou HTML simples) com a identidade da Trilha.
+- Templates em React Email (ou HTML simples) com a identidade do Futuro Servidor.
 - Começar a aquecer o domínio antes do lançamento.
 
 ### 6.5 Vercel
@@ -581,12 +581,12 @@ O protótipo atual é client-side; essa é uma das principais mudanças estrutur
 | 28/11/2026 | Login obrigatório no checkout | Sem guest checkout; `orders.user_id` sempre presente; redirect pós-login |
 | 28/11/2026 | Acesso por 12 meses | `products.access_days = 365`; `entitlements.expires_at`; tela de renovação |
 | 28/11/2026 | Cupom percentual simples | Tabela `coupons`; validação server-side; sem empilhamento |
-| 28/11/2026 | Marca provisória "Trilha" | Nome centralizado em `lib/brand.ts`; troca não bloqueia código |
+| 28/11/2026 | Marca definida: "Futuro Servidor" | Nome, tagline, domínio e cores centralizados em `lib/brand.ts`; brandbook em `docs/marca.md` |
 | 28/11/2026 | Conteúdo em produção | Seed/demo no desenvolvimento; admin mínimo e calendário de gravação |
 
 ### 12.2 Pendências
 
-1. **Marca, domínio e e-mail** — em avaliação. Não bloqueia a Etapa 0; bloqueia páginas legais finais e lançamento.
+1. **Domínio e e-mail** — marca definida (Futuro Servidor); falta registrar `futuroservidor.com.br`/`.com` e configurar o e-mail. Bloqueia páginas legais finais e lançamento.
 2. **Preço, parcelamento e política de reembolso** — definir antes do checkout.
 3. **CPF** — confirmar exigência do Mercado Pago e armazenar o mínimo, mascarado nos logs.
 4. **Conteúdo** — quantas horas, quantos pacotes e calendário de gravação.
@@ -594,12 +594,12 @@ O protótipo atual é client-side; essa é uma das principais mudanças estrutur
 
 ### 12.3 Configuração de marca
 
-Enquanto a marca não fecha:
+A marca está definida. Estratégia completa em [`marca.md`](marca.md).
 
-- usar "Trilha" como nome de trabalho;
-- centralizar nome, domínio, e-mail remetente, cores e logo em `lib/brand.ts`;
-- não comprar o domínio definitivo ainda;
-- usar `NEXT_PUBLIC_APP_URL` apontando para preview/local;
+- usar "Futuro Servidor" como marca;
+- centralizar nome, tagline, domínio, e-mail remetente, cores e logo em `lib/brand.ts`;
+- registrar `futuroservidor.com.br` e `futuroservidor.com`;
+- usar `NEXT_PUBLIC_APP_URL` apontando para preview/local até o domínio estar ativo;
 - manter Termos e Privacidade com placeholders revisáveis.
 
 ---
@@ -616,7 +616,7 @@ Enquanto a marca não fecha:
 - [ ] Aplicação no Mercado Pago + credenciais de teste e produção.
 - [ ] Segredo de webhook do Mercado Pago.
 - [ ] Conta Resend + domínio verificado (SPF/DKIM/DMARC).
-- [ ] Domínio definitivo (pendente da marca) e DNS.
+- [ ] Domínio definitivo (`futuroservidor.com.br`) e DNS.
 - [ ] Sentry (opcional no início).
 
 ### Conteúdo
@@ -630,7 +630,7 @@ Enquanto a marca não fecha:
 
 - [ ] Preço, parcelamento e política de reembolso definidos.
 - [ ] Regras do cupom definidas (percentual, validade, limite).
-- [ ] Termos e Privacidade revisados com a marca final.
+- [ ] Termos e Privacidade revisados com a marca Futuro Servidor.
 
 ### Variáveis de ambiente previstas
 
@@ -667,13 +667,14 @@ SENTRY_DSN=
 
 A Etapa 0 está concluída. O caminho agora:
 
-1. **Conectar um repositório GitHub ao Vercel** e configurar as variáveis de ambiente de produção.
-2. Executar a **Etapa 1**: autenticação com Supabase, middleware, seed do catálogo e home lendo do banco.
-3. Gravar um **vídeo piloto** de 10–15 minutos com legenda para validar encoding, token e player.
-4. Abrir as contas do Mercado Pago, Cloudflare e Resend, se ainda não estiverem ativas.
-5. Definir preço, parcelamento e política de reembolso antes de implementar o checkout.
+1. **Registrar o domínio** `futuroservidor.com.br` (e `.com`) e reservar os handles da marca.
+2. **Conectar um repositório GitHub ao Vercel** e configurar as variáveis de ambiente de produção.
+3. Executar a **Etapa 1**: autenticação com Supabase, middleware, seed do catálogo e home lendo do banco.
+4. Gravar um **vídeo piloto** de 10–15 minutos com legenda para validar encoding, token e player.
+5. Abrir as contas do Mercado Pago, Cloudflare e Resend, se ainda não estiverem ativas.
+6. Definir preço, parcelamento e política de reembolso antes de implementar o checkout.
 
-Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O lançamento só acontece quando houver biblioteca inicial + marca/domínio + contas aprovadas.
+Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O lançamento só acontece quando houver biblioteca inicial + domínio + contas aprovadas.
 
 ---
 
@@ -681,14 +682,15 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 
 ### 28/11/2026 — Etapa 0 concluída
 
+- Marca definida: **Futuro Servidor**; configuração em `lib/brand.ts` e brandbook em `docs/marca.md`.
 - Repositório Git inicializado com dois commits (protótipo + fundação).
 - Estrutura de rotas: públicas, autenticação, área do aluno e health check.
-- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo).
+- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno).
 - Quatro migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas e grants mínimos.
 - RLS ativa nas 14 tabelas; lint de schema sem erros; advisors de performance limpos.
 - Smoke test de RLS: catálogo público `200` para `anon`; dados sensíveis `401`.
 - `lib/database.types.ts` gerado.
-- Projeto Vercel **trilha** criado em `gru1`, sem deploy.
+- Projeto Vercel **trilha** criado em `gru1` (nome interno), sem deploy.
 - CI com lint, typecheck e build.
 - `.env.local` local preenchido e ignorado pelo Git.
 

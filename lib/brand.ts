@@ -1,16 +1,19 @@
 /**
  * Configuração central da marca.
  *
- * "Trilha" é um nome provisório. Quando a marca fechar, altere apenas este
- * arquivo (nome, tagline, domínio, e-mail e cores) para refletir em todo o app.
+ * A marca é "Futuro Servidor". Alterações de nome, tagline, domínio,
+ * e-mail e cores devem passar por este arquivo.
  */
 export const brand = {
-  name: 'Trilha',
-  tagline: 'Sua aprovação tem um caminho.',
+  name: 'Futuro Servidor',
+  wordmark: 'futuro servidor',
+  descriptor: 'Escola de concursos',
+  tagline: 'A aprovação é o começo.',
   description:
-    'Pacotes preparatórios para concursos públicos com aulas em vídeo, materiais de apoio e acompanhamento de progresso.',
+    'Preparação para concursos públicos com aulas em vídeo, materiais de apoio e acompanhamento de progresso.',
   url: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
-  supportEmail: 'contato@trilha.local',
+  domain: 'futuroservidor.com.br',
+  supportEmail: 'contato@futuroservidor.com.br',
   colors: {
     background: '#0f172a',
     surface: '#141f32',

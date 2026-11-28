@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   applicationName: brand.name,
   title: {
-    default: `${brand.name} — Catálogo de Concursos e Preparatórios`,
+    default: `${brand.name} — Preparação para Concursos Públicos`,
     template: `%s · ${brand.name}`,
   },
   description: brand.description,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: brand.name,
-    title: `${brand.name} — Catálogo de Concursos e Preparatórios`,
+    title: `${brand.name} — Preparação para Concursos Públicos`,
     description: brand.description,
     url: brand.url,
   },

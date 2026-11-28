@@ -1,18 +1,19 @@
-# Trilha
+# Futuro Servidor
 
-Plataforma de cursos em vídeo para concurseiros. **Trilha** é o nome provisório; a marca definitiva será centralizada em `lib/brand.ts`.
+Plataforma de preparação para concursos públicos. A marca é **Futuro Servidor**; nome, tagline, domínio e cores ficam centralizados em `lib/brand.ts`, e a estratégia em [`docs/marca.md`](docs/marca.md).
 
 ## Status
 
 Etapa 0 concluída em 28/11/2026:
 
-- Repositório Git inicializado com o protótipo preservado em `/`.
+- Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
+- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/`.
 - Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
-- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo) com quatro migrações aplicadas.
+- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno) com quatro migrações aplicadas.
 - Tipos TypeScript do banco gerados em `lib/database.types.ts`.
 - Smoke test de RLS: catálogo público responde `200`; dados sensíveis negam `anon` com `401`.
-- Projeto Vercel **trilha** criado em `gru1`, ainda sem repositório Git conectado nem deploy.
-- CI configurada em `.github/workflows/ci.yml`.
+- Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
+- CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -58,6 +59,20 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm db:advisors` | Advisors de segurança e performance |
 | `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
 
+## Deploy
+
+- Produção: <https://trilha-bice.vercel.app> (alias temporário; domínio final será `futuroservidor.com.br`)
+- Projeto Vercel: `trilha` (`prj_6Xk0x7jY2bop1N8HZ7EOdKFMKfHa`, nome interno)
+- Repositório: `ribeirojer/futuro-servidor`
+- Região das funções: `gru1` (São Paulo)
+- Deploy automático a cada push na `main`
+
+Variáveis já configuradas na Vercel: `NEXT_PUBLIC_APP_URL` e `NEXT_PUBLIC_SUPABASE_URL`.
+
+**Pendente:** adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel (podem ser copiadas do `.env.local` local) antes da Etapa 1.
+
+> O projeto `trilha-unlinked` foi criado antes da conexão com o Git e pode ser excluído no dashboard da Vercel.
+
 ## Estrutura
 
 ```
@@ -82,11 +97,12 @@ supabase/
   seed.sql           Seed de desenvolvimento
 docs/
   plano-mvp.md       Plano de produto, arquitetura e roadmap
+  marca.md           Estratégia, identidade e diretrizes da marca
 ```
 
 ## Banco de dados
 
-Projeto dedicado: **trilha-dev** (`hjtcwnpquzdomvihdccj`), região São Paulo.
+Projeto dedicado: **trilha-dev** (`hjtcwnpquzdomvihdccj`, nome interno), região São Paulo.
 
 Migrações aplicadas:
 
@@ -95,7 +111,7 @@ Migrações aplicadas:
 3. `20261128140000_optimize_admin_policies.sql` — políticas de admin separadas por operação.
 4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
 
-> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.** O projeto da Trilha é o `trilha-dev`.
+> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.** O projeto do Futuro Servidor é o `trilha-dev` (nome interno).
 
 Comandos:
 
@@ -114,7 +130,7 @@ supabase db query --linked "select * from public.exams;" --output table
 
 O schema foi validado com `supabase db lint` sem erros. Os advisors de performance estão limpos. Restam **3 avisos intencionais** de segurança: `is_admin`, `has_entitlement_for_product` e `has_entitlement_for_lesson` são `security definer` executáveis por `authenticated` porque são usadas nas políticas de RLS. O `pnpm smoke:rls` confirma que o `anon` lê o catálogo, mas recebe `401` em perfis, pedidos, pagamentos, progresso, materiais, cupons e webhooks.
 
-Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto `trilha-dev`.
+Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto `trilha-dev` (nome interno).
 
 ## Decisões já fechadas
 
@@ -123,12 +139,13 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 - Cupom percentual simples, sem empilhamento.
 - Cloudflare Stream com URL assinada.
 - Mercado Pago Orders API (Pix + cartão).
-- Marca provisória até definição do nome/domínio.
+- Marca definida: **Futuro Servidor**, com tagline “A aprovação é o começo.”.
 - Conteúdo em produção; admin mínimo na Etapa 3.5.
 
 ## Próximos passos
 
-1. Conectar um repositório GitHub ao projeto Vercel `trilha` e configurar as variáveis de ambiente.
-2. Etapa 1: autenticação com Supabase, middleware e seed do catálogo.
-3. Etapa 2: checkout Mercado Pago, webhook e entitlements.
-4. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
+1. Adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel.
+2. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
+3. Etapa 1: autenticação com Supabase, middleware e seed do catálogo.
+4. Etapa 2: checkout Mercado Pago, webhook e entitlements.
+5. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
