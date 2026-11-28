@@ -33,6 +33,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
   const [method, setMethod] = useState<'pix' | 'card'>('pix')
   const [pixReady, setPixReady] = useState(false)
   const [approved, setApproved] = useState(false)
+  const [orderNumber, setOrderNumber] = useState('')
   const [secondsLeft, setSecondsLeft] = useState(899)
   const [copied, setCopied] = useState(false)
   const [coupon, setCoupon] = useState('')
@@ -83,7 +84,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
       <span className="checkout-eyebrow">MATRÍCULA CONFIRMADA</span>
       <h1 id="success-title">Sua próxima conquista começa agora.</h1>
       <p>Pagamento aprovado para <strong>{course.title}</strong>. O acesso ao seu pacote já está liberado.</p>
-      <div className="checkout-order"><div><span>NÚMERO DO PEDIDO</span><strong>#TR-{Date.now().toString().slice(-8)}</strong></div><div><span>RESUMO</span><strong>{course.title} · Pix</strong></div><div><span>TOTAL PAGO</span><strong>{money(total)}</strong></div><div><span>ACESSO</span><strong>Imediato · 12 meses</strong></div></div>
+      <div className="checkout-order"><div><span>NÚMERO DO PEDIDO</span><strong>#TR-{orderNumber}</strong></div><div><span>RESUMO</span><strong>{course.title} · Pix</strong></div><div><span>TOTAL PAGO</span><strong>{money(total)}</strong></div><div><span>ACESSO</span><strong>Imediato · 12 meses</strong></div></div>
       <button className="checkout-primary checkout-access" onClick={onAccess}>Acessar Minha Sala de Estudos Agora <ArrowRight size={17}/></button>
       <span className="checkout-receipt"><CheckCircle2 size={14}/> Recibo e instruções de acesso enviados para {email || 'seu e-mail'}</span>
     </section>
@@ -114,7 +115,7 @@ export function CheckoutPage({ course, onBack, onAccess }: { course: Course; onB
             <div className="checkout-offer"><span><Sparkles size={14}/> 10% OFF · Liberação Imediata</span><small>Acesso à plataforma em até 5 segundos após a confirmação.</small></div>
             {!pixReady ? <button className="checkout-primary checkout-generate" onClick={() => { setPixReady(true); setSecondsLeft(899) }}>Gerar Código Pix com Desconto <ArrowRight size={17}/></button> : <div className="checkout-pix-generated">
               <div className="checkout-qr-frame"><MockQrCode/></div>
-              <div className="checkout-pix-instructions"><span className="checkout-pix-label"><Zap size={13}/> Pix gerado para você</span><h3>Escaneie o QR Code</h3><p>Abra o app do seu banco e aponte a câmera para o código.</p><div className="checkout-countdown"><Clock3 size={14}/> Expira em <strong>{minutes}:{seconds}</strong></div><button className="checkout-copy-button" onClick={copyPix}>{copied ? <Check size={15}/> : <Copy size={15}/>} {copied ? 'Copiado!' : 'Copiar Código Pix (Copia e Cola)'}</button><button className="checkout-simulate" onClick={() => setApproved(true)}>Simular Pagamento Aprovado</button></div>
+              <div className="checkout-pix-instructions"><span className="checkout-pix-label"><Zap size={13}/> Pix gerado para você</span><h3>Escaneie o QR Code</h3><p>Abra o app do seu banco e aponte a câmera para o código.</p><div className="checkout-countdown"><Clock3 size={14}/> Expira em <strong>{minutes}:{seconds}</strong></div><button className="checkout-copy-button" onClick={copyPix}>{copied ? <Check size={15}/> : <Copy size={15}/>} {copied ? 'Copiado!' : 'Copiar Código Pix (Copia e Cola)'}</button><button className="checkout-simulate" onClick={() => { setOrderNumber(String(Date.now()).slice(-8)); setApproved(true) }}>Simular Pagamento Aprovado</button></div>
             </div>}
           </div> : <div className="checkout-card-content">
             <div className="checkout-fields"><label className="checkout-field checkout-field-wide">Número do Cartão<input inputMode="numeric" autoComplete="cc-number" placeholder="0000 0000 0000 0000" maxLength={19}/></label><label className="checkout-field checkout-field-wide">Nome Impresso<input autoComplete="cc-name" placeholder="Nome como aparece no cartão"/></label><label className="checkout-field">Validade MM/AA<input autoComplete="cc-exp" placeholder="MM/AA" maxLength={5}/></label><label className="checkout-field">CVV<input inputMode="numeric" autoComplete="cc-csc" placeholder="000" maxLength={4}/></label><label className="checkout-field checkout-field-wide">Parcelamento<select defaultValue="1"><option value="1">1x sem juros · {money(total)}</option>{Array.from({length: 11}, (_, index) => index + 2).map(number => <option key={number} value={number}>{number}x de {money(total / number)}</option>)}</select></label></div>

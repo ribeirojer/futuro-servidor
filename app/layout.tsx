@@ -1,11 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { brand } from '@/lib/brand'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Trilha — Catálogo de Concursos e Preparatórios',
-  description: 'Encontre pacotes preparatórios completos para concursos públicos. Estude com método, acompanhe seu edital e chegue mais perto da aprovação.',
-  generator: 'v0.app',
+  metadataBase: new URL(brand.url),
+  applicationName: brand.name,
+  title: {
+    default: `${brand.name} — Catálogo de Concursos e Preparatórios`,
+    template: `%s · ${brand.name}`,
+  },
+  description: brand.description,
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: brand.name,
+    title: `${brand.name} — Catálogo de Concursos e Preparatórios`,
+    description: brand.description,
+    url: brand.url,
+  },
   icons: {
     icon: [
       {

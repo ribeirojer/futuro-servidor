@@ -1,0 +1,3 @@
+-- Seed de desenvolvimento.
+-- O conteúdo de demonstração (concursos, pacotes, cursos e aulas) será criado
+-- na Etapa 1, junto com a integração do catálogo ao Supabase.
