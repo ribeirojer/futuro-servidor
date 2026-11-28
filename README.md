@@ -4,7 +4,15 @@ Plataforma de cursos em vídeo para concurseiros. **Trilha** é o nome provisór
 
 ## Status
 
-Etapa 0 — fundação concluída localmente. O protótipo visual original continua disponível em `/`. As demais rotas são placeholders das próximas etapas.
+Etapa 0 concluída em 28/11/2026:
+
+- Repositório Git inicializado com o protótipo preservado em `/`.
+- Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
+- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo) com quatro migrações aplicadas.
+- Tipos TypeScript do banco gerados em `lib/database.types.ts`.
+- Smoke test de RLS: catálogo público responde `200`; dados sensíveis negam `anon` com `401`.
+- Projeto Vercel **trilha** criado em `gru1`, ainda sem repositório Git conectado nem deploy.
+- CI configurada em `.github/workflows/ci.yml`.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -44,6 +52,11 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm start` | Servir o build |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript sem emitir arquivos |
+| `pnpm db:push` | Aplica migrações no projeto linkado (lê `.env.local`) |
+| `pnpm db:lint` | Lint de schema no projeto linkado |
+| `pnpm db:types` | Regenera `lib/database.types.ts` |
+| `pnpm db:advisors` | Advisors de segurança e performance |
+| `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
 
 ## Estrutura
 
@@ -59,6 +72,10 @@ components/
   checkout-page.tsx  Protótipo do checkout
 lib/
   brand.ts           Nome, domínio, e-mail e cores da marca
+  database.types.ts  Tipos gerados do Supabase
+scripts/
+  db-push.sh         Aplica migrações lendo .env.local
+  smoke-rls.sh       Smoke test de RLS
 supabase/
   config.toml        Configuração local
   migrations/        Schema versionado
@@ -69,19 +86,35 @@ docs/
 
 ## Banco de dados
 
-A migração inicial está em `supabase/migrations/20261128120000_initial_schema.sql`.
+Projeto dedicado: **trilha-dev** (`hjtcwnpquzdomvihdccj`), região São Paulo.
 
-> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.** Crie um projeto dedicado à Trilha.
+Migrações aplicadas:
 
-Fluxo previsto:
+1. `20261128120000_initial_schema.sql` — catálogo, pedidos, entitlements, progresso, cupons, RLS e buckets.
+2. `20261128130000_harden_functions.sql` — revogação de execução pública de funções `security definer` e fixação de `search_path`.
+3. `20261128140000_optimize_admin_policies.sql` — políticas de admin separadas por operação.
+4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
+
+> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.** O projeto da Trilha é o `trilha-dev`.
+
+Comandos:
 
 ```bash
-supabase link --project-ref <REF_DO_PROJETO_TRILHA>
-supabase db push
-supabase gen types typescript --linked > lib/database.types.ts
+# .env.local contém SUPABASE_DB_PASSWORD (não versionado)
+pnpm db:push
+pnpm db:lint
+pnpm db:types
 ```
 
-Sem Docker, o Supabase local não sobe neste ambiente. A validação do schema será feita no projeto dedicado.
+Para consultas pontuais:
+
+```bash
+supabase db query --linked "select * from public.exams;" --output table
+```
+
+O schema foi validado com `supabase db lint` sem erros. Os advisors de performance estão limpos. Restam **3 avisos intencionais** de segurança: `is_admin`, `has_entitlement_for_product` e `has_entitlement_for_lesson` são `security definer` executáveis por `authenticated` porque são usadas nas políticas de RLS. O `pnpm smoke:rls` confirma que o `anon` lê o catálogo, mas recebe `401` em perfis, pedidos, pagamentos, progresso, materiais, cupons e webhooks.
+
+Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto `trilha-dev`.
 
 ## Decisões já fechadas
 
@@ -95,6 +128,7 @@ Sem Docker, o Supabase local não sobe neste ambiente. A validação do schema s
 
 ## Próximos passos
 
-1. Criar o projeto Supabase dedicado e aplicar a migração.
-2. Configurar autenticação e middleware.
-3. Integrar catálogo e seed ao banco.
+1. Conectar um repositório GitHub ao projeto Vercel `trilha` e configurar as variáveis de ambiente.
+2. Etapa 1: autenticação com Supabase, middleware e seed do catálogo.
+3. Etapa 2: checkout Mercado Pago, webhook e entitlements.
+4. Etapa 3: player Cloudflare Stream, progresso e área do aluno.

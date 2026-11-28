@@ -1,6 +1,6 @@
 # Plano do MVP — Trilha
 
-> **Status:** plano validado em 28/11/2026 · decisões de produto fechadas
+> **Status:** Etapa 0 concluída em 28/11/2026 · próximas etapas: 1 a 4
 > **Pendências:** marca/domínio, preço/reembolso e calendário de conteúdo
 > **Base:** protótipo em Next.js 16 + shadcn já presente no repositório
 > **Nome:** "Trilha" é o nome provisório usado no protótipo
@@ -663,16 +663,35 @@ SENTRY_DSN=
 
 ---
 
-## 14. Próximo passo recomendado
+## 14. Próximos passos
 
-As decisões de produto estão fechadas. O caminho agora:
+A Etapa 0 está concluída. O caminho agora:
 
-1. **Não bloquear o código pela marca.** Seguir com "Trilha" provisória e `lib/brand.ts`.
-2. Abrir as contas do Mercado Pago, Cloudflare e Resend e iniciar as verificações — são os itens com maior prazo externo.
+1. **Conectar um repositório GitHub ao Vercel** e configurar as variáveis de ambiente de produção.
+2. Executar a **Etapa 1**: autenticação com Supabase, middleware, seed do catálogo e home lendo do banco.
 3. Gravar um **vídeo piloto** de 10–15 minutos com legenda para validar encoding, token e player.
-4. Definir preço, parcelamento e política de reembolso antes de implementar o checkout.
-5. Com o ok, executar a **Etapa 0** (Git, Supabase, migrações iniciais e estrutura de rotas) sem alterar o visual do protótipo.
+4. Abrir as contas do Mercado Pago, Cloudflare e Resend, se ainda não estiverem ativas.
+5. Definir preço, parcelamento e política de reembolso antes de implementar o checkout.
 
 Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O lançamento só acontece quando houver biblioteca inicial + marca/domínio + contas aprovadas.
 
-Quando você disser "pode começar", eu executo a Etapa 0.
+---
+
+## 15. Status de execução
+
+### 28/11/2026 — Etapa 0 concluída
+
+- Repositório Git inicializado com dois commits (protótipo + fundação).
+- Estrutura de rotas: públicas, autenticação, área do aluno e health check.
+- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo).
+- Quatro migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas e grants mínimos.
+- RLS ativa nas 14 tabelas; lint de schema sem erros; advisors de performance limpos.
+- Smoke test de RLS: catálogo público `200` para `anon`; dados sensíveis `401`.
+- `lib/database.types.ts` gerado.
+- Projeto Vercel **trilha** criado em `gru1`, sem deploy.
+- CI com lint, typecheck e build.
+- `.env.local` local preenchido e ignorado pelo Git.
+
+**Pendências da Etapa 0:** conectar um repositório GitHub ao Vercel e configurar as variáveis de ambiente de produção. Isso não bloqueia a Etapa 1.
+
+**Próxima etapa:** autenticação com Supabase, middleware, seed do catálogo e integração da home ao banco.
