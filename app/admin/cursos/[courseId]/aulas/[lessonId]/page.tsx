@@ -131,7 +131,7 @@ export default async function AdminLessonPage({
         <ArrowLeft size={11} aria-hidden="true" /> Voltar para {course.title}
       </Link>
 
-      <header className={styles.pageHead} style={{ marginTop: 12 }}>
+      <header className={`${styles.pageHead} ${styles.pageHeadSpaced}`}>
         <div>
           <span className={styles.eyebrow}>
             {exam?.board ? `${exam.board} · ` : ''}

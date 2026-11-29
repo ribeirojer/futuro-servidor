@@ -82,7 +82,7 @@ export default async function AdminCoursesPage({
       {params.erro && <p className={styles.errorBox}>{params.erro}</p>}
       {params.salvo && <p className={styles.successBox}>{params.salvo}</p>}
 
-      <section className={styles.panel} style={{ marginBottom: 20 }}>
+      <section className={`${styles.panel} ${styles.panelSpaced}`}>
         <header className={styles.panelHead}>
           <div>
             <h2 className={styles.panelTitle}>
@@ -176,7 +176,7 @@ export default async function AdminCoursesPage({
         <div className={styles.panelBody}>
           {courseList.length === 0 ? (
             <div className={styles.emptyState}>
-              <BookOpen size={24} color="#58739a" aria-hidden="true" />
+              <BookOpen size={24} color="var(--ds-text-subtle)" aria-hidden="true" />
               <h3 className={styles.emptyTitle}>Nenhum curso ainda.</h3>
               <p className={styles.emptyText}>
                 Use o formulário acima para criar o primeiro curso do catálogo.
@@ -200,7 +200,9 @@ export default async function AdminCoursesPage({
                     <div className={styles.courseTop}>
                       <h3 className={styles.courseName}>{course.title}</h3>
                       <p className={styles.courseMeta}>
-                        {exam?.title ? `${exam.title} · ` : ''}
+                        {exam?.title && exam.title !== product?.title
+                          ? `${exam.title} · `
+                          : ''}
                         {product?.title ?? 'Produto não encontrado'}
                       </p>
                     </div>
@@ -219,7 +221,7 @@ export default async function AdminCoursesPage({
                         </strong>
                         <span>Publicadas</span>
                       </div>
-                      <ArrowRight size={15} color="#6f93c4" aria-hidden="true" />
+                      <ArrowRight size={15} color="var(--ds-primary)" aria-hidden="true" />
                     </div>
                   </Link>
                 )

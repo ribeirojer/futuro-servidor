@@ -327,7 +327,7 @@ export function LessonAssets({
               </div>
               <p
                 className={styles.fileMeta}
-                style={{ color: video.state === 'error' ? '#f0a1aa' : undefined }}
+                style={{ color: video.state === 'error' ? 'var(--ds-danger)' : undefined }}
               >
                 {video.state === 'working' && <Loader2 size={10} aria-hidden="true" />}{' '}
                 {video.message}
@@ -386,7 +386,7 @@ export function LessonAssets({
               </div>
               <p
                 className={styles.fileMeta}
-                style={{ color: thumbnail.state === 'error' ? '#f0a1aa' : undefined }}
+                style={{ color: thumbnail.state === 'error' ? 'var(--ds-danger)' : undefined }}
               >
                 {thumbnail.message}
               </p>
@@ -444,7 +444,7 @@ export function LessonAssets({
           {caption.state !== 'idle' && (
             <p
               className={styles.fileMeta}
-              style={{ color: caption.state === 'error' ? '#f0a1aa' : undefined }}
+              style={{ color: caption.state === 'error' ? 'var(--ds-danger)' : undefined }}
             >
               {caption.message}
             </p>
@@ -525,7 +525,7 @@ export function LessonAssets({
               </div>
               <p
                 className={styles.fileMeta}
-                style={{ color: material.state === 'error' ? '#f0a1aa' : undefined }}
+                style={{ color: material.state === 'error' ? 'var(--ds-danger)' : undefined }}
               >
                 {material.message}
               </p>

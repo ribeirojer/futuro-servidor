@@ -7,6 +7,7 @@ import {
   FileText,
   Layers3,
   Plus,
+  Star,
 } from 'lucide-react'
 import { requireAdmin } from '@/lib/auth/admin'
 import styles from '@/components/admin/admin.module.css'
@@ -42,6 +43,7 @@ export default async function AdminDashboardPage() {
     { count: moduleCount },
     { count: lessonCount },
     { count: publishedCount },
+    { count: pendingReviews },
     { data: courses },
   ] = await Promise.all([
     supabase.from('courses').select('*', { count: 'exact', head: true }),
@@ -51,6 +53,10 @@ export default async function AdminDashboardPage() {
       .from('lessons')
       .select('*', { count: 'exact', head: true })
       .not('published_at', 'is', null),
+    supabase
+      .from('product_reviews')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'pending'),
     supabase
       .from('courses')
       .select(
@@ -129,6 +135,16 @@ export default async function AdminDashboardPage() {
         </article>
       </section>
 
+      {pendingReviews ? (
+        <Link href="/admin/avaliacoes" className={styles.reviewCallout}>
+          <span>
+            <Star size={14} aria-hidden="true" /> {pendingReviews}{' '}
+            {pendingReviews === 1 ? 'avaliação aguardando' : 'avaliações aguardando'} moderação
+          </span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      ) : null}
+
       <section className={styles.panel}>
         <header className={styles.panelHead}>
           <div>
@@ -173,7 +189,9 @@ export default async function AdminDashboardPage() {
                     <div className={styles.courseTop}>
                       <h3 className={styles.courseName}>{course.title}</h3>
                       <p className={styles.courseMeta}>
-                        {exam?.title ? `${exam.title} · ` : ''}
+                        {exam?.title && exam.title !== product?.title
+                          ? `${exam.title} · `
+                          : ''}
                         {product?.title ?? 'Produto não encontrado'}
                       </p>
                     </div>
@@ -190,7 +208,7 @@ export default async function AdminDashboardPage() {
                         <strong>{published}</strong>
                         <span>Publicadas</span>
                       </div>
-                      <ArrowRight size={15} color="#6f93c4" aria-hidden="true" />
+                      <ArrowRight size={15} color="var(--ds-primary)" aria-hidden="true" />
                     </div>
                   </Link>
                 )

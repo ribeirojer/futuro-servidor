@@ -8,9 +8,17 @@ export const metadata: Metadata = {
 }
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  const { profile, user } = await requireAdmin()
+  const { profile, user, supabase } = await requireAdmin()
   const name = profile?.full_name?.trim() || user.email?.split('@')[0] || 'Admin'
   const email = profile?.email || user.email || ''
+  const { count: pendingReviews } = await supabase
+    .from('product_reviews')
+    .select('*', { count: 'exact', head: true })
+    .eq('status', 'pending')
 
-  return <AdminShell user={{ name, email }}>{children}</AdminShell>
+  return (
+    <AdminShell user={{ name, email }} pendingReviews={pendingReviews ?? 0}>
+      {children}
+    </AdminShell>
+  )
 }

@@ -24,6 +24,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Avaliações reais: aluno com acesso envia nota e depoimento no curso; admin modera em `/admin/avaliacoes`; só publicadas aparecem na página do concurso.
 - Auth, checkout e pedido migrados para o design system, com `light-mode`, tokens semânticos, inputs e botões oficiais.
 - Shell do aluno, dashboard real, curso, perfil e admin migrados para tokens; dashboard e aula usam patterns.
+- Termos e Privacidade com layout editorial, índice lateral, conteúdo de LGPD e links de suporte.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -234,6 +235,7 @@ components/
   checkout/          Checkout real e acompanhamento do pedido
   student/           Shell, player, pacotes, curso e aula
   ui/                Componentes shadcn
+  legal-page.tsx     Layout compartilhado de termos e privacidade
   patterns/          Page header, course card, estados, formulário, confirmação e aula
   catalog-page.tsx   Catálogo, filtros e cards
   catalog-route.tsx  Rota pública do catálogo
@@ -260,6 +262,9 @@ scripts/
   smoke-rls.sh       Smoke test de RLS
 video/
   test-google-tts.mjs  Protótipo de TTS + slides + FFmpeg
+  build-pilot.mjs      Gera o piloto de Crase (Onyx + Shimmer)
+aulas/
+  lingua-portuguesa-see-sp/crase/roteiro.md  Roteiro-fonte do piloto
 playwright.config.ts
 proxy.ts             Renovação de sessão e proteção de rotas
 vercel.json          Cron de reconciliação

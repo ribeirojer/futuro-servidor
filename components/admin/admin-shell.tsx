@@ -31,9 +31,11 @@ const navItems: Array<{
 
 export function AdminShell({
   user,
+  pendingReviews = 0,
   children,
 }: {
   user: { name: string; email: string }
+  pendingReviews?: number
   children: ReactNode
 }) {
   const pathname = usePathname()
@@ -79,6 +81,9 @@ export function AdminShell({
               >
                 <Icon size={17} aria-hidden="true" />
                 <span>{item.label}</span>
+                {item.id === 'avaliacoes' && pendingReviews > 0 ? (
+                  <span className={styles.navCount}>{pendingReviews}</span>
+                ) : null}
               </Link>
             )
           })}
@@ -130,6 +135,9 @@ export function AdminShell({
               >
                 <Icon size={15} aria-hidden="true" />
                 <span>{item.label}</span>
+                {item.id === 'avaliacoes' && pendingReviews > 0 ? (
+                  <span className={styles.navCount}>{pendingReviews}</span>
+                ) : null}
               </Link>
             )
           })}

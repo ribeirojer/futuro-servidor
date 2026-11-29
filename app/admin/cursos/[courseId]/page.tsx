@@ -119,7 +119,7 @@ export default async function AdminCoursePage({
         <ArrowLeft size={11} aria-hidden="true" /> Voltar para cursos
       </Link>
 
-      <header className={styles.pageHead} style={{ marginTop: 12 }}>
+      <header className={`${styles.pageHead} ${styles.pageHeadSpaced}`}>
         <div>
           <span className={styles.eyebrow}>
             {exam?.board ? `${exam.board} · ` : ''}
@@ -145,7 +145,7 @@ export default async function AdminCoursePage({
       {messages.erro && <p className={styles.errorBox}>{messages.erro}</p>}
       {messages.salvo && <p className={styles.successBox}>{messages.salvo}</p>}
 
-      <details className={styles.disclosure} style={{ marginBottom: 20, borderRadius: 8, border: '1px solid #26364b' }}>
+      <details className={`${styles.disclosure} ${styles.disclosureCard}`}>
         <summary>
           <Save size={12} aria-hidden="true" /> Editar dados do curso
         </summary>
@@ -200,7 +200,7 @@ export default async function AdminCoursePage({
         </div>
       </details>
 
-      <section className={styles.panel} style={{ marginBottom: 20 }}>
+      <section className={`${styles.panel} ${styles.panelSpaced}`}>
         <header className={styles.panelHead}>
           <div>
             <h2 className={styles.panelTitle}>
@@ -255,7 +255,7 @@ export default async function AdminCoursePage({
 
                     <div className={styles.lessonList}>
                       {lessons.length === 0 ? (
-                        <p className={styles.emptyText} style={{ padding: '14px 16px', margin: 0 }}>
+                        <p className={`${styles.emptyText} ${styles.emptyInset}`}>
                           Nenhuma aula neste módulo ainda.
                         </p>
                       ) : (
@@ -400,7 +400,7 @@ export default async function AdminCoursePage({
                               minLength={3}
                             />
                           </label>
-                          <label className={styles.field} style={{ maxWidth: 100 }}>
+                          <label className={`${styles.field} ${styles.fieldNarrow}`}>
                             <span className={styles.label}>Ordem</span>
                             <input
                               name="order_index"
@@ -424,7 +424,7 @@ export default async function AdminCoursePage({
         </div>
       </section>
 
-      <section className={styles.panel} style={{ marginBottom: 20 }}>
+      <section className={`${styles.panel} ${styles.panelSpaced}`}>
         <header className={styles.panelHead}>
           <div>
             <h2 className={styles.panelTitle}>Novo módulo</h2>

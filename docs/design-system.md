@@ -514,6 +514,7 @@ Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ri
 | Checkout e pedido | Migrados para tokens `--ds-*`, `light-mode` e raios do sistema | Revisar estados e mensagens |
 | Área do aluno | Shell, dashboard real, curso, aula e perfil migrados para tokens e patterns | Revisar páginas antigas e limpar CSS restante |
 | Admin | Shell, dashboard, cursos e avaliações tokenizados | Revisar editor de aulas e ações destrutivas |
+| Termos e Privacidade | `LegalPage` com tokens, índice e conteúdo LGPD | Revisar com jurídico antes de publicar |
 | Protótipo antigo em `globals.css` | Sem telas usando após a migração do dashboard | Remover no próximo passe de limpeza |
 
 Ordem recomendada: **auth → checkout → shell do aluno → player/currículo → admin → limpeza do legado.** Migre por bloco, com screenshots de antes/depois.
