@@ -1,11 +1,24 @@
-import { PlaceholderPage } from '@/components/placeholder-page'
+import type { Metadata } from 'next'
+import { LoginForm } from '@/components/auth/login-form'
+import { safeNext } from '@/lib/auth/next'
 
-export default function LoginPage() {
-  return (
-    <PlaceholderPage
-      eyebrow="ACESSO · ETAPA 1"
-      title="Entrar"
-      description="Login com Google, e-mail/senha e recuperação de senha serão implementados com Supabase Auth."
-    />
-  )
+export const metadata: Metadata = {
+  title: 'Entrar',
+  description: 'Entre na sua conta do Futuro Servidor e continue sua preparação.',
+}
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>
+}) {
+  const { next, error } = await searchParams
+  const initialError =
+    error === 'auth'
+      ? 'Não foi possível concluir o acesso. Tente novamente.'
+      : error === 'google'
+        ? 'Não foi possível entrar com Google. Use e-mail ou tente novamente.'
+        : undefined
+
+  return <LoginForm next={safeNext(next)} initialError={initialError} />
 }

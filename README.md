@@ -11,18 +11,21 @@ Plataforma de preparação para concursos públicos. A marca é **Futuro Servido
 
 ## Status
 
-Etapa 0 concluída em 28/11/2026:
+Etapas 0 e 1 concluídas (28–29/11/2026):
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
-- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/app`.
-- Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com cinco migrações aplicadas e RLS validada.
-- Tipos TypeScript do banco em `lib/database.types.ts` (gerados a partir das mesmas migrações).
-- Smoke test de RLS: catálogo público responde `200`; dados sensíveis negam `anon` com `401`.
+- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com seis migrações aplicadas e RLS validada.
+- Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
+- Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
+- Catálogo e homepage lendo do banco, com seed de 6 concursos e suas disciplinas.
+- Teste E2E de login → dashboard → perfil → logout e catálogo → gate de checkout.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
+
+**Pendências de configuração:** Site URL/redirects no Supabase, provider Google e SMTP de produção (Resend). O fluxo por e-mail já está implementado; o Google fica oculto até ser habilitado.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -66,7 +69,9 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm db:lint` | Lint de schema no projeto atual |
 | `pnpm db:types` | Regenera `lib/database.types.ts` (requer Docker ou projeto linkado) |
 | `pnpm db:advisors` | Advisors de segurança e performance |
+| `pnpm db:seed` | Popula o catálogo de demonstração no Supabase |
 | `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
+| `pnpm test:e2e` | Build + testes Playwright de auth e catálogo |
 
 ## Deploy
 
@@ -80,34 +85,77 @@ Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_U
 
 > Supabase e Vercel estão na mesma região (São Paulo), reduzindo a latência das consultas e do login.
 
-**Pendente:** adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel (podem ser copiadas do `.env.local` local) antes da Etapa 1.
-
 > O projeto `trilha-unlinked` foi criado antes da conexão com o Git e pode ser excluído no dashboard da Vercel.
+
+## Autenticação
+
+- Login por e-mail/senha com confirmação de e-mail e recuperação de senha.
+- `proxy.ts` renova a sessão e protege `/app`, `/checkout` e `/pedido`.
+- Rotas: `/entrar`, `/criar-conta`, `/recuperar-senha`, `/redefinir-senha`, `/auth/callback` e `/auth/confirm`.
+- O perfil é criado automaticamente pelo trigger `handle_new_user`.
+- Perfil e logout em `/app/perfil`.
+
+O Google está implementado no código, mas **desabilitado por padrão** (`NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false`). Para habilitar:
+
+1. No Supabase: Authentication → Providers → Google, com Client ID/Secret.
+2. No Google Cloud: redirect URI `https://lfomqpmlcvbyiwqvcoyj.supabase.co/auth/v1/callback`.
+3. Defina `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true` na Vercel e no `.env.local`.
+4. Redeploy.
+
+Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Site URL** e **Redirect URLs**:
+
+- Site URL: `https://trilha-bice.vercel.app`
+- Redirects: `http://localhost:3000/**` e `https://trilha-bice.vercel.app/**`
+
+## Testes
+
+```bash
+# instala o Chromium do Playwright (uma vez)
+pnpm exec playwright install chromium
+
+# build + servidor na porta 3210 + testes
+pnpm test:e2e
+```
+
+O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa as credenciais do `.env.local`; não roda no CI por padrão para não depender de segredos.
 
 ## Estrutura
 
 ```
 app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
-  (auth)/            Entrar, criar conta e recuperar senha
-  (app)/app/         Dashboard da área do aluno (protótipo)
+  (auth)/            Entrar, criar conta, recuperar e redefinir senha
+  (app)/app/         Dashboard, perfil e áreas do aluno
   api/health/        Health check
+  auth/              Callback e confirmação de e-mail
 components/
+  auth/              Layout e formulários de autenticação
   ui/                Componentes shadcn
-  catalog-page.tsx   Protótipo do catálogo
+  catalog-page.tsx   Catálogo e modal de pacote
   catalog-route.tsx  Rota pública do catálogo
-  checkout-page.tsx  Protótipo do checkout
+  checkout-page.tsx  Protótipo do checkout (Etapa 2 substitui)
+  student-dashboard.tsx
 lib/
+  auth/              Sessão, actions e validação de next
+  supabase/          Clientes browser/server/admin e proxy
   brand.ts           Nome, domínio, e-mail e cores da marca
+  catalog.ts         Consulta do catálogo no Supabase
+  catalog-demo.ts    Fallback de demonstração
+  catalog-types.ts   Tipos compartilhados do catálogo
   database.types.ts  Tipos gerados do Supabase
+tests/
+  auth.spec.ts       E2E de login, dashboard, perfil e catálogo
 scripts/
   db.sh              Executa comandos do Supabase via pooler
   db-types.sh        Regenera os tipos com segurança
+  seed.mjs           Popula o catálogo de demonstração
   smoke-rls.sh       Smoke test de RLS
+playwright.config.ts
+proxy.ts             Renovação de sessão e proteção de rotas
 supabase/
   config.toml        Configuração local
   migrations/        Schema versionado
-  seed.sql           Seed de desenvolvimento
+  seed.sql           Placeholder; o seed real está em scripts/seed.mjs
 docs/
   plano-mvp.md       Plano de produto, arquitetura e roadmap
   marca.md           Estratégia, identidade e diretrizes da marca
@@ -126,6 +174,7 @@ Migrações aplicadas:
 3. `20261128140000_optimize_admin_policies.sql` — políticas de admin separadas por operação.
 4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
 5. `20261129120000_grant_service_role.sql` — garante os privilégios do `service_role` nas tabelas e funções.
+6. `20261129140000_product_metrics.sql` — métricas de vitrine (`video_hours`, `pdf_count`, `mock_count`, `display_order`).
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
@@ -148,6 +197,14 @@ bash scripts/db.sh db query "select * from public.exams;" --output table
 
 O schema foi aplicado e o `pnpm smoke:rls` confirma que o `anon` lê o catálogo, mas recebe `401` em perfis, pedidos, pagamentos, progresso, materiais, cupons e webhooks. A geração de tipos via `db:types` exige Docker ou um projeto linkado; os tipos atuais vieram das mesmas migrações.
 
+Catálogo de demonstração:
+
+```bash
+pnpm db:seed
+```
+
+O seed cria 6 concursos (TJ-SP, PF, INSS, TRF-3, Receita Federal e PC-MG), seus pacotes, preços, métricas e disciplinas. É idempotente por `slug`.
+
 Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto atual.
 
 ## Decisões já fechadas
@@ -162,8 +219,8 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Configurar Site URL e redirect URLs no Supabase novo (`http://localhost:3000` e `https://trilha-bice.vercel.app`).
+1. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
 2. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
-3. Etapa 1: autenticação com Supabase, middleware e seed do catálogo.
-4. Etapa 2: checkout Mercado Pago, webhook e entitlements.
-5. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
+3. Etapa 2: checkout Mercado Pago, webhook e entitlements.
+4. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
+5. Etapa 4: endurecimento, observabilidade e lançamento.

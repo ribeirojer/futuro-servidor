@@ -1,11 +1,11 @@
-import { PlaceholderPage } from '@/components/placeholder-page'
+import type { Metadata } from 'next'
+import { RecoverForm } from '@/components/auth/recover-form'
+
+export const metadata: Metadata = {
+  title: 'Recuperar senha',
+  description: 'Recupere o acesso à sua conta do Futuro Servidor.',
+}
 
 export default function RecoverPasswordPage() {
-  return (
-    <PlaceholderPage
-      eyebrow="ACESSO · ETAPA 1"
-      title="Recuperar senha"
-      description="O fluxo de redefinição será enviado por e-mail com link seguro e expiração curta."
-    />
-  )
+  return <RecoverForm />
 }

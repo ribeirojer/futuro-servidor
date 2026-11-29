@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import { requireUser } from '@/lib/auth/session'
 
-// A área autenticada será protegida na Etapa 1, com Supabase Auth e middleware.
-export default function StudentLayout({ children }: { children: ReactNode }) {
+export default async function StudentLayout({ children }: { children: ReactNode }) {
+  await requireUser('/app')
   return <>{children}</>
 }

@@ -562,46 +562,58 @@ export type Database = {
           access_days: number | null
           compare_at_cents: number | null
           created_at: string
+          display_order: number
           exam_id: string
           id: string
           includes: Json
           installments: number
           is_active: boolean
+          mock_count: number
+          pdf_count: number
           price_cents: number
           slug: string
           subtitle: string
           title: string
           updated_at: string
+          video_hours: number
         }
         Insert: {
           access_days?: number | null
           compare_at_cents?: number | null
           created_at?: string
+          display_order?: number
           exam_id: string
           id?: string
           includes?: Json
           installments?: number
           is_active?: boolean
+          mock_count?: number
+          pdf_count?: number
           price_cents: number
           slug: string
           subtitle?: string
           title: string
           updated_at?: string
+          video_hours?: number
         }
         Update: {
           access_days?: number | null
           compare_at_cents?: number | null
           created_at?: string
+          display_order?: number
           exam_id?: string
           id?: string
           includes?: Json
           installments?: number
           is_active?: boolean
+          mock_count?: number
+          pdf_count?: number
           price_cents?: number
           slug?: string
           subtitle?: string
           title?: string
           updated_at?: string
+          video_hours?: number
         }
         Relationships: [
           {

@@ -1,11 +1,18 @@
-import { PlaceholderPage } from '@/components/placeholder-page'
+import type { Metadata } from 'next'
+import { SignUpForm } from '@/components/auth/signup-form'
+import { safeNext } from '@/lib/auth/next'
 
-export default function SignUpPage() {
-  return (
-    <PlaceholderPage
-      eyebrow="ACESSO · ETAPA 1"
-      title="Criar conta"
-      description="O cadastro terá confirmação de e-mail e criará o perfil do aluno automaticamente."
-    />
-  )
+export const metadata: Metadata = {
+  title: 'Criar conta',
+  description: 'Crie sua conta no Futuro Servidor e comece sua preparação.',
+}
+
+export default async function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>
+}) {
+  const { next } = await searchParams
+
+  return <SignUpForm next={safeNext(next)} />
 }

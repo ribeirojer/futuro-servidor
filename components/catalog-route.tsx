@@ -5,10 +5,18 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { CatalogPage } from '@/components/catalog-page'
+import type { CatalogExam } from '@/lib/catalog-types'
 import styles from './catalog-route.module.css'
 
-export function CatalogRoute() {
+export function CatalogRoute({
+  exams,
+  isAuthenticated,
+}: {
+  exams: CatalogExam[]
+  isAuthenticated: boolean
+}) {
   const router = useRouter()
+  const catalogNext = encodeURIComponent('/catalogo')
 
   return (
     <div className={styles.page}>
@@ -20,16 +28,29 @@ export function CatalogRoute() {
           <Link href="/" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" /> Voltar para a home
           </Link>
-          <Link href="/entrar" className={styles.login}>
-            Entrar
-          </Link>
-          <Link href="/criar-conta" className={styles.cta}>
-            Criar conta
-          </Link>
+          {isAuthenticated ? (
+            <Link href="/app" className={styles.cta}>
+              Minha área
+            </Link>
+          ) : (
+            <>
+              <Link href="/entrar" className={styles.login}>
+                Entrar
+              </Link>
+              <Link href="/criar-conta" className={styles.cta}>
+                Criar conta
+              </Link>
+            </>
+          )}
         </div>
       </header>
       <main className={styles.content}>
-        <CatalogPage onAccess={() => router.push('/app')} />
+        <CatalogPage
+          exams={exams}
+          onAccess={() => router.push(isAuthenticated ? '/app' : `/entrar?next=${catalogNext}`)}
+          isAuthenticated={isAuthenticated}
+          onRequireAuth={() => router.push(`/entrar?next=${catalogNext}`)}
+        />
       </main>
     </div>
   )

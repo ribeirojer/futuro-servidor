@@ -16,6 +16,10 @@ import {
   Video,
 } from 'lucide-react'
 import { brand } from '@/lib/brand'
+import { getOptionalUser } from '@/lib/auth/session'
+import { getCatalogExams } from '@/lib/catalog'
+import { demoExams } from '@/lib/catalog-demo'
+import { catalogStatusLabel } from '@/lib/catalog-types'
 import styles from './home.module.css'
 
 export const metadata: Metadata = {
@@ -30,50 +34,6 @@ const nav = [
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'A cadeira', href: '#a-cadeira' },
   { label: 'Dúvidas', href: '#faq' },
-]
-
-const featuredExam = {
-  status: 'Edital aberto',
-  board: 'FGV',
-  category: 'Tribunais · Preparatório completo',
-  title: 'Tribunal de Justiça — SP',
-  role: 'Escrevente Técnico Judiciário',
-  salary: 'R$ 8.450,00',
-  hours: 420,
-  pdfs: 186,
-  mocks: 12,
-  price: 'R$ 1.079,10',
-  installment: '12x de R$ 99,92',
-  includes: [
-    'Aulas em vídeo do edital completo',
-    'PDFs esquematizados por disciplina',
-    'Simulados e revisão pós-edital',
-  ],
-}
-
-const compactExams = [
-  {
-    status: 'Autorizado',
-    board: 'Cebraspe',
-    category: 'Carreiras Policiais',
-    title: 'Polícia Federal',
-    role: 'Agente de Polícia Federal',
-    salary: 'R$ 14.164,81',
-    metrics: '560h · 242 PDFs · 15 simulados',
-    price: 'R$ 1.349,10',
-    installment: '12x de R$ 124,92',
-  },
-  {
-    status: 'Edital aberto',
-    board: 'FCC',
-    category: 'Administrativo',
-    title: 'INSS',
-    role: 'Técnico do Seguro Social',
-    salary: 'R$ 5.938,52',
-    metrics: '380h · 164 PDFs · 10 simulados',
-    price: 'R$ 899,10',
-    installment: '12x de R$ 83,25',
-  },
 ]
 
 const steps = [
@@ -184,7 +144,11 @@ function ChairLarge({
   )
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [exams, user] = await Promise.all([getCatalogExams(), getOptionalUser()])
+  const featuredExam = exams[0] ?? demoExams[0]!
+  const compactExams = (exams.length ? exams : demoExams).slice(1, 3)
+
   return (
     <>
       <script
@@ -217,11 +181,15 @@ export default function HomePage() {
             </nav>
 
             <div className={styles.headerActions}>
-              <Link href="/entrar" className={styles.loginLink}>
-                Entrar
+              <Link href={user ? '/app' : '/entrar'} className={styles.loginLink}>
+                {user ? 'Minha área' : 'Entrar'}
               </Link>
-              <Link href="/catalogo" className={`${styles.primaryButton} ${styles.headerCta}`}>
-                Começar agora <ArrowRight size={14} aria-hidden="true" />
+              <Link
+                href={user ? '/app' : '/catalogo'}
+                className={`${styles.primaryButton} ${styles.headerCta}`}
+              >
+                {user ? 'Continuar estudando' : 'Começar agora'}{' '}
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
@@ -236,11 +204,11 @@ export default function HomePage() {
                   </Link>
                 ))}
                 <div className={styles.mobileDivider} />
-                <Link href="/entrar" className={styles.mobileLink}>
-                  Entrar
+                <Link href={user ? '/app' : '/entrar'} className={styles.mobileLink}>
+                  {user ? 'Minha área' : 'Entrar'}
                 </Link>
-                <Link href="/catalogo" className={styles.mobileCta}>
-                  Começar agora
+                <Link href={user ? '/app' : '/catalogo'} className={styles.mobileCta}>
+                  {user ? 'Continuar estudando' : 'Começar agora'}
                 </Link>
               </div>
             </details>
@@ -332,10 +300,10 @@ export default function HomePage() {
                   />
                   <div>
                     <div className={styles.courseTop}>
-                      <span className={styles.courseStatus}>{featuredExam.status}</span>
+                      <span className={styles.courseStatus}>{catalogStatusLabel(featuredExam.status)}</span>
                       <span className={styles.courseBoard}>{featuredExam.board}</span>
                     </div>
-                    <p className={styles.courseCategory}>{featuredExam.category}</p>
+                    <p className={styles.courseCategory}>{featuredExam.category} · Preparatório completo</p>
                     <h3 className={styles.courseTitle}>{featuredExam.title}</h3>
                     <p className={styles.courseRole}>{featuredExam.role}</p>
                     <div className={styles.courseSalary}>
@@ -376,7 +344,7 @@ export default function HomePage() {
                 {compactExams.map((exam) => (
                   <article key={exam.title} className={`${styles.courseCard} ${styles.courseCompact}`}>
                     <div className={styles.courseTop}>
-                      <span className={styles.courseStatus}>{exam.status}</span>
+                      <span className={styles.courseStatus}>{catalogStatusLabel(exam.status)}</span>
                       <span className={styles.courseBoard}>{exam.board}</span>
                     </div>
                     <div>
@@ -389,7 +357,8 @@ export default function HomePage() {
                     </div>
                     <div className={styles.courseMetrics}>
                       <span>
-                        <Video size={12} aria-hidden="true" /> {exam.metrics}
+                        <Video size={12} aria-hidden="true" /> {exam.hours}h · {exam.pdfs} PDFs ·{' '}
+                        {exam.mocks} simulados
                       </span>
                     </div>
                     <div className={styles.courseFooter}>
@@ -567,9 +536,18 @@ export default function HomePage() {
               </div>
               <div className={styles.footerColumn}>
                 <strong>Acesso</strong>
-                <Link href="/entrar">Entrar</Link>
-                <Link href="/criar-conta">Criar conta</Link>
-                <Link href="/app">Área do aluno (demo)</Link>
+                {user ? (
+                  <>
+                    <Link href="/app">Minha área</Link>
+                    <Link href="/app/perfil">Meu perfil</Link>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/entrar">Entrar</Link>
+                    <Link href="/criar-conta">Criar conta</Link>
+                  </>
+                )}
+                <a href={`mailto:${brand.supportEmail}`}>Contato</a>
               </div>
             </div>
           </div>
