@@ -1,8 +1,17 @@
 import 'server-only'
 
+import { createPrivateKey } from 'node:crypto'
 import { importPKCS8, SignJWT } from 'jose'
 
 let privateKeyPromise: Promise<CryptoKey> | null = null
+
+function normalizePrivateKey(pem: string) {
+  if (!pem.includes('BEGIN RSA PRIVATE KEY')) return pem
+
+  return createPrivateKey({ key: pem, format: 'pem', type: 'pkcs1' })
+    .export({ type: 'pkcs8', format: 'pem' })
+    .toString()
+}
 
 export function isStreamConfigured() {
   return Boolean(
@@ -117,7 +126,7 @@ function getPrivateKey() {
     ? raw
     : Buffer.from(raw, 'base64').toString('utf8')
 
-  privateKeyPromise = importPKCS8(pem, 'RS256')
+  privateKeyPromise = importPKCS8(normalizePrivateKey(pem), 'RS256')
 
   return privateKeyPromise
 }
