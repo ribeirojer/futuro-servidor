@@ -9,12 +9,15 @@
 
 Plataforma de preparação para concursos públicos. A marca é **Futuro Servidor**; nome, tagline, domínio e cores ficam centralizados em `lib/brand.ts`, e a estratégia em [`docs/marca.md`](docs/marca.md).
 
+Design system: [`docs/design-system.md`](docs/design-system.md) · vitrine em [`/design-system`](https://trilha-bice.vercel.app/design-system).
+
 ## Status
 
 Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
+- Design system v1.0 com tokens, componentes `.ds-*` e vitrine em `/design-system`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -205,6 +208,7 @@ E2E_BASE_URL=https://trilha-bice.vercel.app RUN_MP_E2E=1 pnpm exec playwright te
 ```
 app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
+  (public)/design-system/  Vitrine do design system
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, curso, aula e perfil
   admin/             Painel de conteúdo protegido por role admin
@@ -216,6 +220,7 @@ app/
   api/webhooks/      Webhook do Mercado Pago
   api/cron/          Reconciliação de pedidos
   api/health/        Health check
+  design-system.css  Tokens e componentes globais
   auth/              Callback e confirmação de e-mail
 components/
   admin/             Shell, uploads e editor de conteúdo
@@ -257,6 +262,7 @@ supabase/
 docs/
   plano-mvp.md       Plano de produto, arquitetura e roadmap
   marca.md           Estratégia, identidade e diretrizes da marca
+  design-system.md   Tokens, componentes e regras de interface
 ```
 
 ## Banco de dados

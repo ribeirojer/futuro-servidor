@@ -99,7 +99,7 @@
 
 .primary {
   background: #f97316;
-  color: #fff;
+  color: var(--ds-accent-contrast);
 }
 
 .secondary {

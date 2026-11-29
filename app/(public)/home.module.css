@@ -1,16 +1,16 @@
 .page {
-  --navy: #0b1220;
-  --navy-2: #111c2e;
-  --navy-3: #162338;
-  --paper: #f5f7fb;
-  --white: #ffffff;
-  --ink: #0f172a;
-  --muted: #5d6b80;
-  --muted-dark: #9fb0c7;
-  --line: #dfe5ee;
-  --line-dark: #263449;
-  --blue: #2563eb;
-  --orange: #f97316;
+  --navy: var(--fs-navy-850);
+  --navy-2: var(--fs-navy-750);
+  --navy-3: var(--fs-navy-650);
+  --paper: var(--fs-paper-200);
+  --white: var(--fs-paper-50);
+  --ink: var(--fs-slate-900);
+  --muted: var(--fs-slate-500);
+  --muted-dark: var(--fs-slate-400);
+  --line: var(--fs-slate-200);
+  --line-dark: var(--fs-navy-500);
+  --blue: var(--fs-blue-600);
+  --orange: var(--fs-orange-500);
   min-height: 100vh;
   overflow-x: hidden;
   background: var(--paper);
@@ -71,7 +71,8 @@
   top: 0;
   z-index: 50;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(11, 18, 32, 0.86);
+  background: rgba(15, 23, 42, 0.86);
+  background: color-mix(in srgb, var(--navy) 86%, transparent);
   backdrop-filter: blur(14px);
 }
 

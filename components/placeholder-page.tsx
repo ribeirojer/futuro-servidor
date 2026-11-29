@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
-import { brand } from '@/lib/brand'
 
 type PlaceholderPageProps = {
   eyebrow: string
@@ -16,10 +15,10 @@ const linkStyle: CSSProperties = {
   justifyContent: 'center',
   minHeight: 40,
   padding: '0 16px',
-  border: `1px solid ${brand.colors.border}`,
+  border: '1px solid var(--ds-border)',
   borderRadius: 8,
-  background: brand.colors.surfaceStrong,
-  color: brand.colors.text,
+  background: 'var(--ds-surface-raised)',
+  color: 'var(--ds-text)',
   fontSize: 12,
   fontWeight: 600,
   textDecoration: 'none',
@@ -34,9 +33,9 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
         display: 'grid',
         placeItems: 'center',
         padding: 'clamp(20px, 5vw, 48px)',
-        background: `radial-gradient(ellipse at 78% 8%, #1d3c67 0, transparent 45%), ${brand.colors.background}`,
-        color: brand.colors.text,
-        fontFamily: 'Lexend, system-ui, sans-serif',
+        background: 'radial-gradient(ellipse at 78% 8%, #1d3c67 0, transparent 45%), var(--ds-bg)',
+        color: 'var(--ds-text)',
+        fontFamily: 'var(--ds-font-sans)',
       }}
     >
       <section
@@ -44,10 +43,10 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
           width: 'min(680px, 100%)',
           boxSizing: 'border-box',
           padding: 'clamp(24px, 4vw, 40px)',
-          border: `1px solid ${brand.colors.border}`,
+          border: '1px solid var(--ds-border)',
           borderRadius: 14,
-          background: brand.colors.surface,
-          boxShadow: '0 24px 80px rgba(0, 0, 0, 0.35)',
+          background: 'var(--ds-surface)',
+          boxShadow: 'var(--ds-shadow-lg)',
         }}
       >
         <Image
@@ -59,7 +58,7 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
         />
         <span
           style={{
-            color: '#8fa9cc',
+            color: 'var(--ds-text-muted)',
             fontSize: 10,
             fontWeight: 700,
             letterSpacing: '1.4px',
@@ -77,7 +76,7 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
         >
           {title}
         </h1>
-        <p style={{ margin: 0, color: brand.colors.muted, fontSize: 14, lineHeight: 1.7 }}>
+        <p style={{ margin: 0, color: 'var(--ds-text-muted)', fontSize: 14, lineHeight: 1.7 }}>
           {description}
         </p>
         {children}

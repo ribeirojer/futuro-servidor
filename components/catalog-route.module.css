@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #0f172a;
-  color: #e7edf7;
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 
 .header {
@@ -10,8 +10,8 @@
   justify-content: space-between;
   gap: 20px;
   padding: 16px clamp(20px, 4vw, 40px);
-  border-bottom: 1px solid #263449;
-  background: #0f172a;
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-bg);
 }
 
 .logo {
@@ -36,23 +36,23 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #9fb0c7;
+  color: var(--ds-text-muted);
   font-size: 12px;
   text-decoration: none;
 }
 
 .back:hover {
-  color: #ffffff;
+  color: var(--ds-text);
 }
 
 .login {
-  color: #c7d4e6;
+  color: var(--ds-text);
   font-size: 13px;
   text-decoration: none;
 }
 
 .login:hover {
-  color: #ffffff;
+  color: var(--ds-text-strong);
 }
 
 .cta {
@@ -61,16 +61,16 @@
   justify-content: center;
   min-height: 38px;
   padding: 0 14px;
-  border-radius: 7px;
-  background: #f97316;
-  color: #0f172a;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-accent);
+  color: var(--ds-accent-contrast);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .cta:hover {
-  background: #fb8a3c;
+  background: var(--ds-accent-hover);
 }
 
 .content {

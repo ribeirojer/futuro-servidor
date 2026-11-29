@@ -148,7 +148,7 @@
   padding: 0 13px;
   border-radius: 7px;
   background: #f97316;
-  color: #fff;
+  color: var(--ds-accent-contrast);
   font-size: 10px;
   font-weight: 700;
   text-decoration: none;

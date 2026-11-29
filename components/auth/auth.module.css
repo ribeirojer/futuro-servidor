@@ -218,7 +218,7 @@
   border: 1px solid #ea650c;
   border-radius: 8px;
   background: #f97316;
-  color: #fff;
+  color: var(--ds-accent-contrast);
   font: 700 12px 'Lexend', Arial, sans-serif;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;

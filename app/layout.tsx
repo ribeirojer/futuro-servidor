@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { brand } from '@/lib/brand'
 import './globals.css'
+import './design-system.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
