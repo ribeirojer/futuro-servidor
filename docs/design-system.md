@@ -50,9 +50,9 @@ Os temas não são “modo foco” e “modo leitura” rígidos. São duas impl
 
 ### 2.3 Legado removido
 
-O protótipo `.app-shell` foi removido de `globals.css` e o bridge correspondente saiu de `design-system.css`. O dashboard real, o shell do aluno, auth, checkout e admin já usam CSS Modules com tokens do sistema.
+O protótipo `.app-shell`, o catálogo antigo (`catalog-*`) e o checkout antigo (`checkout-page`, `checkout-*`) foram removidos de `globals.css`. O arquivo ficou restrito a imports, reset, `:root`, tema Tailwind e `body`.
 
-Ainda resta em `globals.css` o CSS específico do catálogo legado (`.catalog-*`) e do checkout antigo (`.checkout-page`, `.checkout-*`). Esses blocos podem ser removidos após a revisão das últimas telas que ainda os referenciam.
+O bridge `.app-shell` também saiu de `design-system.css`. Todas as telas atuais usam CSS Modules com tokens do sistema.
 
 ---
 
@@ -509,15 +509,18 @@ Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ri
 
 | Bloco | Estado | Próximo passo |
 |---|---|---|
-| Homepage, catálogo público, placeholders e vitrine | Usa `--ds-*` e `.ds-*` | Manter |
+| Homepage e vitrine | Usa tokens e classes `.ds-*` | Manter |
+| Catálogo público | CSS Module próprio com tokens e states | Manter |
+| Player da aula | CSS Module tokenizado e estados de loading/erro | Manter |
+| 404, loading e error | `PageHeader`/`EmptyState`/skeletons | Manter |
 | Auth | Migrado para `light-mode`, `.ds-input`, `.ds-button` e `.ds-alert` | Manter contrato e testar Google |
 | Checkout e pedido | Migrados para tokens `--ds-*`, `light-mode` e raios do sistema | Revisar estados e mensagens |
 | Área do aluno | Shell, dashboard real, curso, aula e perfil migrados para tokens e patterns | Revisar páginas antigas e limpar CSS restante |
 | Admin | Shell, dashboard, cursos e avaliações tokenizados | Revisar editor de aulas e ações destrutivas |
 | Termos e Privacidade | `LegalPage` com tokens, índice e conteúdo LGPD | Revisar com jurídico antes de publicar |
-| Protótipo antigo em `globals.css` | Sem telas usando após a migração do dashboard | Remover no próximo passe de limpeza |
+| Protótipo antigo em `globals.css` | Removido; arquivo restrito a reset, tema e body | Manter limpo |
 
-Ordem recomendada: **auth → checkout → shell do aluno → player/currículo → admin → limpeza do legado.** Migre por bloco, com screenshots de antes/depois.
+A migração principal foi concluída: **auth → checkout → shell do aluno → player/currículo → admin → catálogo/homepage/legais → limpeza do legado.** O próximo trabalho é auditoria visual e regressão, não novas camadas de tokens.
 
 ---
 
@@ -533,9 +536,10 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 ### Em andamento
 
 - Patterns de produto v1.1: page header, section header, course card, empty/error/refresh/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
-- Catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`; cada card leva à página indexável `/concursos/[slug]`. A aula real usa `LessonLayout` e o player existente.
+- Catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`; cada card leva à página indexável `/concursos/[slug]`. A aula real usa `LessonLayout` e o player tokenizado.
 - Auth, checkout e pedido migrados para `light-mode`, tokens semânticos, `.ds-input`, `.ds-button` e `.ds-alert`.
-- Shell do aluno, dashboard real, página do curso, perfil e admin migrados para tokens; dashboard e aula usam patterns.
+- Shell do aluno, dashboard real, página do curso, perfil, admin, catálogo, homepage, player e páginas legais migrados para tokens; dashboard e aula usam patterns.
+- Estados de rota: `loading.tsx`, `error.tsx` e `not-found.tsx` usando patterns do design system.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
 - Governança de UI para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md) e `AGENTS.md`.
 

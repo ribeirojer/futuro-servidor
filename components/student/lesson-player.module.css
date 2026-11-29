@@ -1,8 +1,8 @@
 .card {
   overflow: hidden;
-  border: 1px solid #29384d;
-  border-radius: 12px;
-  background: #141f32;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
 }
 
 .videoFrame {
@@ -10,8 +10,8 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, #1d3c67 0%, #142945 45%, #0b1422 100%);
-  border-bottom: 1px solid #29384d;
+    radial-gradient(ellipse at 50% 45%, var(--fs-navy-750) 0%, var(--fs-navy-850) 45%, var(--fs-navy-950) 100%);
+  border-bottom: 1px solid var(--ds-border);
 }
 
 .videoFrame iframe {
@@ -37,27 +37,27 @@
   height: 54px;
   display: grid;
   place-items: center;
-  border: 1px solid #3b5f8c;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 45%, transparent);
   border-radius: 50%;
-  background: rgba(30, 58, 95, 0.75);
-  color: #93c5fd;
+  background: color-mix(in srgb, var(--ds-primary) 22%, transparent);
+  color: var(--ds-primary);
 }
 
 .placeholderTitle {
   margin: 4px 0 0;
-  font-family: Georgia, serif;
+  font-family: var(--ds-font-serif);
   font-size: clamp(22px, 3vw, 32px);
   font-weight: 400;
   letter-spacing: -0.6px;
-  color: #f1f5f9;
+  color: var(--ds-text-strong);
 }
 
 .placeholderText {
   margin: 0;
   max-width: 420px;
-  color: #9fb3ca;
-  font-size: 10px;
-  line-height: 1.6;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
 }
 
 .loading {
@@ -67,8 +67,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #cbd5e1;
-  font-size: 10px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
 }
 
 .spinner {
@@ -82,15 +82,15 @@
 .progressTrack {
   height: 4px;
   overflow: hidden;
-  border-radius: 99px;
-  background: #263449;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-border);
 }
 
 .progressFill {
   display: block;
   height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #f97316, #fb923c);
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(90deg, var(--ds-accent), var(--ds-accent-hover));
   transition: width 0.25s linear;
 }
 
@@ -106,12 +106,12 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #8fa0b5;
-  font-size: 9px;
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
 }
 
 .time strong {
-  color: #dbe6f3;
+  color: var(--ds-text);
   font-weight: 500;
 }
 
@@ -122,8 +122,8 @@
 }
 
 .saving {
-  color: #7f90a6;
-  font-size: 8px;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
 }
 
 .completed {
@@ -132,11 +132,11 @@
   gap: 6px;
   min-height: 34px;
   padding: 0 11px;
-  border: 1px solid #238c65;
-  border-radius: 6px;
-  background: #173d32;
-  color: #a7f3d0;
-  font-size: 9px;
+  border: 1px solid color-mix(in srgb, var(--ds-success) 45%, transparent);
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-success) 12%, transparent);
+  color: var(--ds-success);
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -147,16 +147,16 @@
   justify-content: center;
   gap: 6px;
   padding: 0 12px;
-  border: 1px solid #ea650c;
-  border-radius: 6px;
-  background: #f97316;
-  color: #fff;
-  font: 700 9px 'Lexend', Arial, sans-serif;
+  border: 1px solid var(--ds-accent-hover);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-accent);
+  color: var(--ds-accent-contrast);
+  font: 700 11px var(--ds-font-sans);
   cursor: pointer;
 }
 
 .completeButton:hover:not(:disabled) {
-  background: #ea650c;
+  background: var(--ds-accent-hover);
 }
 
 .completeButton:disabled {
@@ -167,11 +167,11 @@
 .error {
   margin: 0 16px 14px;
   padding: 9px 10px;
-  border: 1px solid #7f3d3d;
-  border-radius: 6px;
-  background: #341d24;
-  color: #fca5a5;
-  font-size: 9px;
+  border: 1px solid color-mix(in srgb, var(--ds-danger) 38%, transparent);
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-danger) 12%, transparent);
+  color: var(--ds-danger);
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -196,5 +196,17 @@
   .completed {
     flex: 1;
     justify-content: center;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .progressFill {
+    transition: none;
   }
 }

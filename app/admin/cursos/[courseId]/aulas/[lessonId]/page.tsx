@@ -279,6 +279,7 @@ export default async function AdminLessonPage({
               <ConfirmButton
                 type="submit"
                 className={styles.dangerButton}
+                title="Excluir esta aula?"
                 message={`Excluir a aula "${lesson.title}"?`}
               >
                 <Trash2 size={13} aria-hidden="true" /> Excluir aula

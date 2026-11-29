@@ -245,6 +245,7 @@ export default async function AdminCoursePage({
                           <ConfirmButton
                             type="submit"
                             className={styles.dangerButton}
+                            title="Excluir este módulo?"
                             message={`Excluir o módulo "${module.title}" e todas as aulas dele?`}
                           >
                             <Trash2 size={12} aria-hidden="true" /> Excluir
@@ -464,6 +465,7 @@ export default async function AdminCoursePage({
           <ConfirmButton
             type="submit"
             className={styles.dangerButton}
+            title="Excluir este curso?"
             message={`Excluir o curso "${course.title}" e todo o conteúdo dele?`}
           >
             <Trash2 size={13} aria-hidden="true" /> Excluir curso

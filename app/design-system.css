@@ -274,13 +274,6 @@
   --ds-focus: var(--fs-orange-400);
 }
 
-/* Contraste em CTAs legados */
-.primary-button,
-.catalog-cta,
-.checkout-primary {
-  color: var(--ds-accent-contrast);
-}
-
 /* Global focus and selection */
 
 ::selection {
