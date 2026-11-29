@@ -40,7 +40,10 @@ test.describe('fluxo de autenticação', () => {
     })
 
     if (pendingOrderId) {
+      await admin.from('entitlements').delete().eq('user_id', userId)
       await admin.from('orders').delete().eq('id', pendingOrderId)
+    } else {
+      await admin.from('entitlements').delete().eq('user_id', userId)
     }
 
     await admin.auth.admin.deleteUser(userId)
@@ -123,6 +126,16 @@ test.describe('fluxo de autenticação', () => {
       raw: {},
     })
 
+    const { error: entitlementError } = await admin.from('entitlements').insert({
+      user_id: userId,
+      product_id: product.id,
+      order_id: pendingOrder.id,
+      granted_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 365 * 86_400_000).toISOString(),
+    })
+
+    if (entitlementError) throw entitlementError
+
     await page.goto(`/pedido/${pendingOrder.id}`)
     await expect(page.getByRole('heading', { name: /Finalize seu pagamento/ })).toBeVisible()
     await expect(page.getByText(/atualiza sozinha/)).toBeVisible()
@@ -132,6 +145,51 @@ test.describe('fluxo de autenticação', () => {
     const orderData = await orderResponse.json()
     expect(orderData.status).toBe('pending')
     expect(orderData.items[0].title).toContain('Tribunal de Justiça')
+
+    const { data: course, error: courseError } = await admin
+      .from('courses')
+      .select('id, title')
+      .eq('product_id', product.id)
+      .order('order_index')
+      .limit(1)
+      .single()
+
+    if (courseError) throw courseError
+
+    const { data: moduleRow, error: moduleError } = await admin
+      .from('modules')
+      .select('id')
+      .eq('course_id', course.id)
+      .order('order_index')
+      .limit(1)
+      .single()
+
+    if (moduleError) throw moduleError
+
+    const { data: lessonRow, error: lessonError } = await admin
+      .from('lessons')
+      .select('id, title')
+      .eq('module_id', moduleRow.id)
+      .order('order_index')
+      .limit(1)
+      .single()
+
+    if (lessonError) throw lessonError
+
+    await page.goto('/app/meus-pacotes')
+    await expect(page.getByText('Tribunal de Justiça — SP').first()).toBeVisible()
+
+    await page.goto(`/app/curso/${course.id}`)
+    await expect(page.getByRole('heading', { name: course.title })).toBeVisible()
+
+    await page.goto(`/app/curso/${course.id}/aula/${lessonRow.id}`)
+    await expect(page.getByRole('heading', { name: lessonRow.title })).toBeVisible()
+
+    await page.getByRole('button', { name: /Marcar como concluída/ }).click()
+    await expect(page.getByText(/Aula concluída/)).toBeVisible()
+
+    await page.reload()
+    await expect(page.getByText(/Aula concluída/)).toBeVisible()
 
     await page.goto('/app/perfil')
     await expect(page.getByRole('heading', { name: 'Aluno E2E' })).toBeVisible()

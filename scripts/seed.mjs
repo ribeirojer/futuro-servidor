@@ -20,6 +20,31 @@ function slugify(value) {
     .replace(/(^-|-$)/g, '')
 }
 
+async function ensureModule(courseId, title, orderIndex) {
+  const { data: existing, error } = await supabase
+    .from('modules')
+    .select('id')
+    .eq('course_id', courseId)
+    .eq('title', title)
+    .maybeSingle()
+
+  if (error) throw error
+  if (existing) return existing.id
+
+  const { data, error: insertError } = await supabase
+    .from('modules')
+    .insert({
+      course_id: courseId,
+      title,
+      order_index: orderIndex,
+    })
+    .select('id')
+    .single()
+
+  if (insertError) throw insertError
+  return data.id
+}
+
 const catalog = [
   {
     exam: {
@@ -289,20 +314,56 @@ for (const item of catalog) {
   if (productError) throw productError
 
   for (const [index, title] of item.courses.entries()) {
-    const { error } = await supabase.from('courses').upsert(
-      {
-        product_id: product.id,
-        slug: slugify(title),
-        title,
-        order_index: index + 1,
-      },
-      { onConflict: 'product_id,slug' }
-    )
+    const { data: course, error } = await supabase
+      .from('courses')
+      .upsert(
+        {
+          product_id: product.id,
+          slug: slugify(title),
+          title,
+          order_index: index + 1,
+        },
+        { onConflict: 'product_id,slug' }
+      )
+      .select('id')
+      .single()
 
     if (error) throw error
+
+    const moduleId = await ensureModule(course.id, 'Módulo 01 — Fundamentos', 1)
+
+    const lessons = [
+      {
+        slug: 'aula-01-fundamentos',
+        title: 'Aula 01 — Fundamentos',
+        duration_seconds: 1800,
+      },
+      {
+        slug: 'aula-02-aplicacao',
+        title: 'Aula 02 — Aplicação',
+        duration_seconds: 2100,
+      },
+    ]
+
+    for (const [lessonIndex, lesson] of lessons.entries()) {
+      const { error: lessonError } = await supabase.from('lessons').upsert(
+        {
+          module_id: moduleId,
+          slug: lesson.slug,
+          title: lesson.title,
+          duration_seconds: lesson.duration_seconds,
+          is_free: index === 0 && lessonIndex === 0,
+          order_index: lessonIndex + 1,
+          published_at: new Date().toISOString(),
+        },
+        { onConflict: 'module_id,slug' }
+      )
+
+      if (lessonError) throw lessonError
+    }
   }
 
-  console.log(`seed: ${item.product.title} (${item.courses.length} disciplinas)`)
+  console.log(`seed: ${item.product.title} (${item.courses.length} disciplinas, 2 aulas cada)`)
 }
 
 const { error: couponError } = await supabase.from('coupons').upsert(

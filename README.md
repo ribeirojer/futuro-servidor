@@ -11,19 +11,20 @@ Plataforma de preparação para concursos públicos. A marca é **Futuro Servido
 
 ## Status
 
-Etapas 0, 1 e 2 implementadas (28–29/11/2026):
+Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com sete migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
-- Catálogo e homepage lendo do banco, com seed de 6 concursos e suas disciplinas.
+- Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
-- Testes E2E de login, catálogo, checkout, pedido pendente, assinatura de webhook e cron.
+- Área do aluno com meus pacotes, curso, aulas, player Cloudflare Stream, progresso e retomada.
+- Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook e cron.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
@@ -135,6 +136,31 @@ Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Sit
 
 Enquanto as credenciais não estiverem configuradas, a página de checkout continua navegável e a cotação de cupom funciona, mas os botões de pagamento ficam desabilitados.
 
+## Vídeo e área do aluno
+
+- `/app/meus-pacotes` lista os pacotes ativos, validade e disciplinas.
+- `/app/curso/[courseId]` mostra módulos, aulas, progresso e o botão de continuar.
+- `/app/curso/[courseId]/aula/[lessonId]` entrega o player, materiais, navegação e conclusão.
+- O player usa o **Cloudflare Stream** oficial com token assinado de 2 horas.
+- O progresso é salvo a cada ~15 segundos, ao pausar e ao concluir; a aula retoma de onde parou.
+- Aulas gratuitas são liberadas sem entitlement; as demais exigem acesso ao pacote.
+- Sem `stream_uid` ou sem credenciais do Cloudflare, a página mostra o estado “Aula em produção” e permite concluir manualmente para testar o progresso.
+
+**Para ativar os vídeos:**
+
+1. No Cloudflare Stream, crie um API Token e uma chave de assinatura RS256.
+2. Adicione no `.env.local` e na Vercel:
+   - `CLOUDFLARE_ACCOUNT_ID`
+   - `CLOUDFLARE_STREAM_API_TOKEN`
+   - `CLOUDFLARE_STREAM_SIGNING_KEY_ID`
+   - `CLOUDFLARE_STREAM_SIGNING_PRIVATE_KEY_B64` (PEM em base64)
+   - `NEXT_PUBLIC_CLOUDFLARE_STREAM_CUSTOMER_CODE`
+3. Em cada vídeo, ative `requireSignedURLs` e configure `allowedOrigins` para o domínio.
+4. Suba o vídeo, aguarde o status `ready` e vincule o UID em `lessons.stream_uid`.
+5. Redeploy. O player busca o token em `/api/video/token` somente após validar sessão e acesso.
+
+O seed cria 64 aulas de demonstração sem vídeo. Para publicar conteúdo real, use o Supabase Studio ou o script de seed/admin mínimo (Etapa 3.5).
+
 ## Testes
 
 ```bash
@@ -153,9 +179,11 @@ O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa a
 app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
-  (app)/app/         Dashboard, perfil e áreas do aluno
+  (app)/app/         Dashboard, meus pacotes, curso, aula e perfil
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido
+  api/progress/      Progresso das aulas
+  api/video/         Token assinado do Cloudflare Stream
   api/webhooks/      Webhook do Mercado Pago
   api/cron/          Reconciliação de pedidos
   api/health/        Health check
@@ -163,12 +191,14 @@ app/
 components/
   auth/              Layout e formulários de autenticação
   checkout/          Checkout real e acompanhamento do pedido
+  student/           Shell, player, pacotes, curso e aula
   ui/                Componentes shadcn
   catalog-page.tsx   Catálogo e modal de pacote
   catalog-route.tsx  Rota pública do catálogo
   student-dashboard.tsx
 lib/
   auth/              Sessão, actions e validação de next
+  cloudflare/        Token assinado do Stream
   email/             E-mail transacional (Resend)
   payments/          Mercado Pago, preços, webhook e fulfillment
   supabase/          Clientes browser/server/admin/public e proxy
@@ -177,6 +207,7 @@ lib/
   catalog-demo.ts    Fallback de demonstração
   catalog-types.ts   Tipos compartilhados do catálogo
   database.types.ts  Tipos gerados do Supabase
+  format.ts          Moeda, duração e datas
 tests/
   auth.spec.ts       E2E de auth, checkout e pedido
   payments.spec.ts   Assinatura de webhook e proteção do cron
@@ -212,6 +243,7 @@ Migrações aplicadas:
 5. `20261129120000_grant_service_role.sql` — garante os privilégios do `service_role` nas tabelas e funções.
 6. `20261129140000_product_metrics.sql` — métricas de vitrine (`video_hours`, `pdf_count`, `mock_count`, `display_order`).
 7. `20261129150000_coupon_functions.sql` — consumo e liberação atômica de cupons.
+8. `20261129160000_free_lesson_access.sql` — aulas gratuitas contam como acesso para progresso e materiais.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
@@ -256,8 +288,9 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
-2. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
-3. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
-4. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
-5. Etapa 4: endurecimento, observabilidade e lançamento.
+1. Configurar Cloudflare Stream, subir o vídeo piloto e vincular `lessons.stream_uid`.
+2. Executar a **Etapa 3.5**: admin mínimo para cursos, aulas, upload e materiais.
+3. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
+4. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
+5. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
+6. Etapa 4: endurecimento, observabilidade e lançamento.

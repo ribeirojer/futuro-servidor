@@ -821,13 +821,13 @@ SENTRY_DSN=
 
 ## 14. Próximos passos
 
-As Etapas 0, 1 e 2 estão implementadas. O caminho agora:
+As Etapas 0, 1, 2 e 3 estão implementadas. O caminho agora:
 
-1. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
-2. Configurar Site URL/Redirect URLs, provider Google e SMTP de produção no Supabase.
-3. **Registrar o domínio** `futuroservidor.com.br` (e `.com`) e reservar os handles da marca.
-4. Gravar um **vídeo piloto** de 10–15 minutos com legenda para validar encoding, token e player.
-5. Executar a **Etapa 3**: player Cloudflare Stream, progresso e área do aluno.
+1. Configurar Cloudflare Stream, subir o vídeo piloto e vincular `lessons.stream_uid`.
+2. Executar a **Etapa 3.5**: admin mínimo para cursos, aulas, upload e materiais.
+3. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
+4. Configurar Site URL/Redirect URLs, provider Google e SMTP de produção no Supabase.
+5. **Registrar o domínio** `futuroservidor.com.br` (e `.com`) e reservar os handles da marca.
 6. Definir preço, parcelamento e política de reembolso antes do lançamento.
 
 Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O lançamento só acontece quando houver biblioteca inicial + domínio + contas aprovadas.
@@ -842,7 +842,7 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Estrutura de rotas: públicas, autenticação, área do aluno e health check.
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** em **São Paulo (`sa-east-1`)**, acessado pelo pooler `aws-0-sa-east-1`.
-- Sete migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas, grants mínimos, grants do `service_role`, métricas de vitrine e funções de cupom.
+- Oito migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas, grants mínimos, grants do `service_role`, métricas de vitrine, funções de cupom e acesso a aulas gratuitas.
 - RLS ativa nas 14 tabelas; lint de schema sem erros; smoke test público `200` e dados sensíveis `401`.
 - `lib/database.types.ts` gerado a partir das mesmas migrações.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
@@ -882,4 +882,18 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 
 **Pendências da Etapa 2:** adicionar `MERCADO_PAGO_ACCESS_TOKEN`, `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY` e `MERCADO_PAGO_WEBHOOK_SECRET`, configurar o webhook de Orders e testar Pix/cartão no sandbox. Enquanto isso, o checkout mostra o aviso de pagamentos em configuração.
 
-**Próxima etapa:** testar o checkout no sandbox e seguir para a Etapa 3 — player Cloudflare Stream, progresso e retomada.
+### 29/11/2026 — Etapa 3 implementada
+
+- `/app/meus-pacotes` com pacotes ativos, validade e disciplinas.
+- `/app/curso/[courseId]` com módulos, aulas, progresso e continuar de onde parou.
+- `/app/curso/[courseId]/aula/[lessonId]` com player, materiais, navegação e conclusão.
+- Player Cloudflare Stream via token RS256 de 2 horas, emitido em `/api/video/token` após validar sessão e acesso.
+- Progresso salvo em `/api/progress` a cada ~15s, ao pausar e ao concluir; retomada por `position_seconds`.
+- Aulas gratuitas liberadas sem entitlement; demais exigem pacote ativo.
+- Seed com 64 aulas de demonstração (sem vídeo); estado “Aula em produção” e conclusão manual.
+- E2E cobre meus pacotes, curso, aula, conclusão e persistência após reload.
+- Build, lint, typecheck, `db:lint` e `smoke:rls` passando.
+
+**Pendências da Etapa 3:** configurar Cloudflare Stream (API token, signing key, customer code), subir o vídeo piloto, marcar `requireSignedURLs`/`allowedOrigins` e vincular `lessons.stream_uid`. Sem isso, o player fica no estado de demonstração.
+
+**Próxima etapa:** Etapa 3.5 — admin mínimo de conteúdo (cursos, aulas, upload e materiais), antes do lançamento.
