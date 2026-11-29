@@ -686,8 +686,8 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Marca definida: **Futuro Servidor**; configuração em `lib/brand.ts` e brandbook em `docs/marca.md`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Estrutura de rotas: públicas, autenticação, área do aluno e health check.
-- Projeto Supabase atual: **`dglddutznhfghnyvehez`** em **us-west-2 (Oregon)**, acessado pelo pooler `aws-1-us-west-2`.
-- Quatro migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas e grants mínimos.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** em **São Paulo (`sa-east-1`)**, acessado pelo pooler `aws-0-sa-east-1`.
+- Cinco migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas, grants mínimos e grants do `service_role`.
 - RLS ativa nas 14 tabelas; lint de schema sem erros; smoke test público `200` e dados sensíveis `401`.
 - `lib/database.types.ts` gerado a partir das mesmas migrações.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
@@ -695,8 +695,6 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - CI no GitHub Actions: lint, typecheck e build passando.
 - `.env.local` local preenchido e ignorado pelo Git.
 
-**Pendências da Etapa 0:** configurar Site URL/redirects no Supabase novo e o domínio definitivo. O projeto antigo `trilha-dev` (`hjtcwnpquzdomvihdccj`, São Paulo) foi substituído e pode ser excluído.
-
-**Atenção:** o Supabase está em Oregon e a Vercel em São Paulo; se a latência incomodar, recriar o projeto em `sa-east-1` é rápido, pois o schema é o mesmo.
+**Pendências da Etapa 0:** configurar Site URL/redirects no Supabase novo e o domínio definitivo. Os projetos antigos `trilha-dev` (`hjtcwnpquzdomvihdccj`, São Paulo) e o de Oregon (`dglddutznhfghnyvehez`) foram substituídos e podem ser excluídos.
 
 **Próxima etapa:** autenticação com Supabase, middleware, seed do catálogo e integração da home ao banco.

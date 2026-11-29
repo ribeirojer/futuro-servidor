@@ -18,7 +18,7 @@ Etapa 0 concluída em 28/11/2026:
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/app`.
 - Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
-- Projeto Supabase atual: **`dglddutznhfghnyvehez`** (West US / Oregon), com quatro migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com cinco migrações aplicadas e RLS validada.
 - Tipos TypeScript do banco em `lib/database.types.ts` (gerados a partir das mesmas migrações).
 - Smoke test de RLS: catálogo público responde `200`; dados sensíveis negam `anon` com `401`.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
@@ -78,7 +78,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 
 Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
 
-> O projeto Supabase atual está em **us-west-2 (Oregon)**, enquanto as funções da Vercel estão em `gru1` (São Paulo). Isso adiciona latência. Se necessário, recrie o projeto em `sa-east-1` e reaplique as migrações — o schema é o mesmo.
+> Supabase e Vercel estão na mesma região (São Paulo), reduzindo a latência das consultas e do login.
 
 **Pendente:** adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel (podem ser copiadas do `.env.local` local) antes da Etapa 1.
 
@@ -115,9 +115,9 @@ docs/
 
 ## Banco de dados
 
-Projeto atual: **`dglddutznhfghnyvehez`**, região **us-west-2 (Oregon)**, acessado pelo pooler `aws-1-us-west-2.pooler.supabase.com`.
+Projeto atual: **`lfomqpmlcvbyiwqvcoyj`**, região **São Paulo (`sa-east-1`)**, acessado pelo pooler `aws-0-sa-east-1.pooler.supabase.com`.
 
-O projeto antigo `trilha-dev` (`hjtcwnpquzdomvihdccj`, São Paulo) foi substituído e pode ser excluído.
+Os projetos antigos `trilha-dev` (`hjtcwnpquzdomvihdccj`, São Paulo) e o de Oregon (`dglddutznhfghnyvehez`) foram substituídos e podem ser excluídos.
 
 Migrações aplicadas:
 
@@ -125,6 +125,7 @@ Migrações aplicadas:
 2. `20261128130000_harden_functions.sql` — revogação de execução pública de funções `security definer` e fixação de `search_path`.
 3. `20261128140000_optimize_admin_policies.sql` — políticas de admin separadas por operação.
 4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
+5. `20261129120000_grant_service_role.sql` — garante os privilégios do `service_role` nas tabelas e funções.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
