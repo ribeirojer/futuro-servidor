@@ -12,6 +12,7 @@ import {
   Video,
 } from 'lucide-react'
 import { CourseCard } from '@/components/patterns/course-card'
+import { CourseReviews } from '@/components/course-reviews'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { brand } from '@/lib/brand'
@@ -19,9 +20,18 @@ import { toCourseCardData } from '@/lib/catalog-card'
 import { catalogStatusLabel, catalogStatusTone } from '@/lib/catalog-types'
 import type { CatalogExam } from '@/lib/catalog-types'
 import { getCourseFaq } from '@/lib/course-faq'
+import type { ProductReview } from '@/lib/reviews'
 import styles from './course-detail.module.css'
 
-export function CourseDetail({ exam, related = [] }: { exam: CatalogExam; related?: CatalogExam[] }) {
+export function CourseDetail({
+  exam,
+  related = [],
+  reviews = [],
+}: {
+  exam: CatalogExam
+  related?: CatalogExam[]
+  reviews?: ProductReview[]
+}) {
   const discount =
     exam.compareAtCents > exam.priceCents
       ? Math.round((1 - exam.priceCents / exam.compareAtCents) * 100)
@@ -245,6 +255,8 @@ export function CourseDetail({ exam, related = [] }: { exam: CatalogExam; relate
             ))}
           </div>
         </section>
+
+        <CourseReviews reviews={reviews} />
 
         {related.length ? (
           <section className={styles.related} aria-label="Outros preparatórios">

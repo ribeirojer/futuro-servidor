@@ -1046,6 +1046,174 @@
   background: transparent;
 }
 
+.reviewStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.reviewStat {
+  padding: 14px 16px;
+  border: 1px solid #29384d;
+  border-radius: 8px;
+  background: #141f32;
+}
+
+.reviewStat strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.reviewStat span {
+  display: block;
+  margin-top: 3px;
+  color: #8b9ab0;
+  font-size: 9px;
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reviewCard {
+  padding: 18px;
+  border: 1px solid #29384d;
+  border-radius: 9px;
+  background: #141f32;
+}
+
+.reviewTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reviewProduct {
+  display: block;
+  color: #e7edf7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reviewMeta {
+  display: block;
+  margin-top: 4px;
+  color: #8192a8;
+  font-size: 9px;
+}
+
+.reviewStatus {
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.reviewStatus[data-status='pending'] {
+  border-color: #795a2d;
+  background: #3a2b18;
+  color: #fbbf24;
+}
+
+.reviewStatus[data-status='published'] {
+  border-color: #247553;
+  background: #173d32;
+  color: #a7f3d0;
+}
+
+.reviewStatus[data-status='rejected'] {
+  border-color: #7f3d3d;
+  background: #341d24;
+  color: #fca5a5;
+}
+
+.reviewRating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 10px;
+  color: #f6b655;
+}
+
+.reviewRating span {
+  margin-left: 5px;
+  color: #8192a8;
+  font-size: 9px;
+}
+
+.reviewTitle {
+  margin: 10px 0 5px;
+  color: #e7edf7;
+  font-size: 13px;
+}
+
+.reviewBody {
+  margin: 0;
+  color: #aab6c8;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.reviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #29364a;
+}
+
+.reviewPrimary,
+.reviewSecondary,
+.reviewGhost {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font: 600 9px 'Lexend', Arial, sans-serif;
+  cursor: pointer;
+}
+
+.reviewPrimary {
+  border: 1px solid #ea650c;
+  background: #f97316;
+  color: #fff;
+}
+
+.reviewPrimary:hover {
+  background: #ea650c;
+}
+
+.reviewSecondary {
+  border: 1px solid #7f3d3d;
+  background: #341d24;
+  color: #fca5a5;
+}
+
+.reviewSecondary:hover {
+  background: #42242b;
+}
+
+.reviewGhost {
+  border: 1px solid #34445b;
+  background: transparent;
+  color: #aab6c8;
+}
+
+.reviewGhost:hover {
+  border-color: #526580;
+  color: #e7edf7;
+}
+
 @media (max-width: 1080px) {
   .statsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1147,5 +1315,13 @@
   .inlineFields {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .reviewStats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reviewStat:last-child {
+    grid-column: 1 / -1;
   }
 }

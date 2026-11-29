@@ -6,6 +6,7 @@ import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { getCatalogExamPage } from '@/lib/catalog'
 import { getCourseFaq } from '@/lib/course-faq'
+import { averageRating, getPublishedProductReviews } from '@/lib/reviews'
 
 type ExamPageProps = {
   params: Promise<{ slug: string }>
@@ -59,6 +60,8 @@ export default async function ExamPage({ params }: ExamPageProps) {
 
   const baseUrl = brand.url.replace(/\/$/, '')
   const faq = getCourseFaq(exam)
+  const reviews = await getPublishedProductReviews(exam.id)
+  const reviewAverage = averageRating(reviews)
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -69,6 +72,15 @@ export default async function ExamPage({ params }: ExamPageProps) {
     url: `${baseUrl}/concursos/${exam.slug}`,
     brand: { '@type': 'Brand', name: brand.name },
     category: 'Curso preparatório para concurso público',
+    ...(reviews.length
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: reviewAverage.toFixed(1),
+            reviewCount: reviews.length,
+          },
+        }
+      : {}),
     offers: {
       '@type': 'Offer',
       url: `${baseUrl}/concursos/${exam.slug}`,
@@ -117,7 +129,7 @@ export default async function ExamPage({ params }: ExamPageProps) {
         backHref="/catalogo"
         backLabel="Voltar ao catálogo"
       />
-      <CourseDetail exam={exam} related={related} />
+      <CourseDetail exam={exam} related={related} reviews={reviews} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}

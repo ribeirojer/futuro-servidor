@@ -21,6 +21,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Patterns de produto v1.1 em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader`, `EmptyState` e `CourseCard`.
 - Páginas de concurso indexáveis em `/concursos/[slug]`, com conteúdo programático, FAQ, preparatórios relacionados, nota do fundador, canonical, JSON-LD, sitemap e robots.
 - Aula real usa `LessonLayout` com player, materiais, currículo, progresso do curso e navegação entre aulas.
+- Avaliações reais: aluno com acesso envia nota e depoimento no curso; admin modera em `/admin/avaliacoes`; só publicadas aparecem na página do concurso.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -270,6 +271,7 @@ docs/
   marca.md           Estratégia, identidade e diretrizes da marca
   design-system.md   Tokens, componentes e regras de interface
   patterns.md        Contratos dos padrões de produto
+  avaliacoes.md      Coleta, moderação e exibição de avaliações
   ui-rules.md        Regras de UI para pessoas e agentes
   producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
   prompts/roteiro-videoaula.md  Prompt de geração de roteiro

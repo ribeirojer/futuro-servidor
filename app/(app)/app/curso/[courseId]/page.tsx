@@ -10,6 +10,8 @@ import {
   PlayCircle,
 } from 'lucide-react'
 import { StudentShell } from '@/components/student/student-shell'
+import { CourseReviewForm } from '@/components/student/course-review-form'
+import type { ExistingProductReview } from '@/components/student/course-review-form'
 import { requireUser } from '@/lib/auth/session'
 import { formatDuration } from '@/lib/format'
 import { isEntitlementActive } from '@/lib/payments/entitlement'
@@ -155,6 +157,22 @@ export default async function CoursePage({
     )
   }
 
+  const { data: review } = await supabase
+    .from('product_reviews')
+    .select('rating, title, body, status')
+    .eq('user_id', user.id)
+    .eq('product_id', product.id)
+    .maybeSingle()
+
+  const initialReview: ExistingProductReview | null = review
+    ? {
+        rating: review.rating,
+        title: review.title,
+        body: review.body,
+        status: review.status as ExistingProductReview['status'],
+      }
+    : null
+
   const modules = [...(course.modules ?? [])]
     .sort((a, b) => a.order_index - b.order_index)
     .map(module => ({
@@ -281,6 +299,14 @@ export default async function CoursePage({
           </section>
         ))}
       </div>
+
+      <CourseReviewForm
+        productId={product.id}
+        productSlug={product.slug}
+        productTitle={product.title}
+        courseId={course.id}
+        initialReview={initialReview}
+      />
     </StudentShell>
   )
 }
