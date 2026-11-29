@@ -9,7 +9,7 @@
 
 Plataforma de preparação para concursos públicos. A marca é **Futuro Servidor**; nome, tagline, domínio e cores ficam centralizados em `lib/brand.ts`, e a estratégia em [`docs/marca.md`](docs/marca.md).
 
-Design system: [`docs/design-system.md`](docs/design-system.md) · vitrine em [`/design-system`](https://trilha-bice.vercel.app/design-system).
+Design system: [`docs/design-system.md`](docs/design-system.md) · patterns: [`docs/patterns.md`](docs/patterns.md) · regras de UI: [`docs/ui-rules.md`](docs/ui-rules.md) · vitrine em [`/design-system`](https://trilha-bice.vercel.app/design-system).
 
 ## Status
 
@@ -18,7 +18,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Design system v2.0 com tokens em camadas, estados, componentes `.ds-*` e vitrine interativa em `/design-system`.
-- Patterns de produto em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader` e `EmptyState`.
+- Patterns de produto v1.1 em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader` e `EmptyState`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -266,6 +266,9 @@ docs/
   marca.md           Estratégia, identidade e diretrizes da marca
   design-system.md   Tokens, componentes e regras de interface
   patterns.md        Contratos dos padrões de produto
+  ui-rules.md        Regras de UI para pessoas e agentes
+  producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
+  prompts/roteiro-videoaula.md  Prompt de geração de roteiro
 ```
 
 ## Banco de dados

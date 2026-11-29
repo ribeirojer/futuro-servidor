@@ -16,12 +16,12 @@ export type CourseCardData = {
   category: string
   title: string
   role: string
-  salary: string
-  metrics: CourseCardMetric[]
+  salary?: string
+  metrics?: CourseCardMetric[]
   price: string
-  installment: string
+  installment?: string
   includes?: string[]
-  href: string
+  href?: string
 }
 
 export type CourseCardProps = {
@@ -44,6 +44,15 @@ const ctaClasses = {
   compact: 'ds-button ds-button--secondary ds-button--sm',
 } as const
 
+/**
+ * CourseCard follows three information levels:
+ * 1. Decision — status, exam, role.
+ * 2. Value — salary, coverage metrics, includes.
+ * 3. Purchase — price, installment, CTA.
+ *
+ * `compact` only keeps levels 1 and 3 plus salary. It is a comparison
+ * card, not a smaller landing page.
+ */
 export function CourseCard({
   course,
   variant = 'default',
@@ -53,9 +62,22 @@ export function CourseCard({
   const titleId = `course-${course.id}-title`
   const variantClass =
     variant === 'featured' ? styles.featured : variant === 'compact' ? styles.compact : ''
+  const showValueDetails = variant !== 'compact'
+  const showIncludes = variant === 'featured' && Boolean(course.includes?.length)
+  const cta =
+    footerAction ??
+    (course.href ? (
+      <Link href={course.href} className={ctaClasses[variant]}>
+        {ctaLabel} <ArrowRight size={14} aria-hidden="true" />
+      </Link>
+    ) : null)
 
   return (
-    <article className={`${styles.card} ${variantClass}`} aria-labelledby={titleId}>
+    <article
+      className={`${styles.card} ${variantClass}`}
+      aria-labelledby={titleId}
+      data-variant={variant}
+    >
       <div className={styles.top}>
         <span className={`ds-badge ${badgeTones[course.statusTone ?? 'accent']}`}>
           {course.status}
@@ -64,30 +86,34 @@ export function CourseCard({
       </div>
 
       <div>
-        <span className={styles.category}>{course.category}</span>
+        {variant !== 'compact' ? <span className={styles.category}>{course.category}</span> : null}
         <h3 id={titleId} className={styles.title}>
           {course.title}
         </h3>
         <p className={styles.role}>{course.role}</p>
       </div>
 
-      <div className={styles.salary}>
-        <span className={styles.salaryLabel}>Remuneração</span>
-        <strong className={styles.salaryValue}>{course.salary}</strong>
-      </div>
+      {course.salary ? (
+        <div className={styles.salary}>
+          <span className={styles.salaryLabel}>Remuneração</span>
+          <strong className={styles.salaryValue}>{course.salary}</strong>
+        </div>
+      ) : null}
 
-      <div className={styles.metrics}>
-        {course.metrics.map((metric, index) => (
-          <span className={styles.metric} key={index}>
-            {metric.icon}
-            <span>{metric.label}</span>
-          </span>
-        ))}
-      </div>
+      {showValueDetails && course.metrics?.length ? (
+        <div className={styles.metrics}>
+          {course.metrics.map((metric, index) => (
+            <span className={styles.metric} key={index}>
+              {metric.icon}
+              <span>{metric.label}</span>
+            </span>
+          ))}
+        </div>
+      ) : null}
 
-      {course.includes?.length ? (
+      {showIncludes ? (
         <ul className={styles.includes}>
-          {course.includes.map((item) => (
+          {course.includes?.map((item) => (
             <li key={item}>
               <Check size={13} aria-hidden="true" /> {item}
             </li>
@@ -99,15 +125,9 @@ export function CourseCard({
         <div className={styles.price}>
           <span>À vista no Pix</span>
           <strong>{course.price}</strong>
-          <small>ou {course.installment}</small>
+          {course.installment ? <small>ou {course.installment}</small> : null}
         </div>
-        <div className={styles.cta}>
-          {footerAction ?? (
-            <Link href={course.href} className={ctaClasses[variant]}>
-              {ctaLabel} <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          )}
-        </div>
+        {cta ? <div className={styles.cta}>{cta}</div> : null}
       </div>
     </article>
   )

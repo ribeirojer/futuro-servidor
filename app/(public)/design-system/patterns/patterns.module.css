@@ -134,6 +134,20 @@
   gap: 8px;
 }
 
+.previewStack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.refreshRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-border);
+}
+
 .cards {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;

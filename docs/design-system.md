@@ -370,19 +370,20 @@ A matriz visual está na vitrine em [`/design-system#estados`](https://trilha-bi
 
 ## 8. Padrões de produto
 
-Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva está em `components/patterns` e na vitrine [`/design-system/patterns`](https://trilha-bice.vercel.app/design-system/patterns). Contratos detalhados em [`docs/patterns.md`](patterns.md).
+Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva está em `components/patterns` e na vitrine [`/design-system/patterns`](https://trilha-bice.vercel.app/design-system/patterns). Contratos detalhados em [`docs/patterns.md`](patterns.md); regras para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md).
 
 | Pattern | Componente | Estado |
 |---|---|---|
-| Page header | `PageHeader` | Implementado |
-| Section header | `SectionHeader` | Implementado |
-| Course card | `CourseCard` | Implementado |
+| Page header | `PageHeader` | Implementado · breadcrumb, meta e ações opcionais |
+| Section header | `SectionHeader` | Implementado · meta/contador |
+| Course card | `CourseCard` | Implementado · hierarquia em 3 níveis |
 | Empty state | `EmptyState` | Implementado e aplicado no catálogo |
 | Error state | `ErrorState` | Implementado |
 | Loading skeleton | `CourseCardSkeleton` | Implementado |
-| Form layout | `FormLayout` + `FormField` | Implementado |
-| Confirmation dialog | `ConfirmDialog` | Implementado |
-| Lesson layout | `LessonLayout` | Implementado |
+| Refresh | `RefreshingState` | Implementado |
+| Form layout | `FormLayout` + `FormField` | Implementado · 1 coluna por padrão |
+| Confirmation dialog | `ConfirmDialog` | Implementado · confirmação assíncrona |
+| Lesson layout | `LessonLayout` | Implementado · status e navegação |
 | Course catalog | — | Migração incremental |
 
 O catálogo público já usa `SectionHeader` e `EmptyState`. Page header, section header, course card, form layout e lesson layout estão demonstrados na vitrine. O catálogo completo, checkout e admin migram por bloco.
@@ -390,9 +391,11 @@ O catálogo público já usa `SectionHeader` e `EmptyState`. Page header, sectio
 ### Regras
 
 - Use o pattern antes de criar composição nova.
-- Pattern novo só entra com contrato, estados e responsividade.
+- Pattern novo só entra com contrato, estados, comportamento e responsividade.
 - Não copie o markup da vitrine; importe de `components/patterns`.
-- Empty, loading e error são obrigatórios em toda tela assíncrona.
+- Empty, loading, refresh e error são obrigatórios em toda tela assíncrona.
+- Não crie variante local para resolver uma necessidade que o pattern já cobre.
+- Se a composição existe em uma única tela, ainda não é pattern.
 
 ---
 

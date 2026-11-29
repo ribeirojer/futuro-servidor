@@ -6,14 +6,20 @@ export type SectionHeaderProps = {
   title: string
   description?: string
   action?: ReactNode
+  meta?: ReactNode
   level?: 2 | 3
 }
 
+/**
+ * SectionHeader separates blocks inside one page. `action` is a reading
+ * action, not a sales CTA. `meta` carries counts, filters or status.
+ */
 export function SectionHeader({
   kicker,
   title,
   description,
   action,
+  meta,
   level = 2,
 }: SectionHeaderProps) {
   const Title = level === 3 ? 'h3' : 'h2'
@@ -25,7 +31,12 @@ export function SectionHeader({
         <Title className={styles.title}>{title}</Title>
         {description ? <p className={styles.description}>{description}</p> : null}
       </div>
-      {action ? <div className={styles.action}>{action}</div> : null}
+      {action || meta ? (
+        <div className={styles.trailing}>
+          {meta ? <div className={styles.meta}>{meta}</div> : null}
+          {action ? <div className={styles.action}>{action}</div> : null}
+        </div>
+      ) : null}
     </div>
   )
 }

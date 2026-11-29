@@ -21,6 +21,7 @@ import {
   FormLayout,
   LessonLayout,
   PageHeader,
+  RefreshingState,
   SectionHeader,
 } from '@/components/patterns'
 import type { CourseCardData } from '@/components/patterns'
@@ -68,11 +69,6 @@ const compactCourses: CourseCardData[] = [
     title: 'Polícia Federal',
     role: 'Agente de Polícia Federal',
     salary: 'R$ 14.164,81',
-    metrics: [
-      { icon: <Video size={12} aria-hidden="true" />, label: '560h' },
-      { icon: <FileText size={12} aria-hidden="true" />, label: '242 PDFs' },
-      { icon: <Target size={12} aria-hidden="true" />, label: '15 simulados' },
-    ],
     price: 'R$ 1.349,10',
     installment: '12x de R$ 124,92',
     href: '/catalogo',
@@ -86,11 +82,6 @@ const compactCourses: CourseCardData[] = [
     title: 'INSS',
     role: 'Técnico do Seguro Social',
     salary: 'R$ 5.938,52',
-    metrics: [
-      { icon: <Video size={12} aria-hidden="true" />, label: '380h' },
-      { icon: <FileText size={12} aria-hidden="true" />, label: '164 PDFs' },
-      { icon: <Target size={12} aria-hidden="true" />, label: '10 simulados' },
-    ],
     price: 'R$ 899,10',
     installment: '12x de R$ 83,25',
     href: '/catalogo',
@@ -170,26 +161,43 @@ export default function PatternsPage() {
           contract={[
             ['Quando usar', 'Uma vez por página, no topo do conteúdo.'],
             ['Título', 'h1; a descrição é opcional e curta.'],
-            ['Ação', 'Uma primária; secundárias à esquerda dela.'],
+            ['Ação', 'Uma principal por contexto; secundárias subordinadas.'],
+            ['Opcionais', 'Sem descrição, sem ação e com breadcrumb em detalhes.'],
             ['Mobile', 'Empilha e as ações ocupam a largura.'],
           ]}
         >
-          <PageHeader
-            titleAs="h2"
-            kicker="Área do aluno"
-            title="Sala de estudos"
-            description="Retome de onde parou, acompanhe seu plano e mantenha o ritmo até a posse."
-            actions={
-              <div className={styles.inlineActions}>
-                <button className="ds-button ds-button--secondary ds-button--sm">
-                  Modo revisão
-                </button>
+          <div className={styles.previewStack}>
+            <PageHeader
+              titleAs="h2"
+              kicker="Área do aluno"
+              title="Sala de estudos"
+              description="Retome de onde parou, acompanhe seu plano e mantenha o ritmo até a posse."
+              meta={<span>Plano anual · 38% do edital concluído</span>}
+              actions={
+                <div className={styles.inlineActions}>
+                  <button className="ds-button ds-button--secondary ds-button--sm">
+                    Modo revisão
+                  </button>
+                  <button className="ds-button ds-button--primary ds-button--sm">
+                    Continuar aula <ArrowRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              }
+            />
+            <PageHeader
+              titleAs="h2"
+              compact
+              breadcrumb={<span>Catálogo / Tribunais / TJ-SP</span>}
+              title="Tribunal de Justiça — SP"
+              description="Página de detalhe: contexto no breadcrumb, uma ação de compra e sem repetir o hero."
+              meta={<span>Edital aberto · Banca FGV</span>}
+              actions={
                 <button className="ds-button ds-button--primary ds-button--sm">
-                  Continuar aula <ArrowRight size={14} aria-hidden="true" />
+                  Ver pacote <ArrowRight size={14} aria-hidden="true" />
                 </button>
-              </div>
-            }
-          />
+              }
+            />
+          </div>
         </PatternSection>
 
         <PatternSection
@@ -201,13 +209,14 @@ export default function PatternsPage() {
             ['Quando usar', 'Entre seções de uma página longa.'],
             ['Título', 'h2 por seção; h3 em subseções.'],
             ['Ação', 'Opcional; uma ação de leitura, não um CTA de venda.'],
-            ['Lead', 'Uma ou duas linhas; o resto é conteúdo.'],
+            ['Meta', 'Contador, status ou filtro à direita; não competir com o título.'],
           ]}
         >
           <SectionHeader
             kicker="Preparatórios"
             title="Um plano para cada cadeira."
             description="Escolha o concurso que vai mudar a sua carreira. O preparatório já vem com aulas, materiais e um caminho claro até a prova."
+            meta={<span className="ds-badge ds-badge--neutral">6 pacotes</span>}
             action={
               <button className="ds-button ds-button--secondary ds-button--sm">
                 Ver todos <ArrowRight size={14} aria-hidden="true" />
@@ -219,13 +228,13 @@ export default function PatternsPage() {
         <PatternSection
           kicker="Course card"
           title="O curso em uma decisão."
-          description="Status, cargo, remuneração, carga, preço e CTA no mesmo bloco. A variante featured destaca um curso; a compact permite comparar vários."
+          description="Nível 1: concurso, cargo e status. Nível 2: remuneração, cobertura e inclusos. Nível 3: preço e CTA. A variante compact corta o nível 2 para comparar; não é uma landing page menor."
           path="components/patterns/course-card.tsx"
           contract={[
             ['Featured', 'Um destaque por seção; inclui o que está incluso.'],
-            ['Compact', 'Comparação lado a lado; sem repetir tudo.'],
+            ['Compact', 'Só decisão, remuneração e compra; sem métricas.'],
             ['CTA', 'Um por card; label descreve a ação.'],
-            ['Preço', 'À vista no Pix + parcelamento, sempre claro.'],
+            ['Preço', 'À vista no Pix + parcelamento, quando houver.'],
           ]}
         >
           <div className={styles.cards}>
@@ -248,17 +257,18 @@ export default function PatternsPage() {
         <PatternSection
           kicker="Estados de conteúdo"
           title="Vazio, erro e carregando."
-          description="Toda tela que busca dados precisa dos três. O vazio convida; o erro recupera; o skeleton mantém a estrutura."
+          description="Vazio inicial não é o mesmo que busca sem resultado. Erro recuperável oferece saída. Atualização preserva o conteúdo; só o carregamento inicial usa skeleton."
           path="components/patterns/state-panel.tsx · loading-state.tsx"
           contract={[
-            ['Empty', 'Explica o que falta e oferece uma ação.'],
+            ['Empty', 'Inicial ou busca; ação compatível com a causa.'],
             ['Error', 'Diz o que aconteceu e como tentar de novo.'],
-            ['Loading', 'Skeleton sem layout shift e com texto acessível.'],
-            ['Cor', 'Nunca é o único sinal; sempre texto e ícone.'],
+            ['Loading', 'Skeleton no primeiro carregamento, sem layout shift.'],
+            ['Refresh', 'Mantém o conteúdo e anuncia a atualização.'],
           ]}
         >
           <div className={styles.states}>
             <EmptyState
+              kind="search"
               icon={<Search size={20} aria-hidden="true" />}
               title="Nenhum preparatório encontrado"
               description="Tente outra busca ou remova alguns filtros para ver mais resultados."
@@ -280,15 +290,18 @@ export default function PatternsPage() {
             />
             <CourseCardSkeleton />
           </div>
+          <div className={styles.refreshRow}>
+            <RefreshingState />
+          </div>
         </PatternSection>
 
         <PatternSection
           kicker="Form layout"
           title="Campos com ritmo e erro claro."
-          description="Duas colunas no desktop, uma no mobile. Label sempre visível; erro com instrução; ação primária no fim."
+          description="Uma coluna é o padrão. Duas colunas só quando os campos são um par real. Label sempre visível; erro com instrução; ação primária no fim."
           path="components/patterns/form-layout.tsx"
           contract={[
-            ['Colunas', '2 no desktop; 1 no mobile.'],
+            ['Colunas', '1 por padrão; 2 apenas para campos relacionados.'],
             ['Label', 'Sempre visível; placeholder não substitui.'],
             ['Erro', 'Texto com o que corrigir, não só borda vermelha.'],
             ['Ação', 'Primária no fim; cancelar como ghost.'],
@@ -296,6 +309,7 @@ export default function PatternsPage() {
         >
           <div className={styles.formPreview}>
             <FormLayout
+              columns={2}
               title="Dados do aluno"
               description="Usamos estes dados para liberar seu acesso."
               actions={
@@ -305,18 +319,26 @@ export default function PatternsPage() {
                 </>
               }
             >
-              <FormField label="Nome completo" hint="Como aparece no seu documento." span={2}>
+              <FormField
+                label="Nome completo"
+                hint="Como aparece no seu documento."
+                required
+                span={2}
+              >
                 <input className="ds-input" placeholder="Seu nome completo" />
               </FormField>
-              <FormField label="E-mail">
+              <FormField label="E-mail" required>
                 <input className="ds-input" type="email" placeholder="voce@email.com.br" />
               </FormField>
-              <FormField label="CPF" error="CPF inválido. Confira os 11 dígitos.">
+              <FormField label="CPF" error="CPF inválido. Confira os 11 dígitos." required>
                 <input
                   className="ds-input ds-input--state-error"
                   placeholder="000.000.000-00"
                   aria-invalid="true"
                 />
+              </FormField>
+              <FormField label="Telefone" optional span={2}>
+                <input className="ds-input" type="tel" placeholder="(11) 99999-9999" />
               </FormField>
             </FormLayout>
           </div>
@@ -325,13 +347,13 @@ export default function PatternsPage() {
         <PatternSection
           kicker="Confirmação"
           title="Antes de uma ação irreversível."
-          description="Uma ação destrutiva precisa de consequência explícita, botão de perigo e uma saída clara."
+          description="Só para consequência relevante: perda de dados, exclusão, revogação ou ação difícil de desfazer. Ação trivial e reversível não ganha modal."
           path="components/patterns/confirm-dialog.tsx"
           contract={[
-            ['Quando usar', 'Exclusão, revogação, cancelamento e perda de dados.'],
+            ['Quando usar', 'Perda de dados, exclusão, revogação ou ação difícil de desfazer.'],
+            ['Quando não', 'Ações reversíveis, triviais ou com undo disponível.'],
             ['Título', 'Pergunta específica, não “Tem certeza?”.'],
             ['Consequência', 'Diga o que será perdido e se pode ser desfeito.'],
-            ['Ações', 'Destrutiva + cancelar; foco começa seguro.'],
           ]}
         >
           <ConfirmDemo />
@@ -340,13 +362,13 @@ export default function PatternsPage() {
         <PatternSection
           kicker="Lesson layout"
           title="Aula, materiais e progresso."
-          description="Player em destaque, currículo ao lado e progresso visível. No mobile, o currículo vira um bloco abaixo do player."
+          description="Player em destaque, currículo ao lado e progresso visível. O layout organiza, mas estado da aula, semântica do progresso e navegação são decisões explícitas."
           path="components/patterns/lesson-layout.tsx"
           contract={[
             ['Player', 'Área principal, 16:9, sem competir com o currículo.'],
-            ['Currículo', 'Lateral no desktop; abaixo no mobile.'],
-            ['Progresso', 'Visível e com valor textual.'],
-            ['Materiais', 'Abaixo do player, com hierarquia clara.'],
+            ['Status', 'Não iniciada, em andamento, concluída, bloqueada ou indisponível.'],
+            ['Progresso', 'Diga se é vídeo, aula, módulo ou edital; nunca só a barra.'],
+            ['Navegação', 'Anterior, próxima e concluir com regras claras.'],
           ]}
         >
           <LessonLayout
@@ -354,6 +376,7 @@ export default function PatternsPage() {
             breadcrumb={<span>Direito Administrativo / Atos administrativos</span>}
             title="Atos administrativos"
             subtitle="Aula 04 · Prof.ª Camila Nogueira · TJ-SP"
+            status="in-progress"
             player={
               <div className={styles.playerPlaceholder}>
                 <span className={styles.playOrb}>
@@ -384,6 +407,21 @@ export default function PatternsPage() {
                   jurídicos imediatos.
                 </p>
               </div>
+            }
+            navigation={
+              <>
+                <button className="ds-button ds-button--ghost ds-button--sm">
+                  <ArrowLeft size={14} aria-hidden="true" /> Aula anterior
+                </button>
+                <div className={styles.inlineActions}>
+                  <button className="ds-button ds-button--secondary ds-button--sm">
+                    Marcar como concluída
+                  </button>
+                  <button className="ds-button ds-button--primary ds-button--sm">
+                    Próxima aula <ArrowRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </>
             }
             progress={
               <div>
@@ -423,6 +461,7 @@ export default function PatternsPage() {
               <p className={styles.sectionLead}>
                 Os padrões vivem em <code>components/patterns</code> e são exportados pelo índice.
                 A página do design system e o catálogo já consomem partes da biblioteca.
+                Regras para pessoas e agentes ficam em <code>docs/ui-rules.md</code>.
               </p>
             </div>
             <code className={styles.componentPath}>components/patterns/index.ts</code>
@@ -434,6 +473,7 @@ export default function PatternsPage() {
   CourseCard,
   EmptyState,
   ErrorState,
+  RefreshingState,
   CourseCardSkeleton,
   FormLayout,
   FormField,
@@ -461,7 +501,7 @@ export default function PatternsPage() {
         </section>
 
         <footer className={styles.footer}>
-          <span>Futuro Servidor · Patterns v1.0</span>
+          <span>Futuro Servidor · Patterns v1.1</span>
           <Link href="/design-system" className="ds-button ds-button--secondary ds-button--sm">
             <ArrowLeft size={14} aria-hidden="true" /> Voltar ao design system
           </Link>

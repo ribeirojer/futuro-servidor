@@ -81,7 +81,7 @@ export function CatalogPage({
           action={<button type="button" className="ds-button ds-button--ghost ds-button--sm" onClick={clearFilters}>Limpar filtros <X size={14} aria-hidden="true"/></button>}
         />
       </div>
-      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <EmptyState icon={<Search size={20}/>} title="Nenhum pacote encontrado" description="Tente outra busca ou remova alguns filtros para ver mais resultados." action={<button type="button" className="ds-button ds-button--secondary ds-button--sm" onClick={clearFilters}>Limpar filtros</button>} />}
+      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <EmptyState kind="search" icon={<Search size={20}/>} title="Nenhum pacote encontrado" description="Tente outra busca ou remova alguns filtros para ver mais resultados." action={<button type="button" className="ds-button ds-button--secondary ds-button--sm" onClick={clearFilters}>Limpar filtros</button>} />}
     </section>
     <PackageDialog exam={selectedExam} onClose={() => setSelectedExam(null)} onCheckout={handleCheckout} isAuthenticated={isAuthenticated}/>
   </main>
