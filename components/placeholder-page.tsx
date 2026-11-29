@@ -53,9 +53,9 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
         <Image
           src="/brand/logo-dark.svg"
           alt="Futuro Servidor — Escola de Concursos"
-          width={276}
-          height={50}
-          style={{ display: 'block', marginBottom: 24 }}
+          width={355}
+          height={100}
+          style={{ display: 'block', width: 300, height: 'auto', marginBottom: 24 }}
         />
         <span
           style={{

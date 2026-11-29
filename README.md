@@ -14,7 +14,7 @@ Plataforma de preparação para concursos públicos. A marca é **Futuro Servido
 Etapa 0 concluída em 28/11/2026:
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
-- Identidade aplicada: logo, monograma FS, favicons e imagem de compartilhamento.
+- Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/`.
 - Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
 - Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno) com quatro migrações aplicadas.

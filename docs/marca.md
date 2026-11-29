@@ -85,6 +85,7 @@ A promessa tem três partes:
 
 - “Do edital à posse.”
 - “Seu futuro tem nome.”
+- “A cadeira é sua.”
 - “Estude hoje. Sirva amanhã.”
 - “O caminho até a sua nomeação.”
 - “Não é só um concurso. É o seu futuro.”
@@ -94,6 +95,7 @@ A promessa tem três partes:
 - A tagline principal fecha campanhas e a home.
 - “Do edital à posse” funciona bem em páginas de produto e SEO.
 - “Seu futuro tem nome” conecta com a nomeação e pode ser usada em redes sociais.
+- “A cadeira é sua” conecta com o símbolo e funciona bem em campanhas de matrícula.
 
 ## 7. Por que “Futuro Servidor”
 
@@ -108,7 +110,7 @@ A promessa tem três partes:
 **Cuidados:**
 
 - É um nome descritivo do público; a proteção mais forte virá do conjunto marca + logo.
-- É longo; usar o wordmark “futuro servidor.” e o monograma “FS” em espaços curtos.
+- É longo; usar o wordmark “futuro servidor.” e o símbolo da cadeira em espaços curtos.
 - “Servidor” também é termo de tecnologia; em SEO, usar “servidor público” e “concurso público”.
 - Existem usos pontuais do nome (um projeto de aulas e um canal pessoal); não há marca consolidada no nicho, mas vale monitorar.
 
@@ -125,6 +127,7 @@ A promessa tem três partes:
 | Newsletter | Nome na Lista | Aprovados, nomeações e bastidores |
 | Blog | Diário de Bordo | Conteúdo e rotina de estudos |
 | Evento | Posse | Encontro anual de aprovados |
+| Campanha | A cadeira é sua | Matrículas e redes sociais |
 | Feature | trilha de estudos | Palavra descritiva; não usar como marca |
 
 > “Trilha” pode continuar no produto como descrição. Não usar como marca.
@@ -154,13 +157,16 @@ Para o modo leitura, usar `#f5f7fb` como fundo e `#1e293b` como texto. Se quiser
 
 ### 9.3 Símbolo
 
-O monograma é **FS.** — o **F** sólido, o **S** desenhado como um traço contínuo e o **ponto laranja**. O ponto é o mesmo do wordmark: fecha a frase e marca o começo da posse. O S contínuo sugere o caminho; o F, a estrutura.
+O símbolo é uma **cadeira com um ponto laranja**. A cadeira é o cargo, a vaga, o lugar que o aluno está conquistando; o ponto é você — seu nome, sua presença, seu futuro. Não é uma cadeira vazia: é a sua.
+
+O ponto laranja é o mesmo do wordmark: fecha “futuro servidor.” e marca a pessoa sentada na cadeira. A direção foi escolhida a partir da prancha de exploração em [`marca-opcoes.png`](marca-opcoes.png).
 
 | Arquivo | Uso |
 |---|---|
 | `public/brand/monogram.svg` | Ícone principal, fundo azul |
 | `public/brand/monogram-dark.svg` | Ícone para fundos escuros |
-| `public/brand/mark.svg` | Marca transparente para containers coloridos |
+| `public/brand/mark.svg` | Cadeira em linha, para fundos claros |
+| `public/brand/mark-dark.svg` | Cadeira em linha branca, para fundos escuros |
 | `public/brand/logo.svg` | Lockup horizontal para fundos claros |
 | `public/brand/logo-dark.svg` | Lockup horizontal para fundos escuros |
 | `public/brand/og.png` | Imagem padrão de compartilhamento (1200×630) |
@@ -171,7 +177,7 @@ Os arquivos `logo.svg` e `logo-dark.svg` têm o wordmark em curvas; não depende
 Regras:
 
 - Área de respiro mínima: 1/4 da largura do ícone.
-- Tamanho mínimo do monograma: 24 px (16 px apenas em favicon).
+- Tamanho mínimo do símbolo: 24 px (16 px apenas em favicon).
 - Não mover o ponto, não inclinar, não aplicar contorno, não usar sobre foto sem overlay.
 - O wordmark é sempre lowercase, com o ponto laranja.
 - Evitar clichês: capelo, martelo de juiz, balança, coluna grega, bandeira, terno.
@@ -198,14 +204,14 @@ Usar com moderação. A linha é um detalhe, não o logo.
 ### 9.6 Ícones e movimento
 
 - Ícones de linha, 1,5 px, consistentes com Lucide.
-- Motivos: caminho, alvo, check, livro, porta.
+- Motivos: cadeira, caminho, alvo, check, livro, porta.
 - Movimento suave: a linha se desenha, o progresso avança, nada de excesso.
 
 ## 10. Aplicações
 
 ### 10.1 App e site
 
-- Sidebar: monograma **FS.** (`public/brand/monogram.svg`) + wordmark **futuro servidor.** + descritor **ESCOLA DE CONCURSOS**.
+- Sidebar: cadeira com ponto laranja (`public/brand/monogram.svg`) + wordmark **futuro servidor.** + descritor **ESCOLA DE CONCURSOS**.
 - Título do site: **Futuro Servidor — Preparação para Concursos Públicos**.
 - Home: promessa clara + catálogo + prova social + CTA para o pacote.
 - Checkout: “Sua aprovação mais perto” no topo; “A aprovação é o começo.” em campanhas e no pós-compra.
@@ -252,6 +258,7 @@ Usar com moderação. A linha é um detalhe, não o logo.
 | 28/11/2026 | Marca: **Futuro Servidor** |
 | 28/11/2026 | Tagline: **“A aprovação é o começo.”** |
 | 28/11/2026 | Wordmark: **“futuro servidor.”** com ponto laranja |
+| 28/11/2026 | Símbolo: **cadeira com ponto laranja** |
 | 28/11/2026 | Descritor: **Escola de concursos** |
 | 28/11/2026 | Domínio desejado: **futuroservidor.com.br** |
 
@@ -259,6 +266,6 @@ Usar com moderação. A linha é um detalhe, não o logo.
 
 1. Registro do domínio e dos handles.
 2. Busca e registro no INPI.
-3. Validar o logo e o monograma com o público e refinar.
+3. Validar a cadeira e o wordmark com o público e refinar.
 4. Teste de nome com o público.
 5. Aplicação da identidade nas páginas legais e e-mails.

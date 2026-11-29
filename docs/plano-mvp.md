@@ -581,7 +581,7 @@ O protótipo atual é client-side; essa é uma das principais mudanças estrutur
 | 28/11/2026 | Login obrigatório no checkout | Sem guest checkout; `orders.user_id` sempre presente; redirect pós-login |
 | 28/11/2026 | Acesso por 12 meses | `products.access_days = 365`; `entitlements.expires_at`; tela de renovação |
 | 28/11/2026 | Cupom percentual simples | Tabela `coupons`; validação server-side; sem empilhamento |
-| 28/11/2026 | Marca definida: "Futuro Servidor" | Nome, tagline, domínio e cores centralizados em `lib/brand.ts`; brandbook em `docs/marca.md` |
+| 28/11/2026 | Marca definida: "Futuro Servidor" | Nome, tagline, domínio e cores em `lib/brand.ts`; símbolo da cadeira e brandbook em `docs/marca.md` |
 | 28/11/2026 | Conteúdo em produção | Seed/demo no desenvolvimento; admin mínimo e calendário de gravação |
 
 ### 12.2 Pendências

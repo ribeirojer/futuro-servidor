@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Futuro Servidor">
+  
+    <path d="M13 25V10C13 7.5 11.5 5.8 9.5 5.8" fill="none" stroke="#F8FAFC" stroke-width="2.9" stroke-linecap="round"/>
+    <path d="M13 17H22" stroke="#F8FAFC" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M22 17V25" stroke="#F8FAFC" stroke-width="2.9" stroke-linecap="round"/>
+    <circle cx="17.5" cy="12.2" r="2.1" fill="#F97316"/>
+</svg>
