@@ -27,6 +27,7 @@ type CatalogRow = {
   price_cents: number
   compare_at_cents: number | null
   installments: number
+  access_days: number | null
   video_hours: number
   pdf_count: number
   mock_count: number
@@ -57,7 +58,11 @@ function includesFromJson(value: unknown) {
   return value.filter((item): item is string => typeof item === 'string')
 }
 
-export async function getCatalogExams(): Promise<CatalogExam[]> {
+export async function getCatalogExams(
+  options: { fallback?: boolean } = {}
+): Promise<CatalogExam[]> {
+  const fallback = options.fallback ?? true
+
   try {
     const supabase = createPublicClient()
     const { data, error } = await supabase
@@ -70,6 +75,7 @@ export async function getCatalogExams(): Promise<CatalogExam[]> {
           price_cents,
           compare_at_cents,
           installments,
+          access_days,
           video_hours,
           pdf_count,
           mock_count,
@@ -84,7 +90,7 @@ export async function getCatalogExams(): Promise<CatalogExam[]> {
       .returns<CatalogRow[]>()
 
     if (error) throw error
-    if (!data?.length) return demoExams
+    if (!data?.length) return fallback ? demoExams : []
 
     const mapped = data.map(row => {
       const exam = Array.isArray(row.exams) ? row.exams[0] : row.exams
@@ -110,6 +116,10 @@ export async function getCatalogExams(): Promise<CatalogExam[]> {
         price: formatBRL(row.price_cents),
         compareAt: formatBRL(compareCents),
         installment: formatInstallment(compareCents, row.installments),
+        priceCents: row.price_cents,
+        compareAtCents: compareCents,
+        installments: row.installments,
+        accessDays: row.access_days ?? 365,
         iconName: iconFor(exam),
         subjects,
         includes: includesFromJson(row.includes),
@@ -117,9 +127,9 @@ export async function getCatalogExams(): Promise<CatalogExam[]> {
     })
 
     const valid = mapped.filter((item): item is CatalogExam => item !== null)
-    return valid.length ? valid : demoExams
+    return valid.length ? valid : fallback ? demoExams : []
   } catch (error) {
     console.error('Falha ao carregar o catálogo do Supabase:', error)
-    return demoExams
+    return fallback ? demoExams : []
   }
 }

@@ -11,21 +11,23 @@ Plataforma de preparação para concursos públicos. A marca é **Futuro Servido
 
 ## Status
 
-Etapas 0 e 1 concluídas (28–29/11/2026):
+Etapas 0, 1 e 2 implementadas (28–29/11/2026):
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com seis migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com sete migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
 - Catálogo e homepage lendo do banco, com seed de 6 concursos e suas disciplinas.
-- Teste E2E de login → dashboard → perfil → logout e catálogo → gate de checkout.
+- Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
+- Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
+- Testes E2E de login, catálogo, checkout, pedido pendente, assinatura de webhook e cron.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
-**Pendências de configuração:** Site URL/redirects no Supabase, provider Google e SMTP de produção (Resend). O fluxo por e-mail já está implementado; o Google fica oculto até ser habilitado.
+**Pendências de configuração:** Site URL/redirects no Supabase, provider Google, SMTP de produção (Resend), credenciais do Mercado Pago e domínio definitivo.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -81,7 +83,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 - Região das funções: `gru1` (São Paulo)
 - Deploy automático a cada push na `main`
 
-Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`.
+Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED` e `CRON_SECRET`.
 
 > Supabase e Vercel estão na mesma região (São Paulo), reduzindo a latência das consultas e do login.
 
@@ -107,6 +109,32 @@ Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Sit
 - Site URL: `https://trilha-bice.vercel.app`
 - Redirects: `http://localhost:3000/**` e `https://trilha-bice.vercel.app/**`
 
+## Pagamentos
+
+- Checkout transparente com **Pix** e **cartão** via Mercado Pago **Orders API**.
+- Preço, cupom e disponibilidade são sempre validados no servidor.
+- O cartão é tokenizado no navegador com MercadoPago.js; dados do cartão não passam pelo servidor.
+- Webhook em `/api/webhooks/mercadopago` com validação HMAC, idempotência e reconferência na API.
+- Cron de reconciliação em `/api/cron/reconcile-orders` a cada 15 minutos (`vercel.json`).
+- No pagamento aprovado, o entitlement de 12 meses é criado automaticamente.
+- E-mail de compra via Resend, opcional até `RESEND_API_KEY` ser configurada.
+- Cupom de demonstração: `FUTURO5` (5%).
+
+**Para ativar os pagamentos:**
+
+1. Crie uma aplicação no Mercado Pago Developers e obtenha as credenciais de teste.
+2. Adicione no `.env.local` e na Vercel:
+   - `MERCADO_PAGO_ACCESS_TOKEN`
+   - `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY`
+   - `MERCADO_PAGO_WEBHOOK_SECRET`
+3. No painel do Mercado Pago, configure o webhook:
+   - URL: `https://trilha-bice.vercel.app/api/webhooks/mercadopago`
+   - Evento: **Orders**
+4. Faça um novo deploy. O checkout sai do aviso “Pagamentos em configuração”.
+5. Teste Pix e cartão com usuários/cartões de teste do Mercado Pago.
+
+Enquanto as credenciais não estiverem configuradas, a página de checkout continua navegável e a cotação de cupom funciona, mas os botões de pagamento ficam desabilitados.
+
 ## Testes
 
 ```bash
@@ -117,7 +145,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa as credenciais do `.env.local`; não roda no CI por padrão para não depender de segredos.
+O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa as credenciais do `.env.local`; não roda no CI por padrão para não depender de segredos. A suíte cobre login, catálogo, checkout, pedido pendente, assinatura HMAC do webhook e proteção do cron.
 
 ## Estrutura
 
@@ -126,25 +154,32 @@ app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, perfil e áreas do aluno
+  api/checkout/      Cotação e criação de pedido
+  api/orders/        Status do pedido
+  api/webhooks/      Webhook do Mercado Pago
+  api/cron/          Reconciliação de pedidos
   api/health/        Health check
   auth/              Callback e confirmação de e-mail
 components/
   auth/              Layout e formulários de autenticação
+  checkout/          Checkout real e acompanhamento do pedido
   ui/                Componentes shadcn
   catalog-page.tsx   Catálogo e modal de pacote
   catalog-route.tsx  Rota pública do catálogo
-  checkout-page.tsx  Protótipo do checkout (Etapa 2 substitui)
   student-dashboard.tsx
 lib/
   auth/              Sessão, actions e validação de next
-  supabase/          Clientes browser/server/admin e proxy
+  email/             E-mail transacional (Resend)
+  payments/          Mercado Pago, preços, webhook e fulfillment
+  supabase/          Clientes browser/server/admin/public e proxy
   brand.ts           Nome, domínio, e-mail e cores da marca
   catalog.ts         Consulta do catálogo no Supabase
   catalog-demo.ts    Fallback de demonstração
   catalog-types.ts   Tipos compartilhados do catálogo
   database.types.ts  Tipos gerados do Supabase
 tests/
-  auth.spec.ts       E2E de login, dashboard, perfil e catálogo
+  auth.spec.ts       E2E de auth, checkout e pedido
+  payments.spec.ts   Assinatura de webhook e proteção do cron
 scripts/
   db.sh              Executa comandos do Supabase via pooler
   db-types.sh        Regenera os tipos com segurança
@@ -152,6 +187,7 @@ scripts/
   smoke-rls.sh       Smoke test de RLS
 playwright.config.ts
 proxy.ts             Renovação de sessão e proteção de rotas
+vercel.json          Cron de reconciliação
 supabase/
   config.toml        Configuração local
   migrations/        Schema versionado
@@ -175,6 +211,7 @@ Migrações aplicadas:
 4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
 5. `20261129120000_grant_service_role.sql` — garante os privilégios do `service_role` nas tabelas e funções.
 6. `20261129140000_product_metrics.sql` — métricas de vitrine (`video_hours`, `pdf_count`, `mock_count`, `display_order`).
+7. `20261129150000_coupon_functions.sql` — consumo e liberação atômica de cupons.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
@@ -219,8 +256,8 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
-2. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
-3. Etapa 2: checkout Mercado Pago, webhook e entitlements.
+1. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
+2. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
+3. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
 4. Etapa 3: player Cloudflare Stream, progresso e área do aluno.
 5. Etapa 4: endurecimento, observabilidade e lançamento.

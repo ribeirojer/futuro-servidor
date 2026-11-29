@@ -7,6 +7,7 @@ const password = 'Teste123!'
 
 test.describe('fluxo de autenticação', () => {
   let userId: string | undefined
+  let pendingOrderId: string | undefined
   const email = `e2e-${Date.now()}@example.com`
 
   test.beforeAll(async () => {
@@ -38,6 +39,10 @@ test.describe('fluxo de autenticação', () => {
       auth: { autoRefreshToken: false, persistSession: false },
     })
 
+    if (pendingOrderId) {
+      await admin.from('orders').delete().eq('id', pendingOrderId)
+    }
+
     await admin.auth.admin.deleteUser(userId)
   })
 
@@ -52,6 +57,81 @@ test.describe('fluxo de autenticação', () => {
     await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
     await expect(page.getByRole('heading', { name: 'Sala de estudos' })).toBeVisible()
     await expect(page.getByText('Aluno E2E').first()).toBeVisible()
+
+    await page.goto('/checkout/tj-sp-escrevente-completo')
+    await expect(
+      page.getByRole('heading', { name: 'Tribunal de Justiça — SP' })
+    ).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Seus dados' })).toBeVisible()
+
+    const quoteResponse = await page.request.post('/api/checkout/quote', {
+      data: {
+        productSlug: 'tj-sp-escrevente-completo',
+        method: 'pix',
+        couponCode: 'FUTURO5',
+      },
+    })
+    expect(quoteResponse.ok()).toBeTruthy()
+    const quote = await quoteResponse.json()
+    expect(quote.discount).toBeGreaterThan(0)
+    expect(quote.total).toBeLessThan(quote.subtotal)
+
+    if (!supabaseUrl || !serviceRoleKey || !userId) {
+      throw new Error('Credenciais ausentes para o teste de pedido.')
+    }
+
+    const admin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    })
+
+    const { data: product, error: productError } = await admin
+      .from('products')
+      .select('id, title')
+      .eq('slug', 'tj-sp-escrevente-completo')
+      .single()
+
+    if (productError) throw productError
+
+    const { data: pendingOrder, error: orderError } = await admin
+      .from('orders')
+      .insert({
+        user_id: userId,
+        status: 'pending',
+        subtotal_cents: 107910,
+        discount_cents: 0,
+        total_cents: 107910,
+        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      })
+      .select('id')
+      .single()
+
+    if (orderError) throw orderError
+    pendingOrderId = pendingOrder.id
+
+    await admin.from('order_items').insert({
+      order_id: pendingOrder.id,
+      product_id: product.id,
+      title_snapshot: product.title,
+      price_cents: 107910,
+    })
+
+    await admin.from('payments').insert({
+      order_id: pendingOrder.id,
+      method: 'pix',
+      amount_cents: 107910,
+      status: 'pending',
+      raw: {},
+    })
+
+    await page.goto(`/pedido/${pendingOrder.id}`)
+    await expect(page.getByRole('heading', { name: /Finalize seu pagamento/ })).toBeVisible()
+    await expect(page.getByText(/atualiza sozinha/)).toBeVisible()
+
+    const orderResponse = await page.request.get(`/api/orders/${pendingOrder.id}`)
+    expect(orderResponse.ok()).toBeTruthy()
+    const orderData = await orderResponse.json()
+    expect(orderData.status).toBe('pending')
+    expect(orderData.items[0].title).toContain('Tribunal de Justiça')
 
     await page.goto('/app/perfil')
     await expect(page.getByRole('heading', { name: 'Aluno E2E' })).toBeVisible()
@@ -70,6 +150,6 @@ test.describe('fluxo de autenticação', () => {
 
     await page.getByRole('button', { name: 'Ver Conteúdo do Pacote' }).first().click()
     await page.getByRole('button', { name: 'Entrar para garantir acesso' }).click()
-    await expect(page).toHaveURL(/\/entrar\?next=%2Fcatalogo/)
+    await expect(page).toHaveURL(/\/entrar\?next=%2Fcheckout%2F/)
   })
 })

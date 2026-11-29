@@ -1,8 +1,5 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { CatalogPage } from '@/components/catalog-page'
 import type { CatalogExam } from '@/lib/catalog-types'
@@ -15,9 +12,6 @@ export function CatalogRoute({
   exams: CatalogExam[]
   isAuthenticated: boolean
 }) {
-  const router = useRouter()
-  const catalogNext = encodeURIComponent('/catalogo')
-
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -45,12 +39,7 @@ export function CatalogRoute({
         </div>
       </header>
       <main className={styles.content}>
-        <CatalogPage
-          exams={exams}
-          onAccess={() => router.push(isAuthenticated ? '/app' : `/entrar?next=${catalogNext}`)}
-          isAuthenticated={isAuthenticated}
-          onRequireAuth={() => router.push(`/entrar?next=${catalogNext}`)}
-        />
+        <CatalogPage exams={exams} isAuthenticated={isAuthenticated} />
       </main>
     </div>
   )

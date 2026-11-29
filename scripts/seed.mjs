@@ -305,4 +305,19 @@ for (const item of catalog) {
   console.log(`seed: ${item.product.title} (${item.courses.length} disciplinas)`)
 }
 
+const { error: couponError } = await supabase.from('coupons').upsert(
+  {
+    code: 'FUTURO5',
+    type: 'percent',
+    value: 5,
+    is_active: true,
+    min_total_cents: 0,
+    max_redemptions: 500,
+  },
+  { onConflict: 'code' }
+)
+
+if (couponError) throw couponError
+console.log('seed: cupom FUTURO5 (5%)')
+
 console.log('Seed do catálogo concluído.')

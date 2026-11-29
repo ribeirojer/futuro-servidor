@@ -467,7 +467,7 @@ As simulações abaixo respondem a duas perguntas: **com quantos alunos a margem
 |---|---:|---|
 | Câmbio | US$ 1 = R$ 5,50 | Referência; revisar antes de fechar o preço |
 | Biblioteca | 150h de vídeo | 9.000 min; US$ 45/mês de armazenamento |
-| Infra fixa | US$ 50/mês | Supabase Pro (25) + Vercel Pro (20) + domínio/e-mail (5); overages à parte |
+| Infra mínima | US$ 50/mês | Supabase Pro (25) + Vercel Pro (20) + domínio/e-mail (5); outros custos em 9.6 |
 | Taxa de pagamento | 7% da receita | Mix Pix/cartão; confirmar no MP, sobretudo no parcelado |
 | Watch time | 10h/aluno/mês (base) | Média por aluno matriculado, não só por aluno ativo |
 | Preços testados | R$ 297, R$ 397, R$ 497 e R$ 697/ano | R$ 24,75 a R$ 58,08/mês |
@@ -486,6 +486,8 @@ margem = receita - custo
 > US$ 0,06/hora é o preço de entrega do Stream (US$ 1/1.000 min). O armazenamento é fixo e não cresce com o número de alunos. A simulação assume uma biblioteca compartilhada de 150h; se cada pacote tiver 150h exclusivas, multiplique o armazenamento pelo número de pacotes. Reutilizar o mesmo `stream_uid` entre pacotes evita pagar o vídeo duas vezes.
 
 ### 9.3 Margem por base e preço
+
+As margens abaixo usam a infra mínima de 9.2. O impacto dos demais custos recorrentes está em 9.6.
 
 **Cenário base — 10h assistidas por aluno/mês:**
 
@@ -527,15 +529,89 @@ Preço anual necessário para atingir 60% ou 70% de margem de contribuição, an
 
 ### 9.5 Leitura e recomendação de preço
 
-- **R$ 397/ano** só passa de 60% de margem a partir de ~100 alunos: 62–67% a 10–15h. Com 50 alunos, para 60–70% de margem, é preciso cobrar R$ 500–800/ano.
-- **Preço de lançamento sugerido: R$ 497/ano** (~R$ 41/mês), com **lote fundador de R$ 397** para os primeiros 100. A R$ 497, a margem é 56–60% com 50 alunos e 68–72% com 100, antes de CAC e impostos.
-- **Evite R$ 297 como preço permanente**: a 50 alunos, a margem cai para 31–37% e não sobra espaço para CAC. Só faz sentido com 300+ alunos e watch time baixo.
-- **R$ 697/ano** é o preço para um pacote maior (420h) ou para uma base pequena: a 50 alunos, ainda entrega 66–69% de margem.
+As margens desta seção são as de 9.3 (infra mínima). A margem com todos os custos recorrentes está em 9.6.
+
+- **R$ 397/ano** só passa de 60% de margem na conta simplificada a partir de ~100 alunos: 62–67% a 10–15h. Com 50 alunos, para 60–70% de margem, é preciso cobrar R$ 500–800/ano.
+- **Preço de lançamento sugerido: R$ 497/ano** (~R$ 41/mês), com **lote fundador de R$ 397** para os primeiros 100 quando a aquisição for orgânica/pré-venda. Com mídia paga, use R$ 497 como lote fundador e R$ 697 como preço-cheio. A R$ 497, a margem simplificada é 56–60% com 50 alunos e 68–72% com 100, antes de CAC e impostos.
+- **Evite R$ 297 como preço permanente**: a 50 alunos, a margem simplificada cai para 31–37% e não sobra espaço para CAC. Com os custos recorrentes de 9.6, fica em ~17%. Só faz sentido com 300+ alunos e watch time baixo.
+- **R$ 697/ano** é o preço para uma base pequena ou para um pacote maior. A 50 alunos e 150h, entrega 66–69% de margem simplificada; com 420h, cai para ~50%.
 - **CAC:** a margem acima é antes do CAC. Um CAC de R$ 100/aluno consome 25% de um pacote de R$ 397, 20% de R$ 497 e 14% de R$ 697. Com 50 alunos, a margem antes do CAC já é só 46–51% a R$ 397; o lote fundador precisa ser orgânico ou pré-vendido.
 - **Impostos:** a 6% (Simples, faixa inicial), subtraia ~6 p.p. da margem; acima de ~R$ 180 mil/ano a alíquota sobe (11,2% na faixa seguinte). Confirmar o regime antes de fechar o preço.
-- **Produção de conteúdo:** não está na conta. Se 150h custarem R$ 60 mil, o investimento é ~R$ 200/aluno com 300 alunos. A R$ 397, cada aluno deixa ~R$ 300/ano de margem (antes de CAC/impostos), então são ~200 alunos para pagar a produção; a R$ 497, ~155; a R$ 697, ~105. Se custar R$ 150 mil, multiplique por 2,5 — a R$ 397/497, 300 alunos ainda não pagam no primeiro ano. O preço precisa cobrir produção, não só Stream. Validar com pré-venda/lote fundador antes de gravar 420h.
+- **Produção de conteúdo:** não está na conta. Se 150h custarem R$ 60 mil, o investimento é ~R$ 200/aluno com 300 alunos. A R$ 397, cada aluno deixa ~R$ 280/ano de margem cheia (antes de CAC/impostos), então são ~215 alunos para pagar a produção; a R$ 497, ~160; a R$ 697, ~110. Se custar R$ 150 mil, multiplique por 2,5 — a R$ 397/497, 300 alunos ainda não pagam no primeiro ano. O preço precisa cobrir produção, não só Stream. Validar com pré-venda/lote fundador antes de gravar 420h.
+- **Com os custos recorrentes de 9.6:** R$ 397/ano fica em ~36/56/70/76%; R$ 497, ~47/64/75/79%; R$ 697, ~60/72/80/83% (50/100/300/1.000 alunos).
 
-### 9.6 Guardrails
+### 9.6 Outros custos
+
+As simulações de 9.3 usam uma infra mínima de US$ 50/mês. Na operação real entram contabilidade, e-mail profissional, suporte, monitoramento e, se houver aquisição paga, CAC. A tabela abaixo é uma referência para 150h de biblioteca e 10h de watch time; SaaS em US$, custos locais convertidos a R$ 5,50. Para o piloto com 50h, o Stream cai para ~US$ 45 (9.1); a tabela usa 150h para comparar com 9.3.
+
+**Custos recorrentes mensais (referência):**
+
+| Item | Piloto (50) | Tração (300) | Escala (1.000) | Observação |
+|---|---:|---:|---:|---|
+| Cloudflare Stream | US$ 75 | US$ 225 | US$ 645 | 150h + 10h/aluno; detalhado em 9.1 |
+| Supabase Pro | US$ 25 | US$ 25 | US$ 60 | Micro incluso; 100GB de storage; US$ 25–75 com upgrade de compute |
+| Vercel Pro | US$ 20 | US$ 20 | US$ 40 | 1–2 assentos; +US$ 20 por assento extra |
+| Resend | US$ 0 | US$ 20 | US$ 20 | Free: 3.000/mês e 100/dia; Pro 50k/mês |
+| Sentry | US$ 0 | US$ 0 | US$ 26 | Free resolve no início; Team se precisar |
+| Domínio + DNS | US$ 1 | US$ 1 | US$ 1 | `.com.br` ~R$ 40/ano; Cloudflare DNS grátis |
+| E-mail profissional | US$ 6 | US$ 6 | US$ 12 | Google Workspace/Zoho; 1–2 caixas |
+| Contabilidade | US$ 45 | US$ 45 | US$ 73 | ME/Simples; varia por escritório |
+| Helpdesk | US$ 0 | US$ 20 | US$ 50 | Opcional; e-mail/WhatsApp no início |
+| E-mail marketing | US$ 0 | US$ 40 | US$ 80 | Opcional; 5k–10k contatos |
+| Monitoramento/analytics | US$ 0 | US$ 10 | US$ 20 | Opcional; Vercel Analytics/Sentry |
+| **Total** | **~US$ 172** | **~US$ 412** | **~US$ 1.027** | **~R$ 946 / ~R$ 2.266 / ~R$ 5.649** |
+| **Por aluno** | **US$ 3,44** | **US$ 1,37** | **US$ 1,03** | |
+
+> Sem helpdesk e e-mail marketing (os primeiros a cortar), o total cai para ~US$ 172 / 352 / 897. Contabilidade e e-mail profissional são difíceis de cortar; o resto pode esperar tração. O Pro do Supabase cobre um projeto; um staging na mesma org custa ~US$ 10/mês (ou fica no Free, com pausa após uma semana). PITR é US$ 100/mês e não é necessário no MVP; o backup diário de 7 dias já vem no Pro. Overages de Vercel/Supabase/Resend ficam fora, mas os limites do Pro devem bastar no MVP.
+
+**Impacto na margem (150h, 10h/aluno, taxa de pagamento de 7%; antes de impostos, CAC e produção):**
+
+| Alunos | R$ 297/ano | R$ 397/ano | R$ 497/ano | R$ 697/ano |
+|---:|---:|---:|---:|---:|
+| 50 | 17% | 36% | 47% | 60% |
+| 100 | 44% | 56% | 64% | 72% |
+| 300 | 62% | 70% | 75% | 80% |
+| 1.000 | 70% | 76% | 79% | 83% |
+
+> Com 100 alunos, os custos recorrentes ficam em ~US$ 222/mês (sem helpdesk/e-mail marketing; com eles, ~US$ 282; a partir de 300, a tabela já os inclui). A 15h de watch time, subtraia ~4–7 p.p. (ver 9.3). Compare com 9.3: os custos recorrentes completos tiram ~5–8 p.p. de margem com 300–1.000 alunos e ~15–20 p.p. com 50. A R$ 397/ano, 50 alunos deixam de ser um cenário confortável.
+
+**Custos variáveis que não estão na tabela:**
+
+- **Taxa de pagamento:** a tabela de impacto já inclui 7%. Pix puro (~1%) melhora a margem; cartão em 12x pode passar de 10% e piorar. Confirmar no Mercado Pago.
+- **Antecipação:** o modelo assume receita mensalizada; se antecipar parcelas do cartão, entra a taxa de antecipação do MP.
+- **Impostos e regime:** o MEI cobre até ~R$ 81 mil/ano; a partir de ~160 alunos a R$ 497 (ou ~205 a R$ 397) a receita passa do limite e exige ME/Simples. O Simples começa em 6% e sobe para 11,2% e 13,5% com a receita; a 6%, subtraia 6 p.p. da margem.
+- **Reembolsos e chargebacks:** reserve 1–3% da receita. O CDC dá 7 dias de arrependimento; chargeback pode ocorrer depois.
+- **Câmbio e IOF:** os SaaS são em dólar; o câmbio de 5,50 e o IOF/cartão podem adicionar 1–4% sobre esses custos.
+- **CAC:** R$ 50–200 por aluno é uma faixa realista; sem marca, mídia paga pode passar de R$ 200. A R$ 100, são R$ 5 mil para 50 alunos ou R$ 30 mil para 300. Sai da margem.
+- **Produção de conteúdo:** R$ 400–1.500 por hora finalizada (gravação, edição, legenda, thumbnail). 150h = R$ 60 mil–225 mil. Se você mesmo produzir, o caixa cai, mas o tempo entra. É o maior custo do projeto e não está nas tabelas.
+- **Materiais escritos e questões:** PDFs, resumos e banco de questões têm autoria, revisão e diagramação próprias; não estão nas horas de vídeo. Orçar separadamente — um banco extenso pode custar tanto quanto a gravação.
+- **Suporte:** 0,5–1h por aluno/ano é uma estimativa; no início, é tempo do fundador, não caixa.
+
+**Custos únicos de lançamento (referência):**
+
+| Item | Faixa | Observação |
+|---|---:|---|
+| Abertura de empresa/contabilidade inicial | R$ 0–2.000 | MEI se couber no limite; ME/LTDA acima |
+| Termos, Privacidade e revisão LGPD | R$ 1.000–3.000 | Advogado; começar com modelo e revisar |
+| Equipamento de gravação | R$ 2.000–8.000 | Microfone, luz, câmera; se ainda não tiver |
+| Vídeo piloto | R$ 0–5.000 | Edição/legenda; validar o pipeline |
+| Domínio e e-mail | R$ 40–200/ano | `.com.br` + caixa profissional |
+| Anúncios iniciais | R$ 2.000–5.000 | Teste de CAC; opcional |
+| **Total** | **R$ 5.000–23.000** | Sem a biblioteca completa (vídeo, PDFs e questões) |
+
+**Capital de giro:** reserve 3–6 meses de custos fixos (~R$ 780/mês na estrutura enxuta) para o ramp-up: ~R$ 2,3–4,7 mil. Isso cobre o período entre gravar, lançar e converter as primeiras vendas.
+
+**Leitura:**
+
+- **Com 50 alunos, custo recorrente é o inimigo.** A R$ 497/ano, custos recorrentes + taxa de pagamento comem ~53% da receita; a R$ 297, ~83%. Com 300, caem para ~25% e ~38%; com 1.000, ~21% e ~30%.
+- **Break-even operacional:** com a estrutura enxuta (sem helpdesk/e-mail marketing), ~29 alunos a R$ 397, ~22 a R$ 497 ou ~40 a R$ 297 cobrem os custos recorrentes. O desafio não é a infraestrutura; é produção e CAC.
+- **A R$ 397/ano, 50 alunos não pagam a operação com folga.** A margem cheia fica em ~36%, antes de CAC, impostos e produção. Para um lote fundador pago, o piso sobe para R$ 497–697; a R$ 397, ele precisa ser orgânico ou pré-vendido.
+- **Com 420h de biblioteca:** a R$ 397/ano e 10h, a margem cheia cai para ~8% com 50 alunos, ~65% com 300 e ~75% com 1.000; a R$ 697, 50 alunos ficam em ~44%. O armazenamento extra (~US$ 85/mês) é pequeno na escala, mas decisivo no piloto.
+- **Ferramentas opcionais podem esperar.** Helpdesk, e-mail marketing e Sentry só entram quando doerem; o free tier cobre o piloto.
+- **Contabilidade e jurídico não são opcionais.** Mesmo no piloto, reserve ~R$ 250–400/mês para contabilidade e ~R$ 1–3 mil para revisão de termos/LGPD.
+- **O maior custo não é software.** Produção de conteúdo, CAC e impostos são maiores que Stream + Supabase + Vercel. O preço precisa cobrir isso.
+
+### 9.7 Guardrails
 
 - Não usar autoplay com som nem previews longos no catálogo.
 - Limitar trailers a 60–90 segundos.
@@ -637,6 +713,9 @@ Preço anual necessário para atingir 60% ou 70% de margem de contribuição, an
 |---|---|---|
 | Webhook perdido ou duplicado | Aluno paga e não recebe acesso | Idempotência + polling + cron de reconciliação |
 | Custo de vídeo cresce | Margem pressionada | Monitorar minutos, limitar trailers, revisar biblioteca e preço |
+| CAC acima do previsto | Margem pressionada | Medir por canal, priorizar pré-venda/orgânico e manter preço com folga (9.5) |
+| Custos fixos altos no piloto | Consome caixa antes da tração | Free tiers, adiar helpdesk/e-mail marketing e usar lote fundador (9.6) |
+| Impostos e reembolsos não provisionados | Caixa negativo | Reservar 6–13,5% de imposto e 1–3% de reembolso/chargeback (9.6) |
 | Pirataria / links compartilhados | Perda de receita | Token curto, `allowedOrigins`, sem download; fase 2: limite de telas e marca d'água |
 | Escopo incha (edital/simulados) | Atraso | Congelar fase 2; MVP focado na jornada de compra e aula |
 | CSS do protótipo difícil de manter | Velocidade de evolução | Refatorar por rota, tokens de design e Tailwind |
@@ -664,7 +743,7 @@ Preço anual necessário para atingir 60% ou 70% de margem de contribuição, an
 ### 12.2 Pendências
 
 1. **Domínio e e-mail** — marca definida (Futuro Servidor); falta registrar `futuroservidor.com.br`/`.com` e configurar o e-mail. Bloqueia páginas legais finais e lançamento.
-2. **Preço, parcelamento e política de reembolso** — simulações em 9.3–9.5; hipótese de lançamento em R$ 497/ano com lote fundador de R$ 397. Definir antes do checkout.
+2. **Preço, parcelamento e política de reembolso** — simulações em 9.3–9.6; hipótese de lançamento em R$ 497/ano com lote fundador de R$ 397 (orgânico/pré-venda). Definir antes do checkout.
 3. **CPF** — confirmar exigência do Mercado Pago e armazenar o mínimo, mascarado nos logs.
 4. **Conteúdo** — quantas horas, quantos pacotes e calendário de gravação.
 5. **Admin mínimo** — construir na Etapa 3.5 (recomendado) ou usar script de upload no MVP.
@@ -742,14 +821,14 @@ SENTRY_DSN=
 
 ## 14. Próximos passos
 
-As Etapas 0 e 1 estão concluídas. O caminho agora:
+As Etapas 0, 1 e 2 estão implementadas. O caminho agora:
 
-1. Configurar Site URL/Redirect URLs, provider Google e SMTP de produção no Supabase.
-2. **Registrar o domínio** `futuroservidor.com.br` (e `.com`) e reservar os handles da marca.
-3. Executar a **Etapa 2**: checkout Mercado Pago (Pix e cartão), webhook idempotente e entitlements.
+1. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
+2. Configurar Site URL/Redirect URLs, provider Google e SMTP de produção no Supabase.
+3. **Registrar o domínio** `futuroservidor.com.br` (e `.com`) e reservar os handles da marca.
 4. Gravar um **vídeo piloto** de 10–15 minutos com legenda para validar encoding, token e player.
-5. Abrir as contas do Mercado Pago, Cloudflare e Resend, se ainda não estiverem ativas.
-6. Definir preço, parcelamento e política de reembolso antes de implementar o checkout.
+5. Executar a **Etapa 3**: player Cloudflare Stream, progresso e área do aluno.
+6. Definir preço, parcelamento e política de reembolso antes do lançamento.
 
 Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O lançamento só acontece quando houver biblioteca inicial + domínio + contas aprovadas.
 
@@ -763,7 +842,7 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Estrutura de rotas: públicas, autenticação, área do aluno e health check.
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** em **São Paulo (`sa-east-1`)**, acessado pelo pooler `aws-0-sa-east-1`.
-- Seis migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas, grants mínimos, grants do `service_role` e métricas de vitrine.
+- Sete migrações aplicadas: schema inicial, endurecimento de funções, otimização de políticas, grants mínimos, grants do `service_role`, métricas de vitrine e funções de cupom.
 - RLS ativa nas 14 tabelas; lint de schema sem erros; smoke test público `200` e dados sensíveis `401`.
 - `lib/database.types.ts` gerado a partir das mesmas migrações.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
@@ -779,7 +858,7 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Google OAuth implementado no código, oculto por padrão até o provider ser configurado (`NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`).
 - `proxy.ts` (Next 16) renova a sessão e protege `/app`, `/checkout` e `/pedido`.
 - Perfil criado automaticamente no signup; página `/app/perfil` com logout.
-- Checkout do catálogo exige login; visitantes são levados a `/entrar?next=/catalogo`.
+- Checkout do catálogo exige login; visitantes são levados a `/entrar?next=/checkout/[slug]`.
 - Seed de 6 concursos, pacotes, preços, métricas e disciplinas aplicado no Supabase.
 - Home e `/catalogo` lendo do banco, com fallback de demonstração.
 - Teste E2E Playwright passando: login → dashboard → perfil → logout e catálogo → gate de checkout.
@@ -787,4 +866,20 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 
 **Pendências da Etapa 1:** configurar Site URL/Redirect URLs no Supabase, provider Google e SMTP de produção (Resend). O fluxo por e-mail funciona com o SMTP padrão do Supabase, sujeito a limites.
 
-**Próxima etapa:** Etapa 2 — checkout Mercado Pago (Pix e cartão), webhook idempotente e liberação de entitlements.
+### 29/11/2026 — Etapa 2 implementada
+
+- Checkout real em `/checkout/[slug]`, com resumo, CPF, cupom, Pix e cartão.
+- Cotação server-side (`/api/checkout/quote`) e criação de pedido (`/api/checkout`).
+- Mercado Pago Orders API para Pix e cartão; tokenização do cartão no navegador.
+- Página de pedido `/pedido/[id]` com QR Pix, copia-e-cola, contagem regressiva e polling.
+- Webhook `/api/webhooks/mercadopago` com HMAC, idempotência e reconferência na API.
+- Cron `/api/cron/reconcile-orders` a cada 15 minutos para recuperar webhooks perdidos.
+- Entitlement de 12 meses criado no pagamento aprovado; revogação em reembolso/chargeback.
+- Cupom `FUTURO5` (5%) e consumo atômico via RPC.
+- E-mail de compra via Resend quando `RESEND_API_KEY` estiver configurada.
+- Testes E2E: login, catálogo/checkout, pedido pendente, assinatura HMAC e proteção do cron.
+- Build, lint, typecheck, `db:lint` e `smoke:rls` passando.
+
+**Pendências da Etapa 2:** adicionar `MERCADO_PAGO_ACCESS_TOKEN`, `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY` e `MERCADO_PAGO_WEBHOOK_SECRET`, configurar o webhook de Orders e testar Pix/cartão no sandbox. Enquanto isso, o checkout mostra o aviso de pagamentos em configuração.
+
+**Próxima etapa:** testar o checkout no sandbox e seguir para a Etapa 3 — player Cloudflare Stream, progresso e retomada.

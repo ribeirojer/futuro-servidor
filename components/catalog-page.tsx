@@ -1,9 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowDown, ArrowRight, BookOpen, Check, Clock3, FileText, GraduationCap, Search, ShieldCheck, Sparkles, Video, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { CheckoutPage } from '@/components/checkout-page'
 import { demoExams } from '@/lib/catalog-demo'
 import type { CatalogExam } from '@/lib/catalog-types'
 
@@ -23,17 +23,13 @@ const originalPrice = (price: string) => {
 
 export function CatalogPage({
   exams = demoExams,
-  onAccess,
   isAuthenticated = true,
-  onRequireAuth,
 }: {
   exams?: CatalogExam[]
-  onAccess: () => void
   isAuthenticated?: boolean
-  onRequireAuth?: () => void
 }) {
+  const router = useRouter()
   const [search, setSearch] = useState('')
-  const [checkoutExam, setCheckoutExam] = useState<CatalogExam | null>(null)
   const [filter, setFilter] = useState('Todos')
   const [board, setBoard] = useState('')
   const [selectedExam, setSelectedExam] = useState<CatalogExam | null>(null)
@@ -48,7 +44,14 @@ export function CatalogPage({
     return matchesSearch && matchesFilter && (!board || exam.board === board)
   }), [exams, search, filter, board])
 
-  if (checkoutExam) return <CheckoutPage course={checkoutExam} onBack={() => setCheckoutExam(null)} onAccess={onAccess}/>
+  function handleCheckout(exam: CatalogExam) {
+    if (!isAuthenticated) {
+      router.push(`/entrar?next=${encodeURIComponent(`/checkout/${exam.slug}`)}`)
+      return
+    }
+
+    router.push(`/checkout/${exam.slug}`)
+  }
 
   return <main className="catalog-page">
     <section className="catalog-hero">
@@ -66,7 +69,7 @@ export function CatalogPage({
       <div className="catalog-section-title"><div><span className="catalog-eyebrow">A SUA PRÓXIMA CONQUISTA</span><h2>Pacotes em destaque</h2></div><button className="catalog-sort" onClick={() => { setFilter('Todos'); setBoard(''); setSearch('') }}>Limpar filtros <X size={14}/></button></div>
       {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <div className="catalog-empty"><Search size={24}/><strong>Nenhum pacote encontrado</strong><span>Tente outra busca ou remova alguns filtros.</span></div>}
     </section>
-    <PackageDialog exam={selectedExam} onClose={() => setSelectedExam(null)} onCheckout={setCheckoutExam} isAuthenticated={isAuthenticated} onRequireAuth={onRequireAuth}/>
+    <PackageDialog exam={selectedExam} onClose={() => setSelectedExam(null)} onCheckout={handleCheckout} isAuthenticated={isAuthenticated}/>
   </main>
 }
 
@@ -82,7 +85,7 @@ function ExamCard({ exam, index, onSelect }: { exam: CatalogExam; index: number;
   </article>
 }
 
-function PackageDialog({ exam, onClose, onCheckout, isAuthenticated, onRequireAuth }: { exam: CatalogExam | null; onClose: () => void; onCheckout: (exam: CatalogExam) => void; isAuthenticated: boolean; onRequireAuth?: () => void }) {
+function PackageDialog({ exam, onClose, onCheckout, isAuthenticated }: { exam: CatalogExam | null; onClose: () => void; onCheckout: (exam: CatalogExam) => void; isAuthenticated: boolean }) {
   return <Dialog open={Boolean(exam)} onOpenChange={open => { if (!open) onClose() }}>
     <DialogContent className="catalog-dialog">
       {exam && <>
@@ -90,7 +93,7 @@ function PackageDialog({ exam, onClose, onCheckout, isAuthenticated, onRequireAu
         <div className="catalog-dialog-body"><div className="catalog-syllabus"><div className="catalog-modal-section-head"><div><span className="catalog-eyebrow">TRILHA DE APROVAÇÃO</span><h3>O que você vai estudar</h3></div><span>{exam.subjects.length} disciplinas</span></div>
           {exam.subjects.map((subject, index) => <div className="catalog-subject" key={subject}><div className="catalog-subject-heading"><span className="catalog-subject-number">{String(index + 1).padStart(2, '0')}</span><div><strong>{subject}</strong><small>{index === 0 ? 18 : 12 + index * 2} aulas <i/> PDF esquematizado</small></div><ArrowDown size={15}/></div><div className="catalog-lesson"><span className="catalog-play"><Video size={13}/></span><div><strong>Aula 01 · Conceitos fundamentais</strong><small><Clock3 size={11}/> 32 min <i/> PDF + aula em vídeo</small></div><span className="free-sample"><Sparkles size={11}/> Aula Demonstrativa Grátis</span></div></div>)}
           <div className="catalog-bonuses"><span className="catalog-eyebrow">INCLUÍDO NO SEU PACOTE</span><h3>Bônus para acelerar sua preparação</h3>{bonuses.map((bonus, index) => <div key={bonus}><span className="bonus-check"><Check size={12}/></span><strong>{bonus}</strong><span>{index === 2 ? 'Exclusivo' : 'Incluso'}</span></div>)}</div>
-        </div><aside className="catalog-checkout"><span className="catalog-eyebrow">INVESTIMENTO NO SEU FUTURO</span><h3>Pacote completo</h3><p>{exam.title} · {exam.role}</p><div className="checkout-old-price">De <s>{exam.compareAt || originalPrice(exam.price)}</s> por</div><div className="checkout-price">{exam.price}<span>no Pix</span></div><div className="checkout-discount"><Check size={12}/> 10% de desconto no Pix</div><div className="checkout-divider"/><div className="checkout-installments"><span>ou em até 12x</span><strong>{exam.installment}</strong></div><ul><li><Check size={13}/> Acesso imediato após a compra</li><li><Check size={13}/> Atualizações do edital inclusas</li><li><Check size={13}/> Garantia de 7 dias</li></ul><button className="catalog-cta checkout-cta" onClick={() => { if (!isAuthenticated) { onRequireAuth?.(); onClose(); return } onCheckout(exam); onClose() }}>{isAuthenticated ? 'Garantir meu acesso' : 'Entrar para garantir acesso'} <ArrowRight size={16}/></button><span className="checkout-secure"><ShieldCheck size={13}/> Pagamento seguro</span></aside></div>
+        </div><aside className="catalog-checkout"><span className="catalog-eyebrow">INVESTIMENTO NO SEU FUTURO</span><h3>Pacote completo</h3><p>{exam.title} · {exam.role}</p><div className="checkout-old-price">De <s>{exam.compareAt || originalPrice(exam.price)}</s> por</div><div className="checkout-price">{exam.price}<span>no Pix</span></div><div className="checkout-discount"><Check size={12}/> 10% de desconto no Pix</div><div className="checkout-divider"/><div className="checkout-installments"><span>ou em até 12x</span><strong>{exam.installment}</strong></div><ul><li><Check size={13}/> Acesso imediato após a compra</li><li><Check size={13}/> Atualizações do edital inclusas</li><li><Check size={13}/> Garantia de 7 dias</li></ul><button className="catalog-cta checkout-cta" onClick={() => { onCheckout(exam); onClose() }}>{isAuthenticated ? 'Garantir meu acesso' : 'Entrar para garantir acesso'} <ArrowRight size={16}/></button><span className="checkout-secure"><ShieldCheck size={13}/> Pagamento seguro</span></aside></div>
       </>}
     </DialogContent>
   </Dialog>

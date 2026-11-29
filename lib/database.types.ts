@@ -705,6 +705,14 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      redeem_coupon: {
+        Args: { target_coupon_id: string }
+        Returns: boolean
+      }
+      release_coupon: {
+        Args: { target_coupon_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       exam_status: "edital_aberto" | "autorizado" | "previsto"
