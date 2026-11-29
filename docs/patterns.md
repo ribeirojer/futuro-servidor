@@ -92,7 +92,7 @@ Todos são exportados por `components/patterns/index.ts`.
 
 **Acessibilidade.** O card é um `article` nomeado pelo título. O foco visível do CTA também destaca o card. Badge de status nunca é o único sinal: sempre há texto.
 
-**Aplicação real.** O catálogo público usa `CourseCard` com `compareAt`, métricas e CTA para `/concursos/[slug]`. A página de detalhe é indexável, tem canonical, JSON-LD e entra no sitemap.
+**Aplicação real.** O catálogo público usa `CourseCard` com `compareAt`, métricas e CTA para `/concursos/[slug]`. A página de detalhe é indexável, tem canonical, JSON-LD, FAQ, preparatórios relacionados e nota do fundador.
 
 ### 2.4 EmptyState
 

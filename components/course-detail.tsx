@@ -3,24 +3,29 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
   FileText,
   ShieldCheck,
   Target,
   Video,
 } from 'lucide-react'
+import { CourseCard } from '@/components/patterns/course-card'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { brand } from '@/lib/brand'
+import { toCourseCardData } from '@/lib/catalog-card'
 import { catalogStatusLabel, catalogStatusTone } from '@/lib/catalog-types'
 import type { CatalogExam } from '@/lib/catalog-types'
+import { getCourseFaq } from '@/lib/course-faq'
 import styles from './course-detail.module.css'
 
-export function CourseDetail({ exam }: { exam: CatalogExam }) {
+export function CourseDetail({ exam, related = [] }: { exam: CatalogExam; related?: CatalogExam[] }) {
   const discount =
     exam.compareAtCents > exam.priceCents
       ? Math.round((1 - exam.priceCents / exam.compareAtCents) * 100)
       : 0
   const accessMonths = Math.max(1, Math.round(exam.accessDays / 30))
+  const faq = getCourseFaq(exam)
 
   return (
     <main className={styles.page}>
@@ -187,6 +192,64 @@ export function CourseDetail({ exam }: { exam: CatalogExam }) {
             </p>
           </aside>
         </div>
+
+        <section className={styles.founder} aria-label="Nota do fundador">
+          <div className={styles.founderAvatar} aria-hidden="true">
+            ER
+          </div>
+          <div className={styles.founderBody}>
+            <span className="ds-kicker">Nota do fundador</span>
+            <blockquote className={styles.quote}>
+              “Criei o Futuro Servidor porque a preparação para concursos ainda é tratada como um
+              mercado de promessas. Quero um lugar em que o aluno saiba exatamente o que estudar,
+              por que estudar e como medir o próprio avanço. A aprovação é o começo — e o nosso
+              trabalho é encurtar o caminho até ela.”
+            </blockquote>
+            <footer className={styles.founderCite}>
+              <strong>Eduardo Ribeiro</strong>
+              <span>Fundador do Futuro Servidor</span>
+            </footer>
+          </div>
+        </section>
+
+        <section className={styles.faq} aria-label="Perguntas frequentes">
+          <SectionHeader
+            kicker="Dúvidas"
+            title="Perguntas frequentes"
+            description="O essencial antes de começar a estudar."
+          />
+          <div className={styles.faqList}>
+            {faq.map((item) => (
+              <details key={item.question} className={styles.faqItem}>
+                <summary className={styles.faqQuestion}>
+                  <span>{item.question}</span>
+                  <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                <p className={styles.faqAnswer}>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {related.length ? (
+          <section className={styles.related} aria-label="Outros preparatórios">
+            <SectionHeader
+              kicker="Continue explorando"
+              title="Outros preparatórios"
+              description="Outros concursos que podem fazer sentido para o seu próximo passo."
+              action={
+                <Link href="/catalogo" className="ds-button ds-button--secondary ds-button--sm">
+                  Ver catálogo <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              }
+            />
+            <div className={styles.relatedGrid}>
+              {related.map((item) => (
+                <CourseCard key={item.id} course={toCourseCardData(item)} variant="compact" />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </main>
   )

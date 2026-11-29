@@ -135,7 +135,17 @@ export async function getCatalogExams(
   }
 }
 
-export const getCatalogExam = cache(async (slug: string) => {
+export const getCatalogExamPage = cache(async (slug: string) => {
   const exams = await getCatalogExams()
-  return exams.find((exam) => exam.slug === slug) ?? null
+  const exam = exams.find((item) => item.slug === slug) ?? null
+  const related = exam
+    ? [...exams]
+        .filter((item) => item.slug !== exam.slug)
+        .sort(
+          (a, b) => Number(b.category === exam.category) - Number(a.category === exam.category)
+        )
+        .slice(0, 3)
+    : []
+
+  return { exam, related }
 })

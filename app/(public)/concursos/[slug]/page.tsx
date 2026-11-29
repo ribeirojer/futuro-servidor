@@ -4,7 +4,8 @@ import { CourseDetail } from '@/components/course-detail'
 import { PublicHeader } from '@/components/public-header'
 import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
-import { getCatalogExam } from '@/lib/catalog'
+import { getCatalogExamPage } from '@/lib/catalog'
+import { getCourseFaq } from '@/lib/course-faq'
 
 type ExamPageProps = {
   params: Promise<{ slug: string }>
@@ -12,7 +13,7 @@ type ExamPageProps = {
 
 export async function generateMetadata({ params }: ExamPageProps): Promise<Metadata> {
   const { slug } = await params
-  const exam = await getCatalogExam(slug)
+  const { exam } = await getCatalogExamPage(slug)
 
   if (!exam) {
     return {
@@ -49,11 +50,15 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
 
 export default async function ExamPage({ params }: ExamPageProps) {
   const { slug } = await params
-  const [exam, user] = await Promise.all([getCatalogExam(slug), getOptionalUser()])
+  const [{ exam, related }, user] = await Promise.all([
+    getCatalogExamPage(slug),
+    getOptionalUser(),
+  ])
 
   if (!exam) notFound()
 
   const baseUrl = brand.url.replace(/\/$/, '')
+  const faq = getCourseFaq(exam)
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -73,6 +78,38 @@ export default async function ExamPage({ params }: ExamPageProps) {
     },
   }
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Catálogo',
+        item: `${baseUrl}/catalogo`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: exam.title,
+        item: `${baseUrl}/concursos/${exam.slug}`,
+      },
+    ],
+  }
+
   return (
     <>
       <PublicHeader
@@ -80,10 +117,18 @@ export default async function ExamPage({ params }: ExamPageProps) {
         backHref="/catalogo"
         backLabel="Voltar ao catálogo"
       />
-      <CourseDetail exam={exam} />
+      <CourseDetail exam={exam} related={related} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
     </>
   )
