@@ -115,7 +115,7 @@ Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Sit
 - Preço, cupom e disponibilidade são sempre validados no servidor.
 - O cartão é tokenizado no navegador com MercadoPago.js; dados do cartão não passam pelo servidor.
 - Webhook em `/api/webhooks/mercadopago` com validação HMAC, idempotência e reconferência na API.
-- Cron de reconciliação em `/api/cron/reconcile-orders` a cada 15 minutos (`vercel.json`).
+- Cron de reconciliação em `/api/cron/reconcile-orders` diariamente às 03:00 UTC (`vercel.json`). No plano Pro, pode ser a cada 15 minutos.
 - No pagamento aprovado, o entitlement de 12 meses é criado automaticamente.
 - E-mail de compra via Resend, opcional até `RESEND_API_KEY` ser configurada.
 - Cupom de demonstração: `FUTURO5` (5%).

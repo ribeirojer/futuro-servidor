@@ -873,7 +873,7 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Mercado Pago Orders API para Pix e cartão; tokenização do cartão no navegador.
 - Página de pedido `/pedido/[id]` com QR Pix, copia-e-cola, contagem regressiva e polling.
 - Webhook `/api/webhooks/mercadopago` com HMAC, idempotência e reconferência na API.
-- Cron `/api/cron/reconcile-orders` a cada 15 minutos para recuperar webhooks perdidos.
+- Cron `/api/cron/reconcile-orders` diário (Hobby) para recuperar webhooks perdidos; no Pro, a cada 15 minutos.
 - Entitlement de 12 meses criado no pagamento aprovado; revogação em reembolso/chargeback.
 - Cupom `FUTURO5` (5%) e consumo atômico via RPC.
 - E-mail de compra via Resend quando `RESEND_API_KEY` estiver configurada.
