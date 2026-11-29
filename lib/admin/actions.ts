@@ -48,6 +48,42 @@ function databaseError(error: { code?: string; message: string } | null) {
   return 'Não foi possível salvar. Tente novamente.'
 }
 
+type AdminSupabase = Awaited<ReturnType<typeof requireAdmin>>['supabase']
+
+function thumbnailPathFromUrl(url: string | null) {
+  if (!url) return null
+  const marker = '/storage/v1/object/public/thumbnails/'
+  const index = url.indexOf(marker)
+  if (index < 0) return null
+  return decodeURIComponent(url.slice(index + marker.length))
+}
+
+async function removeLessonAssets(supabase: AdminSupabase, lessonIds: string[]) {
+  if (lessonIds.length === 0) return
+
+  const [{ data: lessons }, { data: materials }] = await Promise.all([
+    supabase.from('lessons').select('thumbnail_url').in('id', lessonIds),
+    supabase
+      .from('lesson_materials')
+      .select('storage_path')
+      .in('lesson_id', lessonIds),
+  ])
+
+  const thumbnailPaths = (lessons ?? [])
+    .map(lesson => thumbnailPathFromUrl(lesson.thumbnail_url))
+    .filter((path): path is string => Boolean(path))
+  const materialPaths = (materials ?? []).map(material => material.storage_path)
+
+  await Promise.all([
+    thumbnailPaths.length > 0
+      ? supabase.storage.from('thumbnails').remove(thumbnailPaths)
+      : Promise.resolve(),
+    materialPaths.length > 0
+      ? supabase.storage.from('materials').remove(materialPaths)
+      : Promise.resolve(),
+  ])
+}
+
 const slugSchema = z
   .string()
   .min(1, 'Informe o slug.')
@@ -148,6 +184,16 @@ export async function deleteCourseAction(formData: FormData) {
     fail('/admin/cursos', 'Curso inválido.')
   }
 
+  const { data: modules } = await supabase
+    .from('modules')
+    .select('id, lessons ( id )')
+    .eq('course_id', courseId)
+
+  const lessonIds = (modules ?? []).flatMap(module =>
+    (module.lessons ?? []).map(lesson => lesson.id)
+  )
+  await removeLessonAssets(supabase, lessonIds)
+
   const { error } = await supabase.from('courses').delete().eq('id', courseId)
 
   if (error) {
@@ -231,6 +277,15 @@ export async function deleteModuleAction(formData: FormData) {
   ) {
     fail(`/admin/cursos/${courseId}`, 'Módulo inválido.')
   }
+
+  const { data: moduleLessons } = await supabase
+    .from('lessons')
+    .select('id')
+    .eq('module_id', moduleId)
+  await removeLessonAssets(
+    supabase,
+    (moduleLessons ?? []).map(lesson => lesson.id)
+  )
 
   const { error } = await supabase
     .from('modules')
@@ -413,6 +468,8 @@ export async function deleteLessonAction(formData: FormData) {
     fail(`/admin/cursos/${courseId}`, 'Aula inválida.')
   }
 
+  await removeLessonAssets(supabase, [lessonId])
+
   const { error } = await supabase.from('lessons').delete().eq('id', lessonId)
 
   if (error) {
@@ -481,12 +538,25 @@ export async function setLessonThumbnailAction(
     return { ok: false, error: 'Thumbnail inválida.' }
   }
 
+  const { data: current } = await supabase
+    .from('lessons')
+    .select('thumbnail_url')
+    .eq('id', lessonId)
+    .maybeSingle()
+
   const { error } = await supabase
     .from('lessons')
     .update({ thumbnail_url: parsedUrl.data, updated_at: new Date().toISOString() })
     .eq('id', lessonId)
 
   if (error) return { ok: false, error: 'Não foi possível salvar a thumbnail.' }
+
+  if (current?.thumbnail_url && current.thumbnail_url !== parsedUrl.data) {
+    const oldPath = thumbnailPathFromUrl(current.thumbnail_url)
+    if (oldPath) {
+      await supabase.storage.from('thumbnails').remove([oldPath])
+    }
+  }
 
   revalidatePath(`/admin/cursos`)
   return { ok: true }

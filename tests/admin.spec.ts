@@ -12,6 +12,7 @@ test.describe('admin de conteúdo', () => {
   const studentEmail = `aluno-admin-e2e-${stamp}@futuroservidor.com.br`
   let adminUserId: string | undefined
   let studentUserId: string | undefined
+  let lessonId: string | undefined
 
   test.skip(
     process.env.RUN_ADMIN_E2E !== '1',
@@ -115,12 +116,34 @@ test.describe('admin de conteúdo', () => {
     await expect(page).toHaveURL(/\/admin\/cursos\/[0-9a-f-]+\/aulas\/[0-9a-f-]+/, {
       timeout: 20_000,
     })
+    lessonId = page.url().split('/').pop()
     await expect(page.getByRole('heading', { name: 'Aula 1 — E2E' })).toBeVisible()
     await expect(page.getByText('Aula criada.')).toBeVisible()
 
     await page.getByLabel('Título *', { exact: true }).fill('Aula 1 — E2E editada')
     await page.getByRole('button', { name: 'Salvar aula' }).click()
     await expect(page.getByText('Aula atualizada.')).toBeVisible()
+
+    const png = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+      'base64'
+    )
+    await page
+      .locator('input[type="file"][accept*="image"]')
+      .setInputFiles({ name: 'thumb-e2e.png', mimeType: 'image/png', buffer: png })
+    await expect(page.getByText('Thumbnail atualizada.')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByAltText('Thumbnail atual da aula')).toBeVisible()
+
+    await page.getByLabel('Título do material').fill('PDF E2E')
+    await page
+      .locator('input[type="file"][accept*="application/pdf"]')
+      .setInputFiles({
+        name: 'material-e2e.pdf',
+        mimeType: 'application/pdf',
+        buffer: Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF'),
+      })
+    await expect(page.getByText('Material anexado.')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByText('PDF E2E')).toBeVisible()
 
     await page.getByRole('link', { name: /Voltar para/ }).click()
     await expect(page.getByRole('heading', { name: courseTitle })).toBeVisible()
@@ -136,6 +159,14 @@ test.describe('admin de conteúdo', () => {
     await expect(
       page.getByRole('link', { name: /Aula 1 — E2E editada/ })
     ).toHaveCount(0)
+
+    const admin = adminClient()
+    const [{ data: thumbObjects }, { data: materialObjects }] = await Promise.all([
+      admin.storage.from('thumbnails').list(`lessons/${lessonId}`),
+      admin.storage.from('materials').list(`lessons/${lessonId}`),
+    ])
+    expect(thumbObjects ?? []).toHaveLength(0)
+    expect(materialObjects ?? []).toHaveLength(0)
 
     page.once('dialog', dialog => dialog.accept())
     await page.getByRole('button', { name: /^Excluir$/ }).click()
