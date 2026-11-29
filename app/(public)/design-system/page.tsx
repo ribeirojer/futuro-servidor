@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Info, Inbox } from 'lucide-react'
 import styles from './design-system.module.css'
+import { CopyToken } from './copy-token'
+import { ThemeToggle } from './theme-toggle'
 
 export const metadata: Metadata = {
   title: 'Design System',
@@ -11,24 +13,26 @@ export const metadata: Metadata = {
 }
 
 const brandColors = [
-  { name: 'Navy 950', token: '--fs-navy-950', hex: '#080E18', note: 'Fundo profundo' },
-  { name: 'Navy 850', token: '--fs-navy-850', hex: '#0F172A', note: 'Fundo do app' },
+  { name: 'Navy 950', token: '--fs-navy-950', hex: '#080E18', note: 'Canvas' },
+  { name: 'Navy 850', token: '--fs-navy-850', hex: '#0F172A', note: 'Sidebar e layout' },
   { name: 'Navy 750', token: '--fs-navy-750', hex: '#141F32', note: 'Cards' },
-  { name: 'Navy 650', token: '--fs-navy-650', hex: '#1A2A42', note: 'Superfície elevada' },
+  { name: 'Navy 650', token: '--fs-navy-650', hex: '#1A2A42', note: 'Elevação e interação' },
   { name: 'Blue 500', token: '--fs-blue-500', hex: '#3B82F6', note: 'Links e foco' },
   { name: 'Blue 600', token: '--fs-blue-600', hex: '#2563EB', note: 'Ação secundária' },
-  { name: 'Orange 500', token: '--fs-orange-500', hex: '#F97316', note: 'Ação e atenção' },
+  { name: 'Orange 500', token: '--fs-orange-500', hex: '#F97316', note: 'Ação principal' },
   { name: 'Orange 400', token: '--fs-orange-400', hex: '#FB923C', note: 'Hover e foco' },
   { name: 'Paper 200', token: '--fs-paper-200', hex: '#F5F7FB', note: 'Modo leitura' },
   { name: 'Slate 900', token: '--fs-slate-900', hex: '#0F172A', note: 'Texto no claro' },
 ]
 
 const semanticColors = [
-  { name: 'Background', token: '--ds-bg', note: 'Fundo do produto' },
+  { name: 'Background', token: '--ds-bg', note: 'Canvas do produto' },
   { name: 'Background subtle', token: '--ds-bg-subtle', note: 'Áreas de contraste' },
-  { name: 'Surface', token: '--ds-surface', note: 'Cards e sidebar' },
-  { name: 'Surface raised', token: '--ds-surface-raised', note: 'Modais e hover' },
+  { name: 'Sidebar', token: '--ds-sidebar', note: 'Navegação e layout' },
+  { name: 'Surface', token: '--ds-surface', note: 'Cards' },
+  { name: 'Surface raised', token: '--ds-surface-raised', note: 'Modais e elevação' },
   { name: 'Border', token: '--ds-border', note: 'Divisores e contornos' },
+  { name: 'Border strong', token: '--ds-border-strong', note: 'Contornos de ênfase' },
   { name: 'Text', token: '--ds-text', note: 'Texto principal' },
   { name: 'Text muted', token: '--ds-text-muted', note: 'Texto secundário' },
   { name: 'Text subtle', token: '--ds-text-subtle', note: 'Legendas e hints' },
@@ -40,22 +44,39 @@ const semanticColors = [
 
 const typeScale = [
   { name: 'Display', token: '--ds-text-display', className: 'ds-display', sample: 'Sua cadeira' },
-  { name: 'H1', token: '--ds-text-4xl', className: 'ds-h1', sample: 'A aprovação é o começo.' },
-  { name: 'H2', token: '--ds-text-3xl', className: 'ds-h2', sample: 'Um plano para cada cadeira.' },
-  { name: 'H3', token: '--ds-text-2xl', className: 'ds-h3', sample: 'Tribunal de Justiça — SP' },
+  { name: 'H1', token: '--ds-text-3xl', className: 'ds-h1', sample: 'A aprovação é o começo.' },
+  { name: 'H2', token: '--ds-text-2xl', className: 'ds-h2', sample: 'Um plano para cada cadeira.' },
+  { name: 'H3', token: '--ds-text-xl', className: 'ds-h3', sample: 'Tribunal de Justiça — SP' },
   { name: 'Body', token: '--ds-text-base', className: 'ds-body', sample: 'Prepare-se com método, conteúdo sério e direção.' },
+  { name: 'Body small', token: '--ds-text-sm', className: 'ds-body-sm', sample: 'Aulas em vídeo, PDFs e revisão.' },
   { name: 'Caption', token: '--ds-text-xs', className: 'ds-caption', sample: 'Atualizado em 29/11/2026' },
 ]
 
-const spacing = [4, 8, 12, 16, 24, 32, 48, 64]
+const spacing = [
+  { value: 4, token: '--ds-space-1' },
+  { value: 8, token: '--ds-space-2' },
+  { value: 12, token: '--ds-space-3' },
+  { value: 16, token: '--ds-space-4' },
+  { value: 24, token: '--ds-space-6' },
+  { value: 32, token: '--ds-space-8' },
+  { value: 48, token: '--ds-space-12' },
+  { value: 64, token: '--ds-space-16' },
+]
+const spacingRules = [
+  ['Label → input', '8 px'],
+  ['Dentro de um card', '12–16 px'],
+  ['Padding de card', '20–24 px'],
+  ['Cards relacionados', '16–24 px'],
+  ['Seções da página', '48–80 px'],
+  ['Hero → próximo bloco', '64–96 px'],
+]
 const radii = [
-  { name: 'xs', token: '--ds-radius-xs', value: '4px' },
-  { name: 'sm', token: '--ds-radius-sm', value: '6px' },
-  { name: 'md', token: '--ds-radius-md', value: '8px' },
-  { name: 'lg', token: '--ds-radius-lg', value: '12px' },
-  { name: 'xl', token: '--ds-radius-xl', value: '18px' },
-  { name: '2xl', token: '--ds-radius-2xl', value: '24px' },
-  { name: 'pill', token: '--ds-radius-pill', value: '999px' },
+  { name: 'xs', token: '--ds-radius-xs', value: '4px', use: 'Badge' },
+  { name: 'sm', token: '--ds-radius-sm', value: '6px', use: 'Controle compacto' },
+  { name: 'md', token: '--ds-radius-md', value: '10px', use: 'Input e botão' },
+  { name: 'lg', token: '--ds-radius-lg', value: '14px', use: 'Card' },
+  { name: 'xl', token: '--ds-radius-xl', value: '20px', use: 'Hero e modal' },
+  { name: 'pill', token: '--ds-radius-pill', value: '999px', use: 'Pill e avatar' },
 ]
 
 const shadows = [
@@ -86,13 +107,43 @@ const principles = [
   },
 ]
 
-const a11y = [
-  'Contraste mínimo AA para texto, ícones e controles.',
-  'Foco visível de 2 px com offset de 3 px em todos os controles.',
-  'Ações primárias com pelo menos 44 px de altura.',
-  'Nunca usar laranja com texto branco em textos pequenos.',
-  'Erro sempre com texto e ícone, nunca só com cor.',
-  'Respeitar prefers-reduced-motion nas animações.',
+const a11yGroups = [
+  {
+    title: 'Visual',
+    items: [
+      'Contraste mínimo AA para texto, ícones e controles.',
+      'Status não depende apenas de cor.',
+      'Texto redimensionável até 200% sem quebrar o layout.',
+      'Estados de foco, erro e sucesso são distinguíveis.',
+    ],
+  },
+  {
+    title: 'Teclado',
+    items: [
+      'Todos os controles interativos são alcançáveis por Tab.',
+      'A ordem de tabulação segue a leitura da tela.',
+      'Modal prende o foco; Escape fecha overlays.',
+      'Ações destrutivas exigem confirmação.',
+    ],
+  },
+  {
+    title: 'Leitores de tela',
+    items: [
+      'Labels associados aos campos.',
+      'Semântica HTML correta em títulos, listas e botões.',
+      'Mensagens de erro são anunciadas e têm instrução.',
+      'Imagens decorativas usam alt vazio.',
+    ],
+  },
+  {
+    title: 'Movimento',
+    items: [
+      'prefers-reduced-motion respeitado em toda animação.',
+      'Nenhuma animação é essencial para compreender o conteúdo.',
+      'Transições não atrasam a interação.',
+      'Loading tem alternativa textual.',
+    ],
+  },
 ]
 
 export default function DesignSystemPage() {
@@ -102,9 +153,14 @@ export default function DesignSystemPage() {
         <aside className={styles.sidebar}>
           <div>
             <Link href="/" className={styles.brand} aria-label="Futuro Servidor — início">
-              <Image src="/brand/logo-dark.svg" alt="Futuro Servidor" width={220} height={62} />
+              <span className={styles.logoDark}>
+                <Image src="/brand/logo-dark.svg" alt="Futuro Servidor" width={220} height={62} />
+              </span>
+              <span className={styles.logoLight}>
+                <Image src="/brand/logo.svg" alt="Futuro Servidor" width={220} height={62} />
+              </span>
             </Link>
-            <p className={styles.brandMeta}>Design System · v1.0</p>
+            <p className={styles.brandMeta}>Design System · v2.0</p>
           </div>
 
           <nav className={styles.nav} aria-label="Seções do design system">
@@ -114,12 +170,15 @@ export default function DesignSystemPage() {
             <a href="#espaco">Espaço</a>
             <a href="#raio-sombra">Raio e sombra</a>
             <a href="#componentes">Componentes</a>
+            <a href="#estados">Estados</a>
             <a href="#padroes">Padrões</a>
             <a href="#acessibilidade">Acessibilidade</a>
             <a href="#implementacao">Implementação</a>
+            <a href="#roadmap">Roadmap</a>
           </nav>
 
           <div className={styles.sidebarFooter}>
+            <ThemeToggle />
             <Link href="/" className={styles.back}>
               <ArrowLeft size={14} aria-hidden="true" /> Voltar para a home
             </Link>
@@ -132,14 +191,16 @@ export default function DesignSystemPage() {
             <span className="ds-kicker">Sistema de design</span>
             <h1 className={styles.headerTitle}>Fundamentos, componentes e padrões.</h1>
             <p className={styles.headerLead}>
-              Uma linguagem visual para o Futuro Servidor: escura quando o aluno precisa focar,
-              clara quando precisa ler, e sempre com o ponto laranja no lugar certo.
+              Uma linguagem visual para o Futuro Servidor — e um contrato para que cada tela nova
+              não invente a própria interface. Tokens, estados, padrões e regras de acessibilidade
+              em um só lugar.
             </p>
             <div className={styles.metaRow}>
-              <span className="ds-badge ds-badge--accent">Dark-first</span>
-              <span className="ds-badge ds-badge--neutral">Lexend + Georgia</span>
+              <span className="ds-badge ds-badge--accent">v2.0</span>
+              <span className="ds-badge ds-badge--neutral">Tokens em 4 camadas</span>
+              <span className="ds-badge ds-badge--neutral">Estados</span>
+              <span className="ds-badge ds-badge--neutral">Light / Dark</span>
               <span className="ds-badge ds-badge--neutral">Acessível</span>
-              <span className="ds-badge ds-badge--neutral">CSS tokens</span>
             </div>
           </header>
 
@@ -179,8 +240,10 @@ export default function DesignSystemPage() {
                   <div className={styles.swatchColor} style={{ background: `var(${color.token})` }} />
                   <div className={styles.swatchBody}>
                     <strong>{color.name}</strong>
-                    <code>{color.token}</code>
-                    <span>{color.hex} · {color.note}</span>
+                    <CopyToken value={color.token} />
+                    <span>
+                      <CopyToken value={color.hex} /> · {color.note}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -193,15 +256,21 @@ export default function DesignSystemPage() {
                   <span className={styles.semanticDot} style={{ background: `var(${color.token})` }} />
                   <div>
                     <strong>{color.name}</strong>
-                    <code>{color.token}</code>
+                    <CopyToken value={color.token} />
                   </div>
                   <span className={styles.semanticNote}>{color.note}</span>
                 </div>
               ))}
             </div>
 
+            <p className={styles.ruleNote}>
+              Hierarquia: <strong>canvas → sidebar → surface → raised</strong>. A borda entra
+              apenas quando a diferença de superfície não resolve; no escuro, ela é alpha de
+              14–24%, não uma cor sólida.
+            </p>
+
             <div className={styles.themeCompare}>
-              <div className={styles.themePanel}>
+              <div className={`${styles.themePanel} theme-dark`}>
                 <span className={styles.themeLabel}>Tema escuro</span>
                 <div className={styles.themeCard}>
                   <span className="ds-badge ds-badge--accent">Foco</span>
@@ -254,7 +323,7 @@ export default function DesignSystemPage() {
                 <div key={item.name} className={styles.typeRow}>
                   <div className={styles.typeMeta}>
                     <strong>{item.name}</strong>
-                    <code>{item.token}</code>
+                    <CopyToken value={item.token} />
                   </div>
                   <p className={item.className}>{item.sample}</p>
                 </div>
@@ -273,13 +342,21 @@ export default function DesignSystemPage() {
             </div>
             <div className={styles.spacingList}>
               {spacing.map((value) => (
-                <div key={value} className={styles.spacingRow}>
-                  <span className={styles.spacingLabel}>{value}px</span>
+                <div key={value.token} className={styles.spacingRow}>
+                  <span className={styles.spacingLabel}>{value.value}px</span>
                   <span
                     className={styles.spacingBar}
-                    style={{ width: `${(value / 64) * 100}%` }}
+                    style={{ width: `${(value.value / 64) * 100}%` }}
                   />
-                  <code>--ds-space-{value === 4 ? '1' : value === 8 ? '2' : value === 12 ? '3' : value === 16 ? '4' : value === 24 ? '6' : value === 32 ? '8' : value === 48 ? '12' : '16'}</code>
+                  <CopyToken value={value.token} />
+                </div>
+              ))}
+            </div>
+            <div className={styles.spacingRules}>
+              {spacingRules.map(([label, rule]) => (
+                <div key={label} className={styles.spacingRule}>
+                  <span>{label}</span>
+                  <strong>{rule}</strong>
                 </div>
               ))}
             </div>
@@ -290,8 +367,8 @@ export default function DesignSystemPage() {
               <span className="ds-kicker">Raio e sombra</span>
               <h2 className="ds-h2">Formas com hierarquia.</h2>
               <p className="ds-body">
-                Quanto mais alto o elemento, mais arredondado e mais profundo. Controles usam
-                raios curtos; cards e superfícies usam raios médios; o herói pode ir até 24 px.
+                Quatro níveis funcionais, mais o pill. Controles usam raios curtos; cards usam 14
+                px; hero e modal chegam a 20 px. O resto é exceção, não regra.
               </p>
             </div>
 
@@ -303,8 +380,8 @@ export default function DesignSystemPage() {
                     style={{ borderRadius: `var(${radius.token})` }}
                   />
                   <strong>{radius.name}</strong>
-                  <code>{radius.token}</code>
-                  <span>{radius.value}</span>
+                  <CopyToken value={radius.token} />
+                  <span>{radius.value} · {radius.use}</span>
                 </div>
               ))}
             </div>
@@ -317,7 +394,7 @@ export default function DesignSystemPage() {
                     style={{ boxShadow: `var(${shadow.token})` }}
                   />
                   <strong>{shadow.name}</strong>
-                  <code>{shadow.token}</code>
+                  <CopyToken value={shadow.token} />
                 </div>
               ))}
             </div>
@@ -398,7 +475,205 @@ export default function DesignSystemPage() {
                   <p>Sim. Pix e cartão de crédito, com desconto no Pix.</p>
                 </details>
               </div>
+
+              <div className={styles.componentPanel}>
+                <h3>Alertas</h3>
+                <div className={styles.componentStack}>
+                  <div className="ds-alert ds-alert--info">
+                    <Info size={16} aria-hidden="true" />
+                    <div>
+                      <strong>Informação</strong>
+                      <span>Seu acesso está sendo liberado.</span>
+                    </div>
+                  </div>
+                  <div className="ds-alert ds-alert--success">
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <div>
+                      <strong>Pagamento aprovado</strong>
+                      <span>Acesso liberado por 12 meses.</span>
+                    </div>
+                  </div>
+                  <div className="ds-alert ds-alert--danger">
+                    <AlertTriangle size={16} aria-hidden="true" />
+                    <div>
+                      <strong>Não foi possível continuar</strong>
+                      <span>Tente novamente em alguns instantes.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.componentPanel}>
+                <h3>Progresso e skeleton</h3>
+                <div className={styles.componentStack}>
+                  <div>
+                    <div className={styles.progressLabel}>
+                      <span>Edital batido</span>
+                      <strong>38%</strong>
+                    </div>
+                    <div className="ds-progress">
+                      <span style={{ width: '38%' }} />
+                    </div>
+                  </div>
+                  <div>
+                    <div className={styles.progressLabel}>
+                      <span>Concluído</span>
+                      <strong>100%</strong>
+                    </div>
+                    <div className="ds-progress ds-progress--success">
+                      <span style={{ width: '100%' }} />
+                    </div>
+                  </div>
+                  <div className={styles.skeletonStack} aria-hidden="true">
+                    <div className="ds-skeleton" style={{ width: '88%', height: 14 }} />
+                    <div className="ds-skeleton" style={{ width: '64%', height: 14 }} />
+                    <div className="ds-skeleton" style={{ width: '74%', height: 14 }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.componentPanel}>
+                <h3>Empty state</h3>
+                <div className="ds-empty">
+                  <Inbox size={22} aria-hidden="true" />
+                  <strong>Nenhum preparatório encontrado</strong>
+                  <p>Tente outra busca ou remova alguns filtros para ver mais resultados.</p>
+                  <button className="ds-button ds-button--secondary ds-button--sm">
+                    Limpar filtros
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.componentPanel}>
+                <h3>Tabs</h3>
+                <div className="ds-tabs">
+                  <button type="button" className="ds-tab" data-active="true">
+                    Material
+                  </button>
+                  <button type="button" className="ds-tab" data-active="false">
+                    Questões
+                  </button>
+                  <button type="button" className="ds-tab" data-active="false">
+                    Anotações
+                  </button>
+                </div>
+                <p className={styles.panelNote}>
+                  Exemplo visual. O comportamento de teclado e seleção será implementado quando o
+                  padrão entrar em uso.
+                </p>
+              </div>
             </div>
+          </section>
+
+          <section id="estados" className={styles.section}>
+            <div className={styles.sectionHead}>
+              <span className="ds-kicker">Estados</span>
+              <h2 className="ds-h2">Aparência não é contrato. Estados são.</h2>
+              <p className="ds-body">
+                Cada componente interativo precisa mostrar hover, foco, ativo, desabilitado e
+                loading. Campo também precisa de erro, sucesso e preenchido. O estado nunca pode
+                depender só da cor.
+              </p>
+            </div>
+
+            <div className={styles.stateGrid}>
+              <div className={styles.statePanel}>
+                <h3 className="ds-h3">Button</h3>
+                <div className={styles.stateRows}>
+                  <div className={styles.stateRow}>
+                    <span>Default</span>
+                    <button className="ds-button ds-button--primary">Ver preparatórios</button>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Hover</span>
+                    <button className="ds-button ds-button--primary ds-button--state-hover">
+                      Ver preparatórios
+                    </button>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Focus</span>
+                    <button className="ds-button ds-button--primary ds-button--state-focus">
+                      Ver preparatórios
+                    </button>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Active</span>
+                    <button className="ds-button ds-button--primary ds-button--state-active">
+                      Ver preparatórios
+                    </button>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Disabled</span>
+                    <button className="ds-button ds-button--primary" disabled>
+                      Ver preparatórios
+                    </button>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Loading</span>
+                    <button
+                      className="ds-button ds-button--primary ds-button--state-loading"
+                      aria-busy="true"
+                    >
+                      <span className="ds-spinner" aria-hidden="true" /> Carregando
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.statePanel}>
+                <h3 className="ds-h3">Input</h3>
+                <div className={styles.stateRows}>
+                  <div className={styles.stateRow}>
+                    <span>Default</span>
+                    <input className="ds-input" placeholder="Digite seu e-mail" />
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Focus</span>
+                    <input
+                      className="ds-input ds-input--state-focus"
+                      defaultValue="aluno@email.com"
+                    />
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Filled</span>
+                    <input className="ds-input" defaultValue="aluno@email.com" />
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Error</span>
+                    <div>
+                      <input
+                        className="ds-input ds-input--state-error"
+                        defaultValue="email-invalido"
+                        aria-invalid="true"
+                      />
+                      <span className="ds-error" style={{ display: 'block', marginTop: 6 }}>
+                        E-mail inválido.
+                      </span>
+                    </div>
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Success</span>
+                    <input
+                      className="ds-input ds-input--state-success"
+                      defaultValue="aluno@email.com"
+                    />
+                  </div>
+                  <div className={styles.stateRow}>
+                    <span>Disabled</span>
+                    <input
+                      className="ds-input ds-input--state-disabled"
+                      placeholder="Desabilitado"
+                      disabled
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className={styles.ruleNote}>
+              Matriz completa: Default · Hover · Focus-visible · Active · Disabled · Loading ·
+              Error · Success · Selected · Empty. Documente o estado; não deixe o CSS decidir
+              sozinho.
+            </p>
           </section>
 
           <section id="padroes" className={styles.section}>
@@ -448,6 +723,39 @@ export default function DesignSystemPage() {
                 </span>
               </div>
             </div>
+
+            <div className={`${styles.patternGrid} ${styles.patternGridSecondary}`}>
+              <div className={styles.patternPanel}>
+                <span className={styles.patternCategory}>Page header</span>
+                <div className={styles.pageHeaderPreview}>
+                  <div>
+                    <span className="ds-kicker">Área do aluno</span>
+                    <h3 className="ds-h2">Sala de estudos</h3>
+                    <p className="ds-body-sm">Retome de onde parou e acompanhe seu plano.</p>
+                  </div>
+                  <button className="ds-button ds-button--secondary ds-button--sm">
+                    Modo revisão
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.patternPanel}>
+                <span className={styles.patternCategory}>Form layout</span>
+                <div className={styles.formPreview}>
+                  <label className="ds-field">
+                    <span className="ds-label">Nome</span>
+                    <input className="ds-input" placeholder="Como no documento" />
+                  </label>
+                  <label className="ds-field">
+                    <span className="ds-label">E-mail</span>
+                    <input className="ds-input" placeholder="voce@email.com" />
+                  </label>
+                  <button className="ds-button ds-button--primary ds-button--sm">
+                    Salvar dados
+                  </button>
+                </div>
+              </div>
+            </div>
           </section>
 
           <section id="acessibilidade" className={styles.section}>
@@ -459,14 +767,25 @@ export default function DesignSystemPage() {
                 uma etapa opcional.
               </p>
             </div>
-            <div className={styles.a11yGrid}>
-              {a11y.map((item) => (
-                <div key={item} className={styles.a11yItem}>
-                  <Check size={15} aria-hidden="true" />
-                  <span>{item}</span>
+            <div className={styles.a11yGroups}>
+              {a11yGroups.map((group) => (
+                <div key={group.title} className={styles.a11yGroup}>
+                  <h3>{group.title}</h3>
+                  <div className={styles.a11yItems}>
+                    {group.items.map((item) => (
+                      <div key={item} className={styles.a11yItem}>
+                        <Check size={15} aria-hidden="true" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
+            <p className={styles.ruleNote}>
+              Requisitos WCAG são obrigatórios para conformidade. Recomendações internas de
+              produto não podem ser confundidas com norma — mas também não devem ser ignoradas.
+            </p>
             <div className={styles.focusExample}>
               <span className={styles.focusLabel}>Exemplo de foco visível</span>
               <button className={`ds-button ds-button--secondary ${styles.focusRing}`}>
@@ -481,8 +800,9 @@ export default function DesignSystemPage() {
               <h2 className="ds-h2">Tokens primeiro, componentes depois.</h2>
               <p className="ds-body">
                 A camada global vive em <code>app/design-system.css</code> e é importada depois de{' '}
-                <code>globals.css</code>. O protótipo antigo é conectado por um bridge de
-                variáveis; a migração pode ser incremental.
+                <code>globals.css</code>. São quatro camadas: primitivas, semânticas, tokens de
+                componente e padrões de produto. O app real usa CSS modules; a migração é
+                incremental, tela por tela.
               </p>
             </div>
 
@@ -501,23 +821,65 @@ color: var(--ds-text-muted);
               <div className={styles.implementationItem}>
                 <strong>Tokens</strong>
                 <code>app/design-system.css</code>
-                <span>Primitivas, semânticas, tipografia, espaço, raio, sombra e motion.</span>
+                <span>Primitivas, semânticas, tokens de componente, tipografia, espaço, raio, sombra e motion.</span>
               </div>
               <div className={styles.implementationItem}>
                 <strong>Componentes</strong>
-                <code>.ds-button · .ds-badge · .ds-input · .ds-card · .ds-accordion</code>
-                <span>Classes globais com contrato visual e foco acessível.</span>
+                <code>.ds-button · .ds-input · .ds-alert · .ds-progress · .ds-skeleton · .ds-tabs</code>
+                <span>Classes globais com contrato visual, estados e foco acessível.</span>
               </div>
               <div className={styles.implementationItem}>
                 <strong>Documentação</strong>
                 <code>docs/design-system.md</code>
-                <span>Tabela completa de tokens, regras e plano de migração.</span>
+                <span>Tokens, contratos, estados, padrões, acessibilidade e regras para agentes.</span>
+              </div>
+              <div className={styles.implementationItem}>
+                <strong>Ferramentas da vitrine</strong>
+                <code>copy-token.tsx · theme-toggle.tsx</code>
+                <span>Tokens clicáveis, cópia para a área de transferência e preview claro/escuro.</span>
+              </div>
+            </div>
+
+            <div id="roadmap" className={styles.roadmap}>
+              <span className="ds-kicker">Roadmap v2</span>
+              <h3 className="ds-h3">O que já está pronto e o que vem depois.</h3>
+              <div className={styles.roadmapGrid}>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusDone}>Concluído</span>
+                  <strong>Foundations v2</strong>
+                  <p>Canvas → surface → raised, tipografia 16/14/12, raio reduzido e motion.</p>
+                </div>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusDone}>Concluído</span>
+                  <strong>Estados essenciais</strong>
+                  <p>Button e input com default, hover, focus, active, disabled, loading, erro e sucesso.</p>
+                </div>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusDone}>Concluído</span>
+                  <strong>Componentes P0</strong>
+                  <p>Button, input, badge, card, alert, progress, skeleton, empty e tabs visuais.</p>
+                </div>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusDone}>Concluído</span>
+                  <strong>Docs interativas</strong>
+                  <p>Tokens clicáveis, cópia, preview de tema claro e escuro e exemplos de estados.</p>
+                </div>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusSoon}>Em andamento</span>
+                  <strong>Patterns de produto</strong>
+                  <p>Page header, form layout, catálogo, aula, checkout e feedback de compra.</p>
+                </div>
+                <div className={styles.roadmapItem}>
+                  <span className={styles.statusNext}>Próximo</span>
+                  <strong>Auditar o app real</strong>
+                  <p>Auth, checkout, aluno e admin: trocar valores fixos por tokens e remover CSS legado.</p>
+                </div>
               </div>
             </div>
           </section>
 
           <footer className={styles.footer}>
-            <span>Futuro Servidor · Design System v1.0</span>
+            <span>Futuro Servidor · Design System v2.0</span>
             <span>Feito para quem vai servir.</span>
           </footer>
         </main>

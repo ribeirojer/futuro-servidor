@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background: var(--ds-bg-subtle);
+  background: var(--ds-bg);
   color: var(--ds-text);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
@@ -44,7 +44,7 @@
   overflow: auto;
   padding: 28px 20px;
   border-right: 1px solid var(--ds-border);
-  background: var(--ds-bg);
+  background: var(--ds-sidebar);
 }
 
 .brand {
@@ -56,6 +56,24 @@
 .brand img {
   width: auto;
   height: 36px;
+}
+
+.logoDark {
+  display: flex;
+  align-items: center;
+}
+
+.logoLight {
+  display: none;
+  align-items: center;
+}
+
+[data-theme='light'] .logoDark {
+  display: none;
+}
+
+[data-theme='light'] .logoLight {
+  display: flex;
 }
 
 .brandMeta {
@@ -152,6 +170,7 @@
 
 .sectionHead h2 {
   margin: 14px 0 12px;
+  font-size: var(--ds-text-3xl);
 }
 
 .sectionHead p {
@@ -646,26 +665,42 @@
   line-height: var(--ds-leading-snug);
 }
 
-.a11yGrid {
+.a11yGroups {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 14px;
+}
+
+.a11yGroup {
+  padding: 18px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.a11yGroup h3 {
+  margin: 0 0 10px;
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.a11yItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .a11yItem {
   display: flex;
-  gap: 10px;
-  padding: 14px;
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface);
+  gap: 8px;
   color: var(--ds-text-muted);
-  font-size: var(--ds-text-sm);
-  line-height: var(--ds-leading-normal);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-relaxed);
 }
 
 .a11yItem svg {
   flex-shrink: 0;
+  margin-top: 2px;
   color: var(--ds-success);
 }
 
@@ -733,6 +768,199 @@
   line-height: 1.7;
 }
 
+.ruleNote {
+  max-width: 820px;
+  margin-top: 22px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ds-accent);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.ruleNote strong {
+  color: var(--ds-text);
+}
+
+.spacingRules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  max-width: 720px;
+  margin-top: 24px;
+}
+
+.spacingRule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+}
+
+.spacingRule strong {
+  color: var(--ds-text);
+  font-weight: var(--ds-weight-medium);
+}
+
+.stateGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.statePanel {
+  padding: 22px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.stateRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stateRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+}
+
+.stateRow:last-child {
+  border-bottom: 0;
+}
+
+.stateRow > span {
+  color: var(--ds-text-subtle);
+}
+
+.stateRow > :global(.ds-button) {
+  justify-self: start;
+}
+
+.stateRow > :global(.ds-input) {
+  width: 100%;
+}
+
+.patternGridSecondary {
+  margin-top: 14px;
+}
+
+.pageHeaderPreview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.pageHeaderPreview h3 {
+  margin: 4px 0 6px;
+}
+
+.formPreview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.formPreview button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.progressLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+}
+
+.progressLabel strong {
+  color: var(--ds-text);
+  font-size: var(--ds-text-sm);
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.roadmap {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ds-border);
+}
+
+.roadmap h3 {
+  margin: 10px 0 18px;
+}
+
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.roadmapItem {
+  padding: 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+
+.roadmapItem strong {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: var(--ds-text-sm);
+}
+
+.roadmapItem p {
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.statusDone,
+.statusSoon,
+.statusNext {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.statusDone {
+  color: var(--ds-success);
+}
+
+.statusSoon {
+  color: var(--ds-warning);
+}
+
+.statusNext {
+  color: var(--ds-text-subtle);
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
@@ -763,6 +991,7 @@
 
   .sidebarFooter {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
   }
@@ -775,7 +1004,9 @@
   .themeCompare,
   .typeFamilies,
   .componentGrid,
-  .patternGrid {
+  .patternGrid,
+  .stateGrid,
+  .a11yGroups {
     grid-template-columns: 1fr;
   }
 
@@ -785,6 +1016,10 @@
 
   .implementationGrid {
     grid-template-columns: 1fr;
+  }
+
+  .roadmapGrid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -810,13 +1045,24 @@
     gap: 8px;
   }
 
-  .a11yGrid {
-    grid-template-columns: 1fr;
-  }
-
   .focusExample {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .spacingRules,
+  .roadmapGrid,
+  .formPreview {
+    grid-template-columns: 1fr;
+  }
+
+  .pageHeaderPreview {
+    flex-direction: column;
+  }
+
+  .stateRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
   .footer {

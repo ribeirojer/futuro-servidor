@@ -152,6 +152,8 @@ Manter a base atual:
 
 Para o modo leitura, usar `#f5f7fb` como fundo e `#1e293b` como texto. Se quiser um tom editorial, testar um off-white quente (`#f6f1e8`) apenas em páginas de conteúdo.
 
+> **UI:** o design system v2 usa uma hierarquia mais profunda: canvas `#080E18`, sidebar `#0F172A`, cards `#141F32`, elevação `#1A2A42` e bordas alpha. A paleta acima continua sendo a base da marca para e-mail e OG. Ver [`docs/design-system.md`](design-system.md).
+
 ### 9.2 Tipografia
 
 - **Lexend** para interface, títulos e botões. Manter os pesos e o tracking atual.

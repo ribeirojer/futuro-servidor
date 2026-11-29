@@ -17,7 +17,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
-- Design system v1.0 com tokens, componentes `.ds-*` e vitrine em `/design-system`.
+- Design system v2.0 com tokens em camadas, estados, componentes `.ds-*` e vitrine interativa em `/design-system`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.

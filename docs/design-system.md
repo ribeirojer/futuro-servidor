@@ -1,36 +1,42 @@
 # Design System — Futuro Servidor
 
-> **Versão:** 1.0 · 29/11/2026
+> **Versão:** 2.0 · 29/11/2026
 > **Implementação:** `app/design-system.css`, importado depois de `globals.css`
-> **Vitrine visual:** [`/design-system`](https://trilha-bice.vercel.app/design-system)
+> **Vitrine:** [`/design-system`](https://trilha-bice.vercel.app/design-system)
 > **Marca:** [`docs/marca.md`](marca.md)
 
 ---
 
 ## 1. Princípios
 
-1. **Foco antes de decoração.** O modo foco é escuro e denso; o modo leitura é claro e arejado. A interface muda conforme o trabalho do aluno.
+1. **Hierarquia antes de borda.** Canvas, sidebar, surface e raised já criam profundidade. A borda entra só quando a diferença de superfície não resolve.
 2. **Contraste com propósito.** Laranja é ação, progresso e atenção. Azul é confiança e link. O resto fica quieto.
 3. **Editorial, não corporativo.** Lexend na interface, Georgia em citações. Menos “plataforma”, mais escola séria que respeita o tempo de quem estuda.
-4. **Acessível por padrão.** Contraste, foco visível, alvos de toque e movimento reduzido fazem parte do contrato, não são acabamento.
+4. **Acessível por padrão.** Contraste, foco visível, alvos de toque e movimento reduzido fazem parte do contrato.
+5. **Uma decisão nova precisa de contrato.** Antes de criar variante, estado ou componente, verifique se o existente resolve. Se não resolver, documente a API antes de usar.
 
 ---
 
 ## 2. Arquitetura de tokens
 
-O sistema tem três camadas:
+O sistema tem quatro camadas:
 
 | Camada | Prefixo | Papel | Exemplo |
 |---|---|---|---|
 | Primitivas | `--fs-` | Valores brutos da marca | `--fs-orange-500` |
-| Semânticas | `--ds-` | Papel no produto, com tema claro/escuro | `--ds-accent`, `--ds-surface` |
-| shadcn | sem prefixo | Compatibilidade com os componentes existentes | `--background`, `--primary` |
+| Semânticas | `--ds-` | Função visual, com tema claro/escuro | `--ds-accent`, `--ds-surface` |
+| Componente | `--ds-*` específico | Decisão recorrente de um componente | `--ds-control-height-md`, `--ds-card-padding` |
+| Padrões | classes `.ds-*` | Composições de produto | course card, page header, form layout |
 
-Regra: **componentes usam `--ds-*`; primitivas só aparecem nas definições semânticas e na documentação.** Não criar valores soltos em telas novas.
+Regra: **componentes usam semânticas e tokens de componente; primitivas só aparecem nas definições e na documentação.** Nem toda propriedade precisa virar token; tokenize o que é repetido, relevante ou precisa de governança.
 
-### Ponte com o shadcn
+### 2.1 Dark e light são a mesma estrutura
 
-`app/design-system.css` redefine os tokens do shadcn para apontar para as semânticas:
+Os temas não são “modo foco” e “modo leitura” rígidos. São duas implementações dos mesmos tokens semânticos. O aluno pode usar qualquer tema em qualquer tarefa.
+
+### 2.2 Ponte com shadcn
+
+`app/design-system.css` redefine os tokens do shadcn:
 
 ```css
 --background: var(--ds-bg);
@@ -39,13 +45,12 @@ Regra: **componentes usam `--ds-*`; primitivas só aparecem nas definições sem
 --primary-foreground: var(--ds-accent-contrast);
 --border: var(--ds-border);
 --ring: var(--ds-focus);
+--radius: 0.5625rem;
 ```
 
-Assim, `Button`, `Dialog` e futuros componentes shadcn herdam a paleta da marca sem precisar reescrever cada componente.
+### 2.3 Ponte com o legado
 
-### Ponte com o protótipo legado
-
-O protótipo antigo que ainda usa `.app-shell` em `globals.css` tem variáveis próprias (`--surface`, `--text`, `--blue`, `--orange`). Elas são mapeadas no mesmo arquivo. O app real em `components/student`, `checkout`, `auth` e `admin` usa CSS modules próprios e será migrado por bloco (seção 12).
+O protótipo antigo que ainda usa `.app-shell` é conectado por um bridge:
 
 ```css
 .app-shell {
@@ -56,88 +61,100 @@ O protótipo antigo que ainda usa `.app-shell` em `globals.css` tem variáveis p
 }
 ```
 
-Isso permite migrar tela por tela. As regras antigas com cores fixas continuam funcionando; a dívida está documentada na seção 12.
+O app real em `components/student`, `checkout`, `auth` e `admin` usa CSS modules próprios e será migrado por bloco (seção 12).
 
 ---
 
 ## 3. Cores
 
-### 3.1 Primitivas de marca
+### 3.1 Hierarquia
 
-| Token | Hex | Uso |
-|---|---|---|
-| `--fs-navy-950` | `#080E18` | Fundo mais profundo |
-| `--fs-navy-900` | `#0B1220` | Contraste profundo |
-| `--fs-navy-850` | `#0F172A` | Fundo do app |
-| `--fs-navy-800` | `#111C2E` | Sidebar |
-| `--fs-navy-750` | `#141F32` | Cards |
-| `--fs-navy-700` | `#162338` | Superfície intermediária |
-| `--fs-navy-650` | `#1A2A42` | Superfície elevada |
-| `--fs-navy-600` | `#1C2F4A` | Hover de superfície |
-| `--fs-navy-500` | `#29384C` | Borda |
-| `--fs-blue-600` | `#2563EB` | Ação secundária, links |
-| `--fs-blue-500` | `#3B82F6` | Destaque e foco |
-| `--fs-orange-500` | `#F97316` | Ação principal, atenção |
-| `--fs-orange-400` | `#FB923C` | Hover e foco |
-| `--fs-orange-300` | `#FDBA74` | Texto sobre fundo escuro |
-| `--fs-paper-50` | `#FFFFFF` | Superfície clara |
-| `--fs-paper-200` | `#F5F7FB` | Modo leitura |
-| `--fs-slate-900` | `#0F172A` | Texto no claro |
-| `--fs-slate-500` | `#5D6B80` | Texto secundário no claro |
+| Nível | Token | Dark | Uso |
+|---|---|---|---|
+| Canvas | `--ds-bg` | `#080E18` | Fundo do produto |
+| Contrast | `--ds-bg-subtle` | `#0B1220` | Faixas, trust strip, footer |
+| Sidebar | `--ds-sidebar` | `#0F172A` | Navegação e layout |
+| Surface | `--ds-surface` | `#141F32` | Cards |
+| Raised | `--ds-surface-raised` | `#1A2A42` | Modais, hover, elevação |
+| Interactive | `--ds-surface-hover` | `#1C2F4A` | Seleção e hover |
 
-Feedback: `--fs-green-500` `#40C891`, `--fs-green-600` `#16A34A`, `--fs-red-500` `#EF4444`, `--fs-red-600` `#DC2626`, `--fs-amber-500` `#F59E0B`, `--fs-amber-700` `#B45309`.
+**Regra de ouro:** primeiro diferença de superfície; depois espaçamento; depois borda; por último cor de destaque. Evite 30 caixas com borda competindo.
 
-### 3.2 Semânticas — tema escuro
+### 3.2 Dark
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ds-bg` | `#0F172A` | Fundo do produto |
-| `--ds-bg-subtle` | `#080E18` | Áreas de contraste |
-| `--ds-sidebar` | `#111C2E` | Sidebar da área do aluno |
+| `--ds-bg` | `#080E18` | Canvas |
+| `--ds-bg-subtle` | `#0B1220` | Áreas de contraste |
+| `--ds-sidebar` | `#0F172A` | Sidebar |
 | `--ds-surface` | `#141F32` | Cards |
-| `--ds-surface-raised` | `#1A2A42` | Modais, hover, elevação |
-| `--ds-surface-hover` | `#1C2F4A` | Hover de superfície |
-| `--ds-border` | `#29384C` | Divisores e contornos |
-| `--ds-border-subtle` | `#1F2D42` | Divisores discretos |
-| `--ds-text` | `#E7EDF7` | Texto principal |
-| `--ds-text-strong` | `#F8FAFC` | Títulos e ênfase |
-| `--ds-text-muted` | `#9FB0C7` | Texto secundário |
-| `--ds-text-subtle` | `#71829A` | Legendas e hints |
+| `--ds-surface-raised` | `#1A2A42` | Modais e elevação |
+| `--ds-surface-hover` | `#1C2F4A` | Hover e seleção |
+| `--ds-border` | `rgba(148,163,184,.14)` | Divisores |
+| `--ds-border-strong` | `rgba(148,163,184,.24)` | Contornos de ênfase |
+| `--ds-border-subtle` | `rgba(148,163,184,.08)` | Divisores discretos |
+| `--ds-text` | `#F8FAFC` | Texto principal |
+| `--ds-text-strong` | `#FFFFFF` | Títulos e ênfase |
+| `--ds-text-muted` | `#CBD5E1` | Texto secundário |
+| `--ds-text-subtle` | `#94A3B8` | Legendas e hints |
 | `--ds-primary` | `#3B82F6` | Links, foco, progresso |
+| `--ds-primary-strong` | `#2563EB` | Ação secundária |
 | `--ds-accent` | `#F97316` | Ação principal |
-| `--ds-accent-hover` | `#FB923C` | Hover da ação |
+| `--ds-accent-hover` | `#FB923C` | Hover e foco |
 | `--ds-accent-contrast` | `#0B1220` | Texto sobre laranja |
 | `--ds-success` | `#40C891` | Conclusão |
 | `--ds-warning` | `#F59E0B` | Atenção |
 | `--ds-danger` | `#EF4444` | Erro e destruição |
 | `--ds-focus` | `#FB923C` | Anel de foco |
 
-### 3.3 Semânticas — tema claro
+### 3.3 Light
 
 Ativado por `.light-mode` ou `[data-theme="light"]`.
 
 | Token | Valor |
 |---|---|
 | `--ds-bg` | `#F5F7FB` |
-| `--ds-bg-subtle` | `#FFFFFF` |
+| `--ds-bg-subtle` | `#EEF2F7` |
 | `--ds-sidebar` | `#FFFFFF` |
 | `--ds-surface` | `#FFFFFF` |
 | `--ds-surface-raised` | `#F8FAFC` |
-| `--ds-border` | `#DFE5EE` |
+| `--ds-surface-hover` | `#EEF2F7` |
+| `--ds-border` | `rgba(15,23,42,.12)` |
+| `--ds-border-strong` | `rgba(15,23,42,.20)` |
 | `--ds-text` | `#0F172A` |
-| `--ds-text-strong` | `#020617` |
-| `--ds-text-muted` | `#5D6B80` |
-| `--ds-text-subtle` | `#718096` |
+| `--ds-text-muted` | `#475569` |
+| `--ds-text-subtle` | `#5D6B80` |
 | `--ds-primary` | `#2563EB` |
 | `--ds-accent` | `#F97316` |
 | `--ds-focus` | `#EA580C` |
 
-### 3.4 Regras
+### 3.4 Primitivas principais
 
-- **Laranja com texto navy**, nunca com texto branco em textos pequenos. O contraste de branco sobre laranja fica abaixo de AA.
-- **Azul não é cor de ação principal.** Use laranja para CTA; azul para links, progresso e foco secundário.
-- **Status não depende só de cor.** Badges têm ponto + texto; erros têm texto + ícone.
-- **Contraste mínimo AA.** Texto pequeno: 4,5:1. Texto grande e ícones: 3:1.
+| Token | Hex |
+|---|---|
+| `--fs-navy-950` | `#080E18` |
+| `--fs-navy-900` | `#0B1220` |
+| `--fs-navy-850` | `#0F172A` |
+| `--fs-navy-800` | `#111C2E` |
+| `--fs-navy-750` | `#141F32` |
+| `--fs-navy-700` | `#162338` |
+| `--fs-navy-650` | `#1A2A42` |
+| `--fs-navy-600` | `#1C2F4A` |
+| `--fs-navy-500` | `#29384C` |
+| `--fs-blue-500` | `#3B82F6` |
+| `--fs-blue-600` | `#2563EB` |
+| `--fs-orange-500` | `#F97316` |
+| `--fs-orange-400` | `#FB923C` |
+| `--fs-paper-200` | `#F5F7FB` |
+| `--fs-slate-900` | `#0F172A` |
+
+### 3.5 Regras
+
+- **Laranja com texto navy**, nunca branco em textos pequenos.
+- **Não use só cor para status.** Badge tem ponto + texto; erro tem texto + ícone.
+- **Contraste mínimo AA:** 4,5:1 para texto pequeno; 3:1 para texto grande e ícones.
+- **Borda é a última opção de hierarquia.** No escuro, prefira `rgba` 8–24% a uma cor sólida.
+- Teste o laranja no tema claro; o contraste muda.
 
 ---
 
@@ -146,222 +163,289 @@ Ativado por `.light-mode` ou `[data-theme="light"]`.
 | Família | Uso |
 |---|---|
 | **Lexend** | Interface, títulos, botões, dados |
-| **Georgia** | Citações, trechos editoriais, manifesto |
+| **Georgia** | Citações e trechos editoriais |
 
-### Escala
+### 4.1 Escala de produto
 
 | Token | Tamanho | Uso |
 |---|---|---|
-| `--ds-text-xs` | 11 px | Legendas, badges, hints |
-| `--ds-text-sm` | 13 px | Corpo de UI, botões, labels |
-| `--ds-text-base` | 15 px | Corpo principal |
-| `--ds-text-md` | 16 px | Leads |
-| `--ds-text-lg` | 18 px | Subtítulos |
-| `--ds-text-xl` | 22 px | Títulos de card |
-| `--ds-text-2xl` | 28 px | Títulos de seção compactos |
-| `--ds-text-3xl` | 36 px | Títulos de seção |
-| `--ds-text-4xl` | 48 px | Títulos de página |
-| `--ds-text-display` | `clamp(44px, 5vw, 72px)` | Hero |
+| `--ds-text-xs` | 12 px | Caption, badge, hint |
+| `--ds-text-sm` | 14 px | Corpo pequeno, botão, label |
+| `--ds-text-base` | 16 px | Corpo principal |
+| `--ds-text-lg` | 18 px | Subtítulo |
+| `--ds-text-xl` | 20 px | H3 |
+| `--ds-text-2xl` | 24 px | H2 |
+| `--ds-text-3xl` | 32 px | H1 |
+| `--ds-text-4xl` | 40 px | Título de página |
+| `--ds-text-display` | `clamp(40px, 4vw, 56px)` | Display de produto |
 
-Line heights: `--ds-leading-tight` 1.02, `--ds-leading-snug` 1.2, `--ds-leading-normal` 1.55, `--ds-leading-relaxed` 1.75.
+Campanhas e hero de marketing podem chegar a 64–72 px; a escala de produto não precisa acompanhar.
 
-Pesos: `400` regular, `500` medium, `600` semibold, `700` bold. Tracking: `-0.045em` em displays, `0` no corpo, `0.06em` em labels.
+### 4.2 Regras
 
-### Regras
-
-- Linhas de leitura com **menos de 80 caracteres**.
-- Corpo de texto confortável: 15–17 px, line-height 1,6–1,8.
-- Não usar all caps em labels; Sentence case é o padrão.
-- O itálico é reservado para citações e ênfase editorial, não para palavras soltas em títulos.
-- Em telas escuras, prefira `--ds-text-muted` a branco puro para textos longos.
+- Line-height: títulos 1,1–1,25; corpo 1,6–1,7.
+- Largura de leitura: **60–75 caracteres**.
+- Peso máximo em texto corrido: 400–500. Bold é hierarquia, não decoração.
+- Não use 12 px para informação essencial; caption é apoio.
+- All caps não é padrão de label; sentence case é o default.
+- Itálico é reservado para citações e ênfase editorial.
 
 ---
 
 ## 5. Espaçamento
 
-Base **4 px**. Use os tokens; não invente valores intermediários.
-
-| Token | Valor |
-|---|---|
-| `--ds-space-1` | 4 px |
-| `--ds-space-2` | 8 px |
-| `--ds-space-3` | 12 px |
-| `--ds-space-4` | 16 px |
-| `--ds-space-5` | 20 px |
-| `--ds-space-6` | 24 px |
-| `--ds-space-8` | 32 px |
-| `--ds-space-10` | 40 px |
-| `--ds-space-12` | 48 px |
-| `--ds-space-16` | 64 px |
-| `--ds-space-20` | 80 px |
-| `--ds-space-24` | 96 px |
-| `--ds-space-32` | 128 px |
-
-Ritmo padrão de seção: **72–120 px** no desktop, **56–64 px** no mobile. Entre título e texto: 12–16 px. Entre texto e CTA: 24–32 px.
-
----
-
-## 6. Raio e sombra
-
-### Raios
+Base **4 px**.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ds-radius-xs` | 4 px | Badges, chips |
-| `--ds-radius-sm` | 6 px | Botões, inputs compactos |
-| `--ds-radius-md` | 8 px | Inputs, cards compactos |
-| `--ds-radius-lg` | 12 px | Cards, painéis |
-| `--ds-radius-xl` | 18 px | Cards grandes, hero |
-| `--ds-radius-2xl` | 24 px | Superfícies de destaque |
-| `--ds-radius-pill` | 999 px | Avatares, dots, pills |
+| `--ds-space-1` | 4 px | Ajuste mínimo |
+| `--ds-space-2` | 8 px | Label → input |
+| `--ds-space-3` | 12 px | Conteúdo compacto |
+| `--ds-space-4` | 16 px | Padding padrão |
+| `--ds-space-5` | 20 px | Separação interna |
+| `--ds-space-6` | 24 px | Grupos e padding de card |
+| `--ds-space-8` | 32 px | Seções compactas |
+| `--ds-space-10` | 40 px | Separação de conteúdo |
+| `--ds-space-12` | 48 px | Seções |
+| `--ds-space-16` | 64 px | Grandes separações |
+| `--ds-space-20` | 80 px | Seções de página |
+| `--ds-space-24` | 96 px | Separação editorial |
 
-### Sombras
+### Regras de aplicação
+
+- Label → input: **8 px**.
+- Dentro de um card: **12–16 px**.
+- Padding de card: **20–24 px**.
+- Cards relacionados: **16–24 px**.
+- Seções de página: **48–80 px**.
+- Hero → próximo bloco: **64–96 px**.
+
+A escala não é um convite para usar todos os valores. Use o menor que resolve a hierarquia.
+
+---
+
+## 6. Raio, sombra e movimento
+
+### 6.1 Raio
+
+Quatro níveis funcionais + pill:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--ds-radius-xs` | 4 px | Badge |
+| `--ds-radius-sm` | 6 px | Controle compacto |
+| `--ds-radius-md` | 10 px | Input e botão |
+| `--ds-radius-lg` | 14 px | Card |
+| `--ds-radius-xl` | 20 px | Hero e modal |
+| `--ds-radius-pill` | 999 px | Pill e avatar |
+
+Não crie um raio novo para resolver um caso isolado; use uma exceção documentada.
+
+### 6.2 Sombra
 
 | Token | Uso |
 |---|---|
-| `--ds-shadow-xs` | Controles discretos |
-| `--ds-shadow-sm` | Cards em repouso |
-| `--ds-shadow-md` | Cards elevados, dropdowns |
-| `--ds-shadow-lg` | Modais e hero |
+| `--ds-shadow-xs` | Controle discreto |
+| `--ds-shadow-sm` | Card em repouso |
+| `--ds-shadow-md` | Card elevado, dropdown |
+| `--ds-shadow-lg` | Modal e hero |
 | `--ds-shadow-glow-blue` | Destaque azul |
 | `--ds-shadow-glow-orange` | CTA e foco |
 
-Regra: **não empilhe sombra com borda forte.** Se o card tem borda, use sombra leve ou nenhuma.
+Não empilhe sombra forte com borda forte. Escolha um dos dois.
 
----
-
-## 7. Movimento
+### 6.3 Movimento
 
 | Token | Valor |
 |---|---|
-| `--ds-duration-fast` | 120 ms |
-| `--ds-duration` | 180 ms |
-| `--ds-duration-slow` | 320 ms |
-| `--ds-ease-standard` | `cubic-bezier(.2,.7,.2,1)` |
-| `--ds-ease-out` | `cubic-bezier(.2,.8,.2,1)` |
+| `--ds-motion-fast` | 120 ms |
+| `--ds-motion-normal` | 200 ms |
+| `--ds-motion-slow` | 300 ms |
+| `--ds-ease-standard` | `cubic-bezier(.2,0,0,1)` |
+| `--ds-ease-emphasized` | `cubic-bezier(.2,.8,.2,1)` |
 
-- Use movimento para **explicar mudança**: abrir, confirmar, revelar progresso.
-- Não anime seções inteiras na entrada; uma sequência orquestrada por página basta.
-- Respeite `prefers-reduced-motion`; a home já desliga o desenho da cadeira nesse modo.
-- Hover é feedback, não espetáculo: 120–180 ms.
+- Movimento explica mudança; não decora.
+- Uma sequência orquestrada por página basta.
+- Respeite `prefers-reduced-motion`.
+- Loading tem alternativa textual.
 
 ---
 
-## 8. Componentes
+## 7. Componentes e estados
 
-### 8.1 Botões
+### 7.1 Inventário
 
-Classes: `.ds-button` + variante + tamanho.
+| Categoria | P0 | P1 | P2 |
+|---|---|---|---|
+| Actions | Button, link, icon button | Button group | — |
+| Inputs | Input, label, hint, error | Textarea, select, checkbox, radio, switch, search | — |
+| Feedback | Badge, alert, progress, skeleton, empty | Toast, tooltip | — |
+| Navigation | Tabs (visual), sidebar item | Breadcrumb, pagination, dropdown | — |
+| Layout | Card, container, divider | Modal, drawer | — |
+| Data | — | Table, stat card, list, avatar | — |
+| Education | — | — | Course card, lesson item, progress overview, exam card |
 
-| Variante | Uso |
+**P0** é o que o produto já usa. **P1** entra quando uma tela real pedir. **P2** é específico de domínio e nasce com o produto, não antes.
+
+### 7.2 Contratos
+
+#### Button
+
+| Propriedade | Valores |
 |---|---|
-| `--primary` | Ação principal (laranja com texto navy) |
-| `--secondary` | Ação alternativa com borda |
-| `--ghost` | Ação terciária, sem fundo |
-| `--danger` | Exclusão e ações irreversíveis |
+| Variant | Primary, Secondary, Ghost, Danger |
+| Size | Small (36), Medium (44), Large (50) |
+| State | Default, Hover, Focus, Active, Disabled, Loading |
+| Icon | Left, Right, Icon-only (P1) |
+| Behavior | Button ou link, sem confundir semântica |
 
-Tamanhos: `--sm` (36 px), padrão (44 px), `--lg` (50 px).
+Classes: `.ds-button`, `.ds-button--primary|secondary|ghost|danger`, `.ds-button--sm|lg`, `.ds-button--state-*`.
 
-```html
-<button class="ds-button ds-button--primary">Ver preparatórios</button>
-<button class="ds-button ds-button--secondary">Como funciona</button>
-```
+Regra: **não crie variante nova para uma página.** Primeiro verifique as existentes.
 
-Regras:
-- Um CTA primário por bloco.
-- Texto do botão descreve a ação: “Ver preparatórios”, não “Clique aqui”.
-- Nunca use laranja com texto branco em botões pequenos.
+#### Input
 
-### 8.2 Badges
+| Estado | Uso |
+|---|---|
+| Default | Campo vazio |
+| Focus | Foco visível com borda laranja e anel |
+| Filled | Valor preenchido |
+| Error | `aria-invalid`, borda vermelha, mensagem com instrução |
+| Success | Validação positiva, quando fizer sentido |
+| Disabled | Não editável e visualmente distinto |
+| Read-only | Editável? Não; mas legível e copiável (P1) |
 
-Classes: `.ds-badge` + `--accent`, `--success`, `--warning`, `--neutral`.
+Classes: `.ds-field`, `.ds-label`, `.ds-input`, `.ds-hint`, `.ds-error`, `.ds-input--state-*`.
 
-- Usados para status: “Edital aberto”, “Autorizado”, “Aprovado”.
-- O ponto antes do texto é parte do componente.
-- Status não é decoração: se não muda a decisão do aluno, não use badge.
+#### Badge
 
-### 8.3 Campos
+`--accent`, `--success`, `--warning`, `--neutral`. O ponto antes do texto faz parte do componente.
 
-Classes: `.ds-field`, `.ds-label`, `.ds-input`, `.ds-hint`, `.ds-error`.
+#### Alert
 
-- Inputs com 44 px de altura.
-- Label sempre visível; placeholder não substitui label.
-- Erro com texto e `aria-invalid`; não dependa só da cor.
-- Foco com borda laranja e anel suave.
+`--info`, `--success`, `--warning`, `--danger`. Título + mensagem; nunca só cor.
 
-### 8.4 Cards
+#### Progress
 
-Classes: `.ds-card`, `.ds-card--raised`.
+Trilha com `--accent` ou `--success`. Sempre acompanhada de valor textual.
 
-- Card padrão: borda `--ds-border`, fundo `--ds-surface`, raio `--ds-radius-lg`, padding 24 px.
-- Card elevado: fundo `--ds-surface-raised` + `--ds-shadow-md`.
-- Evite cards idênticos em sequência; varie hierarquia (destaque + compactos).
+#### Skeleton
 
-### 8.5 Acordeão
+Placeholder com shimmer; respeita `prefers-reduced-motion`.
 
-Classes: `.ds-accordion` em `<details>`.
+#### Empty
 
-- `<summary>` sempre com pergunta clara.
-- Ícone `+` gira para `×` quando aberto.
-- Resposta curta e direta; links para páginas completas quando necessário.
+Título, explicação e ação. Não é uma tela morta; é uma direção.
 
-### 8.6 Cabeçalho de seção
+#### Tabs
 
-Padrão: `.ds-kicker` + `.ds-h2`/`.ds-h1` + `.ds-body`.
+Visual aprovado; comportamento de teclado e seleção entra quando o padrão for usado no produto.
 
-- Kicker com ponto laranja, sentence case.
-- Título com tracking negativo.
-- Lead com no máximo 70–80 caracteres por linha.
+#### Accordion
 
----
+`<details>` com summary acessível; ícone `+` vira `×`.
 
-## 9. Padrões
+#### Card
 
-### Hero
+Default (`--ds-surface`) e raised (`--ds-surface-raised` + sombra). Evite cards idênticos em sequência.
 
-- Headline em duas linhas, com a cadeira como imagem principal.
-- CTA primário + secundário; nota de confiança abaixo.
-- Fundo escuro com grid sutil e glow azul.
-- Um único momento de movimento: o desenho da cadeira.
+### 7.3 Matriz de estados
 
-### Card de preparatório
+| Estado | Documentar? |
+|---|---|
+| Default | Sim |
+| Hover | Sim |
+| Focus-visible | Sim |
+| Active/Pressed | Sim |
+| Disabled | Sim |
+| Loading | Quando aplicável |
+| Error | Quando aplicável |
+| Success | Quando aplicável |
+| Selected | Navegação e seleções |
+| Empty | Conteúdo |
 
-- Status + banca no topo.
-- Categoria, título e cargo.
-- Remuneração e métricas (vídeo, PDFs, simulados).
-- Preço e CTA no rodapé.
-- O card em destaque pode ser escuro; os compactos, claros.
-
-### Timeline
-
-- Só use números quando a ordem importa.
-- Linha horizontal no desktop; vertical no mobile.
-- O último passo é a cadeira (destino), não “04”.
-
-### Citação
-
-- Georgia itálico, 28–46 px, line-height 1,2.
-- Use para manifesto e histórias; não para textos longos.
-
-### CTA final
-
-- Fundo navy, cadeira pequena, tagline + título + botão.
-- Repetir o ponto laranja e a promessa principal.
+A matriz visual está na vitrine em [`/design-system#estados`](https://trilha-bice.vercel.app/design-system#estados).
 
 ---
 
-## 10. Acessibilidade
+## 8. Padrões de produto
 
-- [ ] Contraste AA em texto, ícones e controles.
-- [ ] Foco visível em links, botões, inputs e `summary`.
-- [ ] Alvos de toque de 44 px para ações primárias.
-- [ ] Texto de erro com instrução de correção.
-- [ ] `prefers-reduced-motion` respeitado.
-- [ ] Hierarquia de headings correta (`h1` único por página).
-- [ ] Imagens decorativas com `alt=""`; logos com `alt` descritivo.
-- [ ] Formulários com label associado e `aria-invalid` quando necessário.
-- [ ] Não usar apenas cor para indicar status.
-- [ ] Testar navegação por teclado no checkout e no player.
+Padrões são soluções recorrentes, não peças isoladas.
+
+1. **Page header** — kicker, título, descrição e ação.
+2. **Section header** — contexto, título e lead curta.
+3. **Course card** — status, banca, cargo, remuneração, métricas, preço e CTA.
+4. **Course catalog** — busca, filtros, cards e estado vazio.
+5. **Empty state** — título, explicação e ação de recuperação.
+6. **Loading** — skeleton sem layout shift.
+7. **Error** — o que aconteceu, o que fazer e como tentar de novo.
+8. **Confirmation dialog** — ação destrutiva, consequência e confirmação.
+9. **Form layout** — label, input, hint/erro e ação.
+10. **Lesson layout** — player, materiais, progresso e navegação.
+
+A vitrine mostra page header, form layout, course card e section header; os demais entram conforme as telas reais.
+
+---
+
+## 9. Acessibilidade
+
+### 9.1 Categorias
+
+**Visual**
+- Contraste AA.
+- Informação não depende só de cor.
+- Texto redimensionável até 200%.
+- Estados distinguíveis.
+
+**Teclado**
+- Todos os controles acessíveis.
+- Ordem de tabulação lógica.
+- Modal prende o foco; Escape fecha overlays.
+- Ações destrutivas exigem confirmação.
+
+**Leitores de tela**
+- Labels associados.
+- Semântica HTML correta.
+- Erros anunciados com instrução.
+- Imagens decorativas com `alt=""`.
+
+**Movimento**
+- `prefers-reduced-motion` respeitado.
+- Nenhuma animação essencial.
+- Loading com alternativa textual.
+
+### 9.2 Requisito, guideline e recomendação
+
+- **WCAG:** obrigatório para conformidade.
+- **Design system guideline:** recomendação interna de consistência.
+- **UX recommendation:** decisão de experiência que pode variar por contexto.
+
+Não trate uma recomendação interna como norma legal; nem ignore uma norma por ser “estilo”.
+
+---
+
+## 10. Documentação como ferramenta
+
+A vitrine `/design-system` é `noindex` e não aparece na navegação pública. Ela permite:
+
+- visualizar tokens e copiar nomes/valores com um clique;
+- alternar entre tema claro e escuro;
+- ver estados reais de button e input;
+- compor page header, form layout, course card e section header;
+- consultar acessibilidade, implementação e roadmap.
+
+### Regras para agentes de IA
+
+1. **Leia a vitrine e este documento antes de criar uma tela.**
+2. **Use tokens `--ds-*`; não invente hex, px ou raio.**
+3. **Use componentes `.ds-*` existentes antes de criar variantes.**
+4. **Novo componente só com contrato:** variantes, tamanhos, estados e acessibilidade.
+5. **Não crie uma variante de botão para uma página.**
+6. **Valide em 360, 768 e 1440 px.**
+7. **Valide teclado, foco, contraste e `prefers-reduced-motion`.**
+8. **Trate loading, vazio e erro com texto claro.**
+9. **Atualize a vitrine e este documento junto com o componente.**
+10. **Se a decisão não existir no sistema, proponha o token/componente antes de usar.**
 
 ---
 
@@ -372,9 +456,9 @@ Padrão: `.ds-kicker` + `.ds-h2`/`.ds-h1` + `.ds-body`.
 | Arquivo | Papel |
 |---|---|
 | `app/design-system.css` | Tokens, ponte shadcn/legado e classes `.ds-*` |
-| `app/globals.css` | CSS legado do protótipo e base do Tailwind/shadcn |
-| `app/(public)/home.module.css` | Estilos específicos da homepage |
-| `app/(public)/design-system/` | Vitrine visual do sistema |
+| `app/globals.css` | CSS legado e base do Tailwind/shadcn |
+| `app/(public)/home.module.css` | Homepage |
+| `app/(public)/design-system/` | Vitrine, copy-token e theme-toggle |
 | `docs/design-system.md` | Esta documentação |
 | `lib/brand.ts` | Valores concretos para e-mail, OG e exports |
 
@@ -385,7 +469,7 @@ import './globals.css'
 import './design-system.css'
 ```
 
-O `design-system.css` precisa vir depois para sobrescrever os tokens do shadcn e fazer a ponte do protótipo.
+O `design-system.css` precisa vir depois para sobrescrever os tokens do shadcn e fazer a ponte do legado.
 
 ### Exemplo
 
@@ -402,57 +486,71 @@ O `design-system.css` precisa vir depois para sobrescrever os tokens do shadcn e
 .customCard {
   background: var(--ds-surface);
   border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: var(--ds-space-6);
+  border-radius: var(--ds-card-radius);
+  padding: var(--ds-card-padding);
 }
 ```
 
-### Tailwind
+### Tailwind e shadcn
 
-Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ring-ring`) continuam funcionando porque o `@theme inline` em `globals.css` aponta para os tokens. Para novos componentes, prefira tokens `--ds-*` ou classes `.ds-*`; use Tailwind para layout, não para cores soltas.
+Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ring-ring`) continuam funcionando porque o `@theme inline` em `globals.css` aponta para os tokens. Use Tailwind para layout; use tokens para cor, tipografia, raio e sombra.
 
 ### Marca e tokens
 
-`lib/brand.ts` guarda valores concretos (hex) usados em e-mail, OG image e exports. `app/design-system.css` guarda os tokens da UI. Ao mudar a paleta, atualize os dois e rode a vitrine `/design-system` para conferir.
+`lib/brand.ts` guarda hex concretos para e-mail, OG e exports. `app/design-system.css` guarda os tokens da UI. Ao mudar a paleta, atualize os dois e rode a vitrine.
 
 ---
 
 ## 12. Migração
 
-O app real tem três blocos de UI:
-
 | Bloco | Estado | Próximo passo |
 |---|---|---|
-| Homepage, catálogo público, páginas placeholder e vitrine | Usa `--ds-*` e `.ds-*` | Manter |
-| Auth, checkout, área do aluno e admin | CSS modules próprios, ainda com valores fixos | Migrar por bloco |
+| Homepage, catálogo público, placeholders e vitrine | Usa `--ds-*` e `.ds-*` | Manter |
+| Auth | CSS module próprio; CTA já com texto navy | Migrar inputs, labels, foco e erros |
+| Checkout e pedido | CSS module próprio; CTA já com texto navy | Migrar formulário, resumo e status |
+| Área do aluno | CSS module próprio | Migrar shell, cards e player por região |
+| Admin | CSS module próprio | Migrar tabelas, formulários e ações destrutivas |
 | Protótipo antigo em `globals.css` | Legado; bridge `.app-shell` | Remover quando não houver mais telas usando |
 
-Os CTAs laranja de auth, checkout, aluno e catálogo já foram ajustados para **texto navy**, porque branco sobre laranja não passa em AA para textos pequenos.
-
-Ordem recomendada:
-
-1. **Auth**: formulários, labels, foco e botão principal.
-2. **Checkout e pedido**: inputs, resumo, status e links.
-3. **Shell do aluno**: sidebar, topbar e cards de pacote.
-4. **Player e currículo**: progresso, abas e estados.
-5. **Admin**: tabelas, formulários e ações destrutivas.
-6. **Protótipo antigo**: remover as regras de `globals.css` que não forem mais usadas.
-
-Não faça uma reescrita total do `globals.css` de uma vez. O arquivo é minificado e cheio de exceções; a migração deve ser incremental e com screenshots de antes/depois. A vitrine em `/design-system` é a referência visual para comparar.
+Ordem recomendada: **auth → checkout → shell do aluno → player/currículo → admin → limpeza do legado.** Migre por bloco, com screenshots de antes/depois.
 
 ---
 
-## 13. Definition of done
+## 13. Roadmap v2
+
+### Concluído
+
+- Foundations v2: canvas → surface → raised, bordas alpha, texto mais claro, tipografia 16/14/12, raio reduzido, motion e tokens de componente.
+- Estados essenciais de button e input.
+- P0: button, input, badge, card, alert, progress, skeleton, empty e tabs visuais.
+- Vitrine com cópia de tokens e toggle de tema.
+
+### Em andamento
+
+- Patterns de produto: page header, form layout, catálogo, aula, checkout e feedback de compra.
+- Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
+
+### Próximo
+
+- Auditar o app real e substituir valores fixos por tokens.
+- Remover CSS legado de `globals.css`.
+- Adicionar testes visuais (Playwright) para estados e temas.
+- Revisar contraste do laranja no tema claro em cada contexto.
+
+---
+
+## 14. Definition of done
 
 Antes de considerar uma tela pronta:
 
 - [ ] Usa tokens `--ds-*`; nenhuma cor solta nova.
-- [ ] Componentes usam `.ds-*` quando existirem.
-- [ ] Funciona em 360 px, 768 px e 1440 px.
+- [ ] Usa componentes `.ds-*` existentes ou documenta a nova API.
+- [ ] Funciona em 360, 768 e 1440 px.
 - [ ] Foco visível e navegação por teclado.
 - [ ] Contraste AA validado.
 - [ ] `prefers-reduced-motion` respeitado.
 - [ ] Loading, vazio e erro têm texto claro.
 - [ ] Screenshot desktop e mobile revisado.
 - [ ] Textos em português, sentence case e voz da marca.
-- [ ] Nenhum “lorem ipsum” ou placeholder esquecido.
+- [ ] Nenhum placeholder ou “lorem ipsum” esquecido.
+- [ ] A vitrine e este documento foram atualizados.
