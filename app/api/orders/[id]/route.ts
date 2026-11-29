@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server'
 import { toOrderView, type OrderWithRelations } from '@/lib/payments/order-view'
+import { fulfillMercadoPagoOrder } from '@/lib/payments/fulfillment'
+import {
+  getMercadoPagoOrder,
+  isMercadoPagoConfigured,
+} from '@/lib/payments/mercadopago'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -33,5 +39,29 @@ export async function GET(
     return NextResponse.json({ error: 'Pedido não encontrado.' }, { status: 404 })
   }
 
-  return NextResponse.json(toOrderView(order as unknown as OrderWithRelations))
+  let currentOrder = order
+
+  if (
+    order.status === 'pending' &&
+    order.provider_order_id &&
+    isMercadoPagoConfigured()
+  ) {
+    try {
+      const admin = createAdminClient()
+      const mpOrder = await getMercadoPagoOrder(order.provider_order_id)
+      await fulfillMercadoPagoOrder(admin, mpOrder)
+
+      const { data: refreshed } = await supabase
+        .from('orders')
+        .select('*, order_items(*), payments(*)')
+        .eq('id', id)
+        .maybeSingle()
+
+      if (refreshed) currentOrder = refreshed
+    } catch (syncError) {
+      console.error('Erro ao sincronizar pedido pendente:', syncError)
+    }
+  }
+
+  return NextResponse.json(toOrderView(currentOrder as unknown as OrderWithRelations))
 }
