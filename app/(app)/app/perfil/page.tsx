@@ -84,6 +84,9 @@ export default async function ProfilePage() {
         </div>
 
         <div className={styles.actions}>
+          <Link href="/app/seguranca" className="ds-button ds-button--secondary">
+            <ShieldCheck size={15} aria-hidden="true" /> Segurança e privacidade
+          </Link>
           {profile?.role === 'admin' ? (
             <Link href="/admin" className="ds-button ds-button--secondary">
               <Settings2 size={15} aria-hidden="true" /> Painel administrativo

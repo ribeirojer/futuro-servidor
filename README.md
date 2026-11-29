@@ -28,6 +28,8 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Catálogo, homepage, player, 404 e estados de rota migrados para o design system; CSS legado removido de `globals.css`.
 - `loading.tsx`, `error.tsx` e `not-found.tsx` cobrem carregamento, falha e rota inexistente com os patterns do DS.
 - Páginas institucionais `/sobre`, `/contato`, `/ajuda` e `/faq`, com central de ajuda, perguntas frequentes indexáveis, canais de suporte e formulário de contato com envio real via Resend.
+- Hub indexável em `/concursos`, agrupado por situação, com JSON-LD `CollectionPage` e `BreadcrumbList` e links canônicos para cada concurso.
+- Autoatendimento em `/app/seguranca`: troca de senha, encerramento das outras sessões, exportação JSON dos dados e solicitação de exclusão com retenção legal.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -164,6 +166,7 @@ Enquanto as credenciais não estiverem configuradas, a página de checkout conti
 ## Vídeo e área do aluno
 
 - `/app/pedidos` reúne o histórico de compras, status de pagamento, valores e atalhos para retomar um checkout ou refazer um pedido.
+- `/app/seguranca` permite trocar a senha, encerrar outras sessões, baixar os dados da conta e solicitar exclusão com análise de retenção legal.
 - `/app/meus-pacotes` lista os pacotes ativos, validade e disciplinas.
 - `/app/curso/[courseId]` mostra módulos, aulas, progresso e o botão de continuar.
 - `/app/curso/[courseId]/aula/[lessonId]` entrega o player, materiais, navegação e conclusão.
@@ -235,7 +238,7 @@ app/
   (public)/          Homepage, catálogo, concursos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
-  (app)/app/         Dashboard, meus pacotes, pedidos, curso, aula e perfil
+  (app)/app/         Dashboard, meus pacotes, pedidos, segurança, curso, aula e perfil
   admin/             Painel de conteúdo e operação de alunos, pedidos e cupons
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido

@@ -110,12 +110,18 @@ export default async function ExamPage({ params }: ExamPageProps) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Catálogo',
-        item: `${baseUrl}/catalogo`,
+        name: 'Início',
+        item: `${baseUrl}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
+        name: 'Concursos',
+        item: `${baseUrl}/concursos`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
         name: exam.title,
         item: `${baseUrl}/concursos/${exam.slug}`,
       },
@@ -126,8 +132,8 @@ export default async function ExamPage({ params }: ExamPageProps) {
     <>
       <PublicHeader
         isAuthenticated={Boolean(user)}
-        backHref="/catalogo"
-        backLabel="Voltar ao catálogo"
+        backHref="/concursos"
+        backLabel="Voltar para concursos"
       />
       <CourseDetail exam={exam} related={related} reviews={reviews} />
       <script

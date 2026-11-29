@@ -31,6 +31,7 @@ export const metadata: Metadata = {
 
 const nav = [
   { label: 'Preparatórios', href: '/catalogo' },
+  { label: 'Concursos', href: '/concursos' },
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'A cadeira', href: '#a-cadeira' },
   { label: 'Sobre', href: '/sobre' },
@@ -528,6 +529,7 @@ export default async function HomePage() {
               <div className={styles.footerColumn}>
                 <strong>Estudar</strong>
                 <Link href="/catalogo">Preparatórios</Link>
+                <Link href="/concursos">Concursos</Link>
                 <Link href="/#como-funciona">Como funciona</Link>
                 <Link href="/#a-cadeira">A cadeira</Link>
                 <Link href="/faq">Dúvidas</Link>

@@ -1,0 +1,261 @@
+.pageAlert {
+  margin-top: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-primary) 14%, transparent);
+  color: var(--ds-primary);
+}
+
+.dangerIcon {
+  background: color-mix(in srgb, var(--ds-danger) 12%, transparent);
+  color: var(--ds-danger);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-text-strong);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.text {
+  margin: 6px 0 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cardActions form {
+  margin: 0;
+}
+
+.accountEmail {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+
+.accountEmail strong {
+  color: var(--ds-text);
+  font-weight: var(--ds-weight-medium);
+}
+
+.note {
+  margin: 0;
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-normal);
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ds-primary);
+  font-size: var(--ds-text-sm);
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dangerCard {
+  border-color: color-mix(in srgb, var(--ds-danger) 30%, transparent);
+}
+
+.privacy {
+  margin-top: 16px;
+  padding: 26px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.privacyBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.rights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+
+.rights li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ds-success);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ds-primary);
+  font-size: var(--ds-text-sm);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.loadingTitle {
+  width: min(340px, 80%);
+  height: 40px;
+}
+
+.loadingLead {
+  width: min(620px, 100%);
+  height: 18px;
+}
+
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.loadingCard {
+  height: 260px;
+}
+
+.loadingPrivacy {
+  height: 220px;
+}
+
+.errorPage {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.errorCard {
+  width: min(560px, 100%);
+  padding: 24px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.errorActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .privacyBody {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .rights {
+    grid-template-columns: 1fr;
+  }
+
+  .loadingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .privacy {
+    padding: 22px;
+  }
+
+  .cardActions,
+  .cardActions form {
+    width: 100%;
+  }
+
+  .cardActions :global(.ds-button) {
+    width: 100%;
+    justify-content: center;
+  }
+}
