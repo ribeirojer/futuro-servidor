@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import path from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -190,7 +191,7 @@ test.describe('admin de conteúdo', () => {
 
     await page
       .locator('input[type="file"][accept*="video"]')
-      .setInputFiles('/tmp/opencode/stream-e2e.mp4')
+      .setInputFiles(path.join(process.cwd(), 'tests/fixtures/stream-e2e.mp4'))
     await expect(page.getByText('Vídeo enviado ao Stream.')).toBeVisible({
       timeout: 90_000,
     })
