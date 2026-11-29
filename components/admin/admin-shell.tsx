@@ -10,13 +10,14 @@ import {
   GraduationCap,
   LayoutDashboard,
   LogOut,
+  ReceiptText,
   Star,
 } from 'lucide-react'
 import { signOut } from '@/lib/auth/actions'
 import { brand } from '@/lib/brand'
 import styles from './admin.module.css'
 
-type AdminSection = 'visao' | 'cursos' | 'avaliacoes'
+type AdminSection = 'visao' | 'cursos' | 'pedidos' | 'avaliacoes'
 
 const navItems: Array<{
   id: AdminSection
@@ -26,6 +27,7 @@ const navItems: Array<{
 }> = [
   { id: 'visao', label: 'Visão geral', href: '/admin', icon: LayoutDashboard },
   { id: 'cursos', label: 'Cursos e aulas', href: '/admin/cursos', icon: BookOpen },
+  { id: 'pedidos', label: 'Pedidos', href: '/admin/pedidos', icon: ReceiptText },
   { id: 'avaliacoes', label: 'Avaliações', href: '/admin/avaliacoes', icon: Star },
 ]
 
@@ -41,11 +43,19 @@ export function AdminShell({
   const pathname = usePathname()
   const active: AdminSection = pathname.startsWith('/admin/cursos')
     ? 'cursos'
-    : pathname.startsWith('/admin/avaliacoes')
-      ? 'avaliacoes'
-      : 'visao'
+    : pathname.startsWith('/admin/pedidos')
+      ? 'pedidos'
+      : pathname.startsWith('/admin/avaliacoes')
+        ? 'avaliacoes'
+        : 'visao'
   const section =
-    active === 'cursos' ? 'Cursos e aulas' : active === 'avaliacoes' ? 'Avaliações' : 'Visão geral'
+    active === 'cursos'
+      ? 'Cursos e aulas'
+      : active === 'pedidos'
+        ? 'Pedidos'
+        : active === 'avaliacoes'
+          ? 'Avaliações'
+          : 'Visão geral'
 
   const initials =
     user.name

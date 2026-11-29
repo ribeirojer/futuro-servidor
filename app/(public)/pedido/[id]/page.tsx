@@ -36,5 +36,19 @@ export default async function OrderPage({
     notFound()
   }
 
-  return <OrderStatus initialOrder={toOrderView(order as unknown as OrderWithRelations)} />
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .maybeSingle()
+
+  const isAdmin = profile?.role === 'admin'
+
+  return (
+    <OrderStatus
+      initialOrder={toOrderView(order as unknown as OrderWithRelations)}
+      backHref={isAdmin ? '/admin/pedidos' : '/catalogo'}
+      backLabel={isAdmin ? 'Voltar para pedidos' : 'Voltar ao catálogo'}
+    />
+  )
 }

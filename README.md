@@ -36,8 +36,8 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
-- Área do aluno com meus pacotes, curso, aulas, player Cloudflare Stream, progresso e retomada.
-- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF e publicação.
+- Área do aluno com meus pacotes, histórico de pedidos, curso, aulas, player Cloudflare Stream, progresso e retomada.
+- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF, publicação e acompanhamento somente leitura de pedidos em `/admin/pedidos`.
 - Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron, admin e pagamento de sandbox (cartão aprovado e Pix gerado).
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
@@ -163,6 +163,7 @@ Enquanto as credenciais não estiverem configuradas, a página de checkout conti
 
 ## Vídeo e área do aluno
 
+- `/app/pedidos` reúne o histórico de compras, status de pagamento, valores e atalhos para retomar um checkout ou refazer um pedido.
 - `/app/meus-pacotes` lista os pacotes ativos, validade e disciplinas.
 - `/app/curso/[courseId]` mostra módulos, aulas, progresso e o botão de continuar.
 - `/app/curso/[courseId]/aula/[lessonId]` entrega o player, materiais, navegação e conclusão.
@@ -189,6 +190,7 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
 ## Admin de conteúdo
 
 - `/admin` é protegido por `profiles.role = 'admin'`; alunos são redirecionados para `/app`.
+- `/admin/pedidos` é uma visão operacional somente leitura: busca, filtros por status, itens, pagamentos, IDs do Mercado Pago, falhas e estornos. Reembolsos continuam sendo feitos no painel do Mercado Pago.
 - O painel permite criar e editar cursos, módulos e aulas, publicar/despublicar, reordenar, enviar vídeo (Direct Creator Upload), thumbnail, legenda e PDFs.
 - Cursos herdam o acesso do produto: o aluno vê todas as aulas publicadas do curso ao comprar o preparatório.
 - Aulas em rascunho não aparecem na área do aluno e a URL direta retorna 404.
@@ -231,8 +233,8 @@ app/
   (public)/          Homepage, catálogo, concursos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
-  (app)/app/         Dashboard, meus pacotes, curso, aula e perfil
-  admin/             Painel de conteúdo protegido por role admin
+  (app)/app/         Dashboard, meus pacotes, pedidos, curso, aula e perfil
+  admin/             Painel de conteúdo e operação de pedidos
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido
@@ -292,6 +294,7 @@ docs/
   design-system.md   Tokens, componentes e regras de interface
   patterns.md        Contratos dos padrões de produto
   avaliacoes.md      Coleta, moderação e exibição de avaliações
+  plano-simulados.md  Planejamento da entrega de simulados
   ui-rules.md        Regras de UI para pessoas e agentes
   producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
   prompts/roteiro-videoaula.md  Prompt de geração de roteiro

@@ -29,7 +29,15 @@ function countdownLabel(expiresAt: string | null, now: number) {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
-export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
+export function OrderStatus({
+  initialOrder,
+  backHref = '/catalogo',
+  backLabel = 'Voltar ao catálogo',
+}: {
+  initialOrder: OrderView
+  backHref?: string
+  backLabel?: string
+}) {
   const [order, setOrder] = useState(initialOrder)
   const [now, setNow] = useState(0)
   const [copied, setCopied] = useState(false)
@@ -89,8 +97,8 @@ export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
       <Link href="/" className={styles.logo} aria-label="Futuro Servidor — início">
         <Image src="/brand/logo.svg" alt="Futuro Servidor" width={190} height={54} priority />
       </Link>
-      <Link href="/catalogo" className={styles.back}>
-        <ArrowLeft size={14} aria-hidden="true" /> Voltar ao catálogo
+      <Link href={backHref} className={styles.back}>
+        <ArrowLeft size={14} aria-hidden="true" /> {backLabel}
       </Link>
     </header>
   )
@@ -130,8 +138,8 @@ export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
               <Link href="/app" className={styles.primary}>
                 Entrar na sala de estudos
               </Link>
-              <Link href="/catalogo" className={styles.secondary}>
-                Ver outros preparatórios
+              <Link href="/app/pedidos" className={styles.secondary}>
+                Ver meus pedidos
               </Link>
             </div>
 

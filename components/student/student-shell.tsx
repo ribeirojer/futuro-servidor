@@ -1,16 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Home, LogOut, UserRound } from 'lucide-react'
+import { ArrowLeft, BookOpen, Home, LogOut, ReceiptText, UserRound } from 'lucide-react'
 import { signOut } from '@/lib/auth/actions'
 import { brand } from '@/lib/brand'
 import styles from './student-shell.module.css'
 
-type Section = 'sala' | 'pacotes' | 'perfil'
+type Section = 'sala' | 'pacotes' | 'pedidos' | 'perfil'
 
 const navItems: Array<{ id: Section; label: string; href: string; icon: typeof BookOpen }> = [
   { id: 'sala', label: 'Sala de estudos', href: '/app', icon: BookOpen },
   { id: 'pacotes', label: 'Meus pacotes', href: '/app/meus-pacotes', icon: Home },
+  { id: 'pedidos', label: 'Pedidos', href: '/app/pedidos', icon: ReceiptText },
   { id: 'perfil', label: 'Meu perfil', href: '/app/perfil', icon: UserRound },
 ]
 

@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
-import type { InternalOrderStatus } from '@/lib/payments/types'
+import { resolveOrderStatus } from './order-display'
+import type { InternalOrderStatus } from './types'
 
 export type OrderView = {
   id: string
@@ -20,15 +21,7 @@ export type OrderWithRelations = Database['public']['Tables']['orders']['Row'] &
 }
 
 export function toOrderView(order: OrderWithRelations): OrderView {
-  let status = order.status
-
-  if (
-    status === 'pending' &&
-    order.expires_at &&
-    new Date(order.expires_at).getTime() < Date.now()
-  ) {
-    status = 'expired'
-  }
+  const status = resolveOrderStatus(order.status, order.expires_at)
 
   return {
     id: order.id,
