@@ -519,6 +519,7 @@ export default function HomePage() {
               <div className={styles.finalChair}>
                 <ChairLarge tone="light" />
               </div>
+              <span className={styles.finalKicker}>A aprovação é o começo.</span>
               <h2 id="final-title" className={styles.finalTitle}>
                 A cadeira é sua.
               </h2>

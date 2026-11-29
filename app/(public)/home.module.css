@@ -1131,6 +1131,23 @@
   height: auto;
 }
 
+.finalKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #aebdd0;
+  font-size: 12px;
+}
+
+.finalKicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .finalTitle {
   margin: 0 0 14px;
   font-size: clamp(42px, 5.4vw, 68px);
