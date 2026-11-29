@@ -480,6 +480,9 @@ export default async function HomePage() {
                     <p className={styles.faqAnswer}>{faq.a}</p>
                   </details>
                 ))}
+                <Link href="/faq" className={styles.faqAllLink}>
+                  Ver todas as perguntas <ArrowRight size={14} aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </section>
@@ -527,11 +530,12 @@ export default async function HomePage() {
                 <Link href="/catalogo">Preparatórios</Link>
                 <Link href="/#como-funciona">Como funciona</Link>
                 <Link href="/#a-cadeira">A cadeira</Link>
-                <Link href="/#faq">Dúvidas</Link>
+                <Link href="/faq">Dúvidas</Link>
               </div>
               <div className={styles.footerColumn}>
                 <strong>Institucional</strong>
                 <Link href="/sobre">Sobre</Link>
+                <Link href="/ajuda">Ajuda</Link>
                 <Link href="/contato">Contato</Link>
                 <Link href="/termos">Termos de uso</Link>
                 <Link href="/privacidade">Privacidade</Link>

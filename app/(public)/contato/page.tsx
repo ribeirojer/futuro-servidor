@@ -62,9 +62,9 @@ export default async function ContactPage() {
                 <Clock3 size={14} aria-hidden="true" /> Antes de escrever
               </span>
               <p>
-                Consulte os <Link href="/termos">Termos de Uso</Link>, a{' '}
-                <Link href="/privacidade">Política de Privacidade</Link> e as{' '}
-                <Link href="/#faq">dúvidas frequentes</Link>.
+                Consulte as <Link href="/faq">perguntas frequentes</Link>, a{' '}
+                <Link href="/ajuda">central de ajuda</Link>, os <Link href="/termos">Termos</Link>{' '}
+                e a <Link href="/privacidade">Política de Privacidade</Link>.
               </p>
               <Link href="/catalogo" className="ds-button ds-button--secondary ds-button--sm">
                 Ver preparatórios <ArrowRight size={14} aria-hidden="true" />

@@ -27,7 +27,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Termos e Privacidade com layout editorial, índice lateral, conteúdo de LGPD e links de suporte.
 - Catálogo, homepage, player, 404 e estados de rota migrados para o design system; CSS legado removido de `globals.css`.
 - `loading.tsx`, `error.tsx` e `not-found.tsx` cobrem carregamento, falha e rota inexistente com os patterns do DS.
-- Páginas institucionais `/sobre` e `/contato`, com história da marca, canais e formulário de contato com envio real via Resend.
+- Páginas institucionais `/sobre`, `/contato`, `/ajuda` e `/faq`, com central de ajuda, perguntas frequentes indexáveis, canais de suporte e formulário de contato com envio real via Resend.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.

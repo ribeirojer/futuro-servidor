@@ -162,6 +162,7 @@ export default async function AboutPage() {
             {brand.name} · {brand.descriptor}
           </span>
           <span>
+            <Link href="/ajuda">Ajuda</Link> · <Link href="/faq">FAQ</Link> ·{' '}
             <Link href="/termos">Termos</Link> · <Link href="/privacidade">Privacidade</Link>
           </span>
         </footer>
