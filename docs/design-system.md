@@ -539,9 +539,10 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 
 ### Em andamento
 
-- Patterns de produto: page header, section header, course card, empty/error/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
-- Catálogo público já usa `EmptyState`; page header, course cards e lesson layout migram nas próximas telas.
+- Patterns de produto v1.1: page header, section header, course card, empty/error/refresh/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
+- Catálogo público já usa `SectionHeader` e `EmptyState`; course cards, page header e lesson layout migram nas próximas telas.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
+- Governança de UI para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md) e `AGENTS.md`.
 
 ### Próximo
 
