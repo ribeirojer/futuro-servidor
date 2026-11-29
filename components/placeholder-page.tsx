@@ -83,7 +83,7 @@ export function PlaceholderPage({ eyebrow, title, description, children }: Place
         {children}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 26 }}>
           <Link href="/" style={linkStyle}>
-            Voltar ao catálogo
+            Voltar para a home
           </Link>
         </div>
       </section>

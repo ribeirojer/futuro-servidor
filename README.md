@@ -15,7 +15,8 @@ Etapa 0 concluída em 28/11/2026:
 
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
-- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/`.
+- Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
+- Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/app`.
 - Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
 - Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno) com quatro migrações aplicadas.
 - Tipos TypeScript do banco gerados em `lib/database.types.ts`.
@@ -85,13 +86,14 @@ Variáveis já configuradas na Vercel: `NEXT_PUBLIC_APP_URL` e `NEXT_PUBLIC_SUPA
 
 ```
 app/
-  (public)/          Catálogo, concursos, checkout, pedido e páginas legais
+  (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
   (auth)/            Entrar, criar conta e recuperar senha
-  (app)/app/         Área autenticada do aluno
+  (app)/app/         Dashboard da área do aluno (protótipo)
   api/health/        Health check
 components/
   ui/                Componentes shadcn
   catalog-page.tsx   Protótipo do catálogo
+  catalog-route.tsx  Rota pública do catálogo
   checkout-page.tsx  Protótipo do checkout
 lib/
   brand.ts           Nome, domínio, e-mail e cores da marca

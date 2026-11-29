@@ -86,6 +86,7 @@ A promessa tem três partes:
 - “Do edital à posse.”
 - “Seu futuro tem nome.”
 - “A cadeira é sua.”
+- “Sua cadeira está esperando.”
 - “Estude hoje. Sirva amanhã.”
 - “O caminho até a sua nomeação.”
 - “Não é só um concurso. É o seu futuro.”
@@ -96,6 +97,7 @@ A promessa tem três partes:
 - “Do edital à posse” funciona bem em páginas de produto e SEO.
 - “Seu futuro tem nome” conecta com a nomeação e pode ser usada em redes sociais.
 - “A cadeira é sua” conecta com o símbolo e funciona bem em campanhas de matrícula.
+- “Sua cadeira está esperando” é a headline da homepage.
 
 ## 7. Por que “Futuro Servidor”
 

@@ -371,7 +371,8 @@ Como os vídeos ainda serão produzidos, o desenvolvimento usa conteúdo de demo
 
 | Rota | Função |
 |---|---|
-| `/` | Catálogo com busca, filtros e destaques |
+| `/` | Homepage pública: proposta de valor, destaques, como funciona e FAQ |
+| `/catalogo` | Catálogo público com busca, filtros e destaques |
 | `/concursos/[slug]` | Página do concurso/pacote, currículo, preço e CTA |
 | `/checkout/[slug]` | Checkout (exige login; redireciona de volta após autenticar) |
 | `/pedido/[id]` | Status do pedido, QR Pix, polling e sucesso |
