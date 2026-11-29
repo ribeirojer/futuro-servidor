@@ -39,7 +39,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
 - Área do aluno com meus pacotes, histórico de pedidos, curso, aulas, player Cloudflare Stream, progresso e retomada.
-- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF, publicação e operação somente leitura de alunos, pedidos e cupons.
+- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF, catálogo comercial em `/admin/produtos`, operação de alunos, pedidos e cupons e relatórios em `/admin/relatorios`.
 - Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron, admin e pagamento de sandbox (cartão aprovado e Pix gerado).
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
@@ -193,9 +193,11 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
 ## Admin de conteúdo
 
 - `/admin` é protegido por `profiles.role = 'admin'`; alunos são redirecionados para `/app`.
+- `/admin/produtos` gerencia concursos/editais, preços, condições comerciais, status e vínculos com cursos. Alterações refletem no catálogo e nas páginas públicas.
 - `/admin/alunos` lista cadastros, último login via Supabase Auth, situação de acesso, pacotes ativos e total pago. É uma visão somente leitura.
 - `/admin/pedidos` é uma visão operacional somente leitura: busca, filtros por status, itens, pagamentos, IDs do Mercado Pago, falhas e estornos. Reembolsos continuam sendo feitos no painel do Mercado Pago.
 - `/admin/cupons` permite criar, editar, ativar e desativar cupons percentuais, com validade, valor mínimo e limite de usos. O checkout valida tudo no servidor.
+- `/admin/relatorios` reúne receita confirmada, conversão de pedidos, ticket médio, alunos ativos, aulas concluídas, avaliações e ranking de preparatórios por valor vendido.
 - O painel permite criar e editar cursos, módulos e aulas, publicar/despublicar, reordenar, enviar vídeo (Direct Creator Upload), thumbnail, legenda e PDFs.
 - Cursos herdam o acesso do produto: o aluno vê todas as aulas publicadas do curso ao comprar o preparatório.
 - Aulas em rascunho não aparecem na área do aluno e a URL direta retorna 404.
@@ -239,7 +241,7 @@ app/
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, pedidos, segurança, curso, aula e perfil
-  admin/             Painel de conteúdo e operação de alunos, pedidos e cupons
+  admin/             Painel de conteúdo, catálogo, alunos, pedidos, cupons e relatórios
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido

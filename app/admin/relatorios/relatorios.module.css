@@ -1,0 +1,275 @@
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.period {
+  padding: 7px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-text-muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition:
+    background var(--ds-motion-fast) var(--ds-ease-standard),
+    border-color var(--ds-motion-fast) var(--ds-ease-standard),
+    color var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.period:hover {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.periodActive {
+  border-color: color-mix(in srgb, var(--ds-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--ds-primary) 14%, transparent);
+  color: var(--ds-primary);
+}
+
+.periodNote {
+  margin: 0 0 22px;
+  color: var(--ds-text-subtle);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  color: var(--ds-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sectionHead span {
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.rankList {
+  display: flex;
+  flex-direction: column;
+}
+
+.rankRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.rankRow:last-child {
+  border-bottom: 0;
+}
+
+.rankPosition {
+  width: 22px;
+  flex-shrink: 0;
+  color: var(--ds-accent);
+  font-family: var(--ds-font-serif);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.rankMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rankMain strong {
+  overflow-wrap: anywhere;
+  color: var(--ds-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rankMain span {
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+}
+
+.rankValue {
+  flex-shrink: 0;
+  color: var(--ds-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recentList {
+  display: flex;
+  flex-direction: column;
+}
+
+.recentRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.recentRow > div:first-child {
+  min-width: 0;
+}
+
+.recentRow strong {
+  display: block;
+  color: var(--ds-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.recentRow span {
+  display: block;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+}
+
+.recentMeta {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.recentMeta strong {
+  color: var(--ds-text-strong);
+}
+
+.allOrders {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--ds-primary);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.allOrders:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footerNote {
+  margin: 18px 0 0;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loadingTitle {
+  width: min(260px, 70%);
+  height: 38px;
+}
+
+.loadingLead {
+  width: min(680px, 100%);
+  height: 18px;
+}
+
+.loadingPeriods {
+  width: min(420px, 100%);
+  height: 34px;
+}
+
+.loadingStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.loadingStat {
+  height: 116px;
+}
+
+.loadingPanels {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+}
+
+.loadingPanel {
+  height: 280px;
+}
+
+.errorPanel {
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1000px) {
+  .columns,
+  .loadingPanels {
+    grid-template-columns: 1fr;
+  }
+
+  .loadingStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .recentRow {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .recentMeta {
+    text-align: left;
+  }
+
+  .loadingStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .period {
+    transition: none;
+  }
+}

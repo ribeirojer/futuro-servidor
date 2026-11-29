@@ -38,7 +38,7 @@ function first<T>(value: T | T[] | null): T | null {
 export default async function AdminCoursesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; salvo?: string }>
+  searchParams: Promise<{ erro?: string; salvo?: string; produto?: string }>
 }) {
   const { supabase } = await requireAdmin('/admin/cursos')
   const params = await searchParams
@@ -65,6 +65,9 @@ export default async function AdminCoursesPage({
 
   const productList = (products ?? []) as ProductRow[]
   const courseList = (courses ?? []) as CourseRow[]
+  const preselectedProduct = productList.some((product) => product.id === params.produto)
+    ? params.produto
+    : ''
 
   return (
     <>
@@ -106,7 +109,12 @@ export default async function AdminCoursesPage({
               <div className={styles.formGrid}>
                 <label className={`${styles.field} ${styles.fieldWide}`}>
                   <span className={styles.label}>Produto *</span>
-                  <select name="product_id" className={styles.select} required>
+                  <select
+                    name="product_id"
+                    className={styles.select}
+                    defaultValue={preselectedProduct}
+                    required
+                  >
                     <option value="">Selecione o preparatório</option>
                     {productList.map(product => {
                       const exam = first(product.exams)

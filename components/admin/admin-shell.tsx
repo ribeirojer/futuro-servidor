@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import {
   BookOpen,
+  ChartNoAxesCombined,
   ExternalLink,
   GraduationCap,
   LayoutDashboard,
   LogOut,
+  Package,
   ReceiptText,
   Star,
   TicketPercent,
@@ -19,7 +21,15 @@ import { signOut } from '@/lib/auth/actions'
 import { brand } from '@/lib/brand'
 import styles from './admin.module.css'
 
-type AdminSection = 'visao' | 'cursos' | 'alunos' | 'pedidos' | 'cupons' | 'avaliacoes'
+type AdminSection =
+  | 'visao'
+  | 'cursos'
+  | 'produtos'
+  | 'alunos'
+  | 'pedidos'
+  | 'cupons'
+  | 'relatorios'
+  | 'avaliacoes'
 
 const navItems: Array<{
   id: AdminSection
@@ -29,9 +39,16 @@ const navItems: Array<{
 }> = [
   { id: 'visao', label: 'Visão geral', href: '/admin', icon: LayoutDashboard },
   { id: 'cursos', label: 'Cursos e aulas', href: '/admin/cursos', icon: BookOpen },
+  { id: 'produtos', label: 'Produtos', href: '/admin/produtos', icon: Package },
   { id: 'alunos', label: 'Alunos', href: '/admin/alunos', icon: Users },
   { id: 'pedidos', label: 'Pedidos', href: '/admin/pedidos', icon: ReceiptText },
   { id: 'cupons', label: 'Cupons', href: '/admin/cupons', icon: TicketPercent },
+  {
+    id: 'relatorios',
+    label: 'Relatórios',
+    href: '/admin/relatorios',
+    icon: ChartNoAxesCombined,
+  },
   { id: 'avaliacoes', label: 'Avaliações', href: '/admin/avaliacoes', icon: Star },
 ]
 
@@ -47,27 +64,35 @@ export function AdminShell({
   const pathname = usePathname()
   const active: AdminSection = pathname.startsWith('/admin/cursos')
     ? 'cursos'
-    : pathname.startsWith('/admin/alunos')
-      ? 'alunos'
-      : pathname.startsWith('/admin/pedidos')
-        ? 'pedidos'
-        : pathname.startsWith('/admin/cupons')
-          ? 'cupons'
-          : pathname.startsWith('/admin/avaliacoes')
-            ? 'avaliacoes'
-            : 'visao'
+    : pathname.startsWith('/admin/produtos')
+      ? 'produtos'
+      : pathname.startsWith('/admin/alunos')
+        ? 'alunos'
+        : pathname.startsWith('/admin/pedidos')
+          ? 'pedidos'
+          : pathname.startsWith('/admin/cupons')
+            ? 'cupons'
+            : pathname.startsWith('/admin/relatorios')
+              ? 'relatorios'
+              : pathname.startsWith('/admin/avaliacoes')
+                ? 'avaliacoes'
+                : 'visao'
   const section =
     active === 'cursos'
       ? 'Cursos e aulas'
-      : active === 'alunos'
-        ? 'Alunos'
-        : active === 'pedidos'
-          ? 'Pedidos'
-          : active === 'cupons'
-            ? 'Cupons'
-            : active === 'avaliacoes'
-              ? 'Avaliações'
-              : 'Visão geral'
+      : active === 'produtos'
+        ? 'Produtos'
+        : active === 'alunos'
+          ? 'Alunos'
+          : active === 'pedidos'
+            ? 'Pedidos'
+            : active === 'cupons'
+              ? 'Cupons'
+              : active === 'relatorios'
+                ? 'Relatórios'
+                : active === 'avaliacoes'
+                  ? 'Avaliações'
+                  : 'Visão geral'
 
   const initials =
     user.name
