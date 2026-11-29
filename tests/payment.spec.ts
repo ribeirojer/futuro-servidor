@@ -10,7 +10,7 @@ const password = 'Teste123!'
 test.describe('pagamento Mercado Pago (sandbox)', () => {
   let userId: string | undefined
   let productId: string | undefined
-  const email = `mp-e2e-${Date.now()}@futuroservidor.com.br`
+  let email: string
 
   test.skip(
     process.env.RUN_MP_E2E !== '1',
@@ -18,7 +18,7 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
   )
   test.setTimeout(120_000)
 
-  test.beforeAll(async () => {
+  test.beforeEach(async () => {
     if (!supabaseUrl || !serviceRoleKey) {
       throw new Error('Credenciais do Supabase ausentes.')
     }
@@ -36,6 +36,8 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
     if (productError) throw productError
     productId = product.id
 
+    email = `mp-e2e-${Date.now()}@futuroservidor.com.br`
+
     const { data, error } = await admin.auth.admin.createUser({
       email,
       password,
@@ -47,7 +49,7 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
     userId = data.user.id
   })
 
-  test.afterAll(async () => {
+  test.afterEach(async () => {
     if (!supabaseUrl || !serviceRoleKey || !userId) return
 
     const admin = createClient(supabaseUrl, serviceRoleKey, {
@@ -57,6 +59,7 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
     await admin.from('entitlements').delete().eq('user_id', userId)
     await admin.from('orders').delete().eq('user_id', userId)
     await admin.auth.admin.deleteUser(userId)
+    userId = undefined
   })
 
   test('paga com cartão de teste e libera o acesso', async ({ page }) => {
@@ -103,5 +106,26 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
       .maybeSingle()
 
     expect(entitlement).toBeTruthy()
+  })
+
+  test('gera Pix com QR Code e código copia-e-cola', async ({ page }) => {
+    await page.goto('/entrar')
+    await page.getByLabel('E-mail').fill(email)
+    await page.getByLabel('Senha').fill(password)
+    await page.getByRole('button', { name: /^Entrar$/ }).click()
+    await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
+
+    await page.goto(`/checkout/${productSlug}`)
+    await expect(page.getByText(/Pagamentos em configuração/)).toHaveCount(0)
+    await page.getByLabel('CPF').fill('12345678909')
+
+    const pixButton = page.getByRole('button', { name: /Gerar Pix de/ })
+    await expect(pixButton).toBeEnabled()
+    await pixButton.click()
+
+    await page.waitForURL(/\/pedido\//, { timeout: 60_000 })
+    await expect(page.getByText(/Pix gerado para você/)).toBeVisible()
+    await expect(page.getByAltText('QR Code Pix')).toBeVisible()
+    await expect(page.getByRole('button', { name: /Copiar código Pix/ })).toBeVisible()
   })
 })

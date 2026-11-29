@@ -880,7 +880,7 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Testes E2E: login, catálogo/checkout, pedido pendente, assinatura HMAC e proteção do cron.
 - Build, lint, typecheck, `db:lint` e `smoke:rls` passando.
 
-**Pendências da Etapa 2:** adicionar `MERCADO_PAGO_ACCESS_TOKEN`, `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY` e `MERCADO_PAGO_WEBHOOK_SECRET`, configurar o webhook de Orders e testar Pix/cartão no sandbox. Enquanto isso, o checkout mostra o aviso de pagamentos em configuração.
+**Pendências da Etapa 2:** as credenciais de teste foram configuradas em 29/11/2026 (aplicação `5009756606618769`, Checkout API/Orders) e o checkout saiu do aviso de configuração. Pagamento de cartão aprovado e Pix gerado no sandbox. Pendente: ativar credenciais de produção e validar o webhook no app definitivo — no sandbox, as credenciais pertencem ao app de teste automático, então a confirmação usa a resposta síncrona e o polling do pedido.
 
 ### 29/11/2026 — Etapa 3 implementada
 
@@ -895,5 +895,15 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Build, lint, typecheck, `db:lint` e `smoke:rls` passando.
 
 **Pendências da Etapa 3:** configurar Cloudflare Stream (API token, signing key, customer code), subir o vídeo piloto, marcar `requireSignedURLs`/`allowedOrigins` e vincular `lessons.stream_uid`. Sem isso, o player fica no estado de demonstração.
+
+### 29/11/2026 — pagamentos de sandbox validados
+
+- Aplicação **Futuro Servidor** criada no Mercado Pago (`5009756606618769`, MLB, Checkout API, Orders API, plataforma própria).
+- Webhook de Orders configurado para `/api/webhooks/mercadopago`; segredo HMAC salvo na Vercel.
+- Credenciais de teste (`MERCADO_PAGO_ACCESS_TOKEN`, `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY`) configuradas em produção/preview.
+- Pagamento com cartão de teste aprovado em produção: pedido `paid`, entitlement de 12 meses criado e acesso liberado.
+- Pix gera QR Code e código copia-e-cola na página do pedido; expiração de 30 minutos.
+- Polling do pedido sincroniza o status pendente direto na Orders API, cobrindo a ausência de webhook no app de teste automático. O cron diário segue como reconciliação.
+- E2E de sandbox adicionado em `tests/payment.spec.ts` (protegido por `RUN_MP_E2E=1`).
 
 **Próxima etapa:** Etapa 3.5 — admin mínimo de conteúdo (cursos, aulas, upload e materiais), antes do lançamento.

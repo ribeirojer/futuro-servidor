@@ -24,11 +24,11 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
 - Área do aluno com meus pacotes, curso, aulas, player Cloudflare Stream, progresso e retomada.
-- Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook e cron.
+- Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron e pagamento de sandbox (cartão aprovado e Pix gerado).
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
-**Pendências de configuração:** Site URL/redirects no Supabase, provider Google, SMTP de produção (Resend), credenciais do Mercado Pago e domínio definitivo.
+**Pendências de configuração:** Site URL/redirects no Supabase, provider Google, SMTP de produção (Resend), ativação das credenciais de produção do Mercado Pago e domínio definitivo.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -290,7 +290,7 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 1. Configurar Cloudflare Stream, subir o vídeo piloto e vincular `lessons.stream_uid`.
 2. Executar a **Etapa 3.5**: admin mínimo para cursos, aulas, upload e materiais.
-3. Adicionar as credenciais do Mercado Pago e testar Pix/cartão no sandbox.
+3. Ativar as credenciais de produção do Mercado Pago e validar o webhook no app definitivo.
 4. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
 5. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
 6. Etapa 4: endurecimento, observabilidade e lançamento.
