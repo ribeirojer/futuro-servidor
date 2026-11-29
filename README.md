@@ -176,6 +176,7 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
    ```bash
    pnpm admin:grant seu-email@exemplo.com
    ```
+   O comando confirma o e-mail e promove a conta a administrador. Isso permite entrar mesmo se o e-mail de confirmação não chegar.
 3. Entre em `/admin`. O link “Painel administrativo” também aparece no seu perfil.
 
 O upload de vídeo e legenda usa `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_STREAM_API_TOKEN`. Sem essas variáveis, o restante do admin funciona e o envio fica desabilitado com instrução na tela. Thumbnails vão para o bucket público `thumbnails`; PDFs vão para o bucket privado `materials`, com URL assinada de 1 hora.

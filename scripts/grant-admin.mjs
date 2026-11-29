@@ -40,6 +40,15 @@ if (profile.role === 'admin') {
   process.exit(0)
 }
 
+const { error: confirmError } = await admin.auth.admin.updateUserById(profile.id, {
+  email_confirm: true,
+})
+
+if (confirmError) {
+  console.error('Erro ao confirmar o e-mail:', confirmError.message)
+  process.exit(1)
+}
+
 const { error } = await admin
   .from('profiles')
   .update({ role: 'admin', updated_at: new Date().toISOString() })
@@ -50,4 +59,4 @@ if (error) {
   process.exit(1)
 }
 
-console.log(`${profile.email} agora é administrador. Acesse /admin.`)
+console.log(`${profile.email} confirmado e promovido a administrador. Acesse /admin.`)
