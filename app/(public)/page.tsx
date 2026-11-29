@@ -33,6 +33,7 @@ const nav = [
   { label: 'Preparatórios', href: '/catalogo' },
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'A cadeira', href: '#a-cadeira' },
+  { label: 'Sobre', href: '/sobre' },
   { label: 'Dúvidas', href: '#faq' },
 ]
 
@@ -530,9 +531,10 @@ export default async function HomePage() {
               </div>
               <div className={styles.footerColumn}>
                 <strong>Institucional</strong>
+                <Link href="/sobre">Sobre</Link>
+                <Link href="/contato">Contato</Link>
                 <Link href="/termos">Termos de uso</Link>
                 <Link href="/privacidade">Privacidade</Link>
-                <a href={`mailto:${brand.supportEmail}`}>Contato</a>
               </div>
               <div className={styles.footerColumn}>
                 <strong>Acesso</strong>
@@ -547,7 +549,6 @@ export default async function HomePage() {
                     <Link href="/criar-conta">Criar conta</Link>
                   </>
                 )}
-                <a href={`mailto:${brand.supportEmail}`}>Contato</a>
               </div>
             </div>
           </div>

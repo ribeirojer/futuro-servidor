@@ -510,6 +510,7 @@ Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ri
 | Bloco | Estado | Próximo passo |
 |---|---|---|
 | Homepage e vitrine | Usa tokens e classes `.ds-*` | Manter |
+| Sobre e Contato | `PageHeader`, tokens e formulário de contato | Manter |
 | Catálogo público | CSS Module próprio com tokens e states | Manter |
 | Player da aula | CSS Module tokenizado e estados de loading/erro | Manter |
 | 404, loading e error | `PageHeader`/`EmptyState`/skeletons | Manter |
