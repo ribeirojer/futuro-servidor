@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   ArrowRight,
   BookOpen,
   Check,
   ChevronDown,
+  ExternalLink,
   FileText,
   ShieldCheck,
   Target,
@@ -194,9 +196,13 @@ export function CourseDetail({ exam, related = [] }: { exam: CatalogExam; relate
         </div>
 
         <section className={styles.founder} aria-label="Nota do fundador">
-          <div className={styles.founderAvatar} aria-hidden="true">
-            ER
-          </div>
+          <Image
+            src="/brand/eduardo-ribeiro.webp"
+            alt="Eduardo Ribeiro, fundador do Futuro Servidor"
+            width={160}
+            height={160}
+            className={styles.founderAvatar}
+          />
           <div className={styles.founderBody}>
             <span className="ds-kicker">Nota do fundador</span>
             <blockquote className={styles.quote}>
@@ -207,7 +213,16 @@ export function CourseDetail({ exam, related = [] }: { exam: CatalogExam; relate
             </blockquote>
             <footer className={styles.founderCite}>
               <strong>Eduardo Ribeiro</strong>
-              <span>Fundador do Futuro Servidor</span>
+              <span>Fundador e desenvolvedor</span>
+              <a
+                href="https://github.com/ribeirojer"
+                target="_blank"
+                rel="noreferrer"
+                className={styles.founderLink}
+                aria-label="GitHub de Eduardo Ribeiro"
+              >
+                <ExternalLink size={13} aria-hidden="true" /> GitHub · ribeirojer
+              </a>
             </footer>
           </div>
         </section>

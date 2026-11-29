@@ -18,7 +18,9 @@ export type LessonLayoutProps = {
   breadcrumb?: ReactNode
   title: string
   subtitle?: string
+  description?: string
   status?: LessonStatus
+  meta?: ReactNode
   player: ReactNode
   tabs?: ReactNode
   materials?: ReactNode
@@ -37,7 +39,9 @@ export function LessonLayout({
   breadcrumb,
   title,
   subtitle,
+  description,
   status,
+  meta,
   player,
   tabs,
   materials,
@@ -59,8 +63,10 @@ export function LessonLayout({
             {statusInfo ? (
               <span className={`ds-badge ds-badge--${statusInfo.tone}`}>{statusInfo.label}</span>
             ) : null}
+            {meta ? <span className={styles.headingMeta}>{meta}</span> : null}
           </div>
           {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+          {description ? <p className={styles.description}>{description}</p> : null}
         </header>
         <div className={styles.player}>{player}</div>
         {tabs ? <div className={styles.tabs}>{tabs}</div> : null}

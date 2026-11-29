@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Clock3, Download, FileText, LockKeyhole } from 'lucide-react'
-import { LessonPlayer } from '@/components/student/lesson-player'
+import { ArrowRight, LockKeyhole } from 'lucide-react'
 import { StudentShell } from '@/components/student/student-shell'
+import { LessonView } from '@/components/student/lesson-view'
 import courseStyles from '@/components/student/course.module.css'
-import styles from '@/components/student/lesson.module.css'
 import { requireUser } from '@/lib/auth/session'
 import { isStreamConfigured } from '@/lib/cloudflare/stream'
-import { formatDuration } from '@/lib/format'
 import { isEntitlementActive } from '@/lib/payments/entitlement'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
@@ -222,6 +220,12 @@ export default async function LessonPage({
       ? flatLessons[currentIndex + 1]
       : null
 
+  const viewMaterials = materialLinks.flatMap(material =>
+    material.url
+      ? [{ id: material.id, title: material.title, url: material.url }]
+      : []
+  )
+
   return (
     <StudentShell
       user={{ name, email }}
@@ -230,86 +234,29 @@ export default async function LessonPage({
       backHref={`/app/curso/${course.id}`}
       backLabel="Voltar ao curso"
     >
-      <header className={styles.header}>
-        <span className={styles.eyebrow}>
-          {moduleRow.title} · AULA {String(lesson.order_index).padStart(2, '0')}
-        </span>
-        <h1 className={styles.title}>{lesson.title}</h1>
-        <div className={styles.meta}>
-          <span>
-            <Clock3 size={13} aria-hidden="true" />{' '}
-            {formatDuration(lesson.duration_seconds)}
-          </span>
-          <span>{course.title}</span>
-          {lesson.is_free && <span className={styles.freeBadge}>AULA GRÁTIS</span>}
-        </div>
-      </header>
-
-      <LessonPlayer
-        lessonId={lesson.id}
-        title={lesson.title}
-        durationSeconds={lesson.duration_seconds}
-        initialPosition={progress?.position_seconds ?? 0}
-        initialCompleted={Boolean(progress?.completed_at)}
-        streamUid={lesson.stream_uid}
+      <LessonView
+        course={{ id: course.id, title: course.title }}
+        moduleTitle={moduleRow.title}
+        lessonNumber={lesson.order_index}
+        lesson={{
+          id: lesson.id,
+          title: lesson.title,
+          description: lesson.description,
+          durationSeconds: lesson.duration_seconds,
+          streamUid: lesson.stream_uid,
+          isFree: lesson.is_free,
+        }}
+        materials={viewMaterials}
+        initialProgress={{
+          positionSeconds: progress?.position_seconds ?? 0,
+          completed: Boolean(progress?.completed_at),
+        }}
+        previousLesson={previousLesson}
+        nextLesson={nextLesson}
+        modules={(navModules ?? []) as NavModule[]}
         hasAccess={hasAccess}
         streamConfigured={isStreamConfigured()}
       />
-
-      {lesson.description && <p className={styles.description}>{lesson.description}</p>}
-
-      {materialLinks.length > 0 && (
-        <section className={styles.materials}>
-          <h2 className={styles.materialsTitle}>
-            <FileText size={14} aria-hidden="true" /> Materiais da aula
-          </h2>
-          <div className={styles.materialList}>
-            {materialLinks.map(material =>
-              material.url ? (
-                <a
-                  key={material.id}
-                  href={material.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.materialLink}
-                >
-                  <Download size={13} aria-hidden="true" /> {material.title}
-                </a>
-              ) : null
-            )}
-          </div>
-        </section>
-      )}
-
-      <nav className={styles.navigation} aria-label="Navegação entre aulas">
-        {previousLesson ? (
-          <Link
-            href={`/app/curso/${course.id}/aula/${previousLesson.id}`}
-            className={styles.navLink}
-          >
-            <span className={styles.navLabel}>
-              <ArrowLeft size={11} aria-hidden="true" /> Aula anterior
-            </span>
-            <span className={styles.navTitle}>{previousLesson.title}</span>
-          </Link>
-        ) : (
-          <span className={styles.navEmpty} />
-        )}
-
-        {nextLesson ? (
-          <Link
-            href={`/app/curso/${course.id}/aula/${nextLesson.id}`}
-            className={`${styles.navLink} ${styles.navNext}`}
-          >
-            <span className={styles.navLabel}>
-              Próxima aula <ArrowRight size={11} aria-hidden="true" />
-            </span>
-            <span className={styles.navTitle}>{nextLesson.title}</span>
-          </Link>
-        ) : (
-          <span className={styles.navEmpty} />
-        )}
-      </nav>
     </StudentShell>
   )
 }

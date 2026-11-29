@@ -198,15 +198,18 @@ Todos são exportados por `components/patterns/index.ts`.
 
 **Regras**
 
-- Player em destaque (16:9); currículo ao lado no desktop.
-- No mobile, currículo vira bloco abaixo do player.
+- Player em destaque; o slot `player` não desenha o chrome do player — o componente real é responsável por moldura, vídeo e controles.
+- Currículo ao lado no desktop; abaixo do player no mobile.
+- `subtitle`, `description` e `meta` carregam módulo, duração, aula grátis e contexto sem competir com o título.
 - Progresso precisa dizer o que mede: vídeo, aula, módulo, edital ou preparatório. Uma barra sem rótulo não é suficiente.
 - Navegação (`navigation`) define anterior, próxima e concluir; o layout não decide comportamento.
 - Materiais abaixo do player, com hierarquia clara.
 - Tabs alternam conteúdo da mesma aula; não são navegação entre páginas.
 - O player real deve tratar retomada, falha, próxima aula e persistência de progresso fora deste layout.
 
-**Limitação atual.** O layout não implementa comportamento de player, bloqueio, autoplay ou persistência. Isso pertence à página de aula.
+**Aplicação real.** A aula em `/app/curso/[courseId]/aula/[lessonId]` usa `LessonLayout` com player, materiais, navegação, progresso do curso e currículo. O estado da aula é sincronizado pelo player via callback.
+
+**Limitação atual.** O layout não implementa comportamento de player, bloqueio, autoplay ou persistência. Isso pertence à página de aula e ao `LessonPlayer`.
 
 ---
 
@@ -255,13 +258,13 @@ import {
 
 Ordem recomendada, por impacto:
 
-1. **Lesson layout:** aula real, com estados, progresso e navegação.
+1. **Lesson layout:** aplicado na aula real, com estados, player, progresso e currículo.
 2. **Course card e página de concurso:** revisar densidade, SEO e conversão com dados reais.
 3. **Estados:** catálogo, aluno, checkout e admin.
 4. **Form layout:** auth, checkout e admin.
 5. **Confirmação:** exclusões e revogações no admin.
 
-O catálogo usa `SectionHeader`, `EmptyState` e `CourseCard`, e cada card leva à página indexável do concurso. Checkout, aluno e admin migram por tela, com screenshot antes/depois.
+O catálogo usa `SectionHeader`, `EmptyState` e `CourseCard`, e cada card leva à página indexável do concurso. A aula usa `LessonLayout` e `LessonPlayer`; checkout e admin migram por tela, com screenshot antes/depois.
 
 ---
 

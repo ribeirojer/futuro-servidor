@@ -321,16 +321,11 @@
 }
 
 .founderAvatar {
-  display: grid;
-  place-items: center;
   width: 56px;
   height: 56px;
+  border: 1px solid var(--ds-border-strong);
   border-radius: 50%;
-  background: var(--ds-accent);
-  color: var(--ds-accent-contrast);
-  font-size: var(--ds-text-base);
-  font-weight: var(--ds-weight-semibold);
-  letter-spacing: 0.04em;
+  object-fit: cover;
 }
 
 .founderBody {
@@ -338,6 +333,7 @@
 }
 
 .quote {
+  max-width: 68ch;
   margin: 10px 0 14px;
   color: var(--ds-text);
   font-family: Georgia, 'Times New Roman', serif;
@@ -358,6 +354,19 @@
   color: var(--ds-text);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-semibold);
+}
+
+.founderLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ds-text-subtle);
+  text-decoration: none;
+}
+
+.founderLink:hover {
+  color: var(--ds-text);
+  text-decoration: underline;
 }
 
 .faq {

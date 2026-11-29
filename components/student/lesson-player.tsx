@@ -21,6 +21,7 @@ export function LessonPlayer({
   streamUid,
   hasAccess,
   streamConfigured,
+  onProgressChange,
 }: {
   lessonId: string
   title: string
@@ -30,6 +31,7 @@ export function LessonPlayer({
   streamUid: string | null
   hasAccess: boolean
   streamConfigured: boolean
+  onProgressChange?: (positionSeconds: number, completed: boolean) => void
 }) {
   const [token, setToken] = useState<string | null>(null)
   const [customerCode, setCustomerCode] = useState<string | null>(null)
@@ -43,6 +45,7 @@ export function LessonPlayer({
 
   const streamRef = useRef<StreamPlayerApi | undefined>(undefined)
   const lastSavedRef = useRef(initialPosition)
+  const lastReportedRef = useRef(initialPosition)
   const seekedRef = useRef(false)
 
   useEffect(() => {
@@ -104,6 +107,8 @@ export function LessonPlayer({
         setPosition(durationSeconds)
         lastSavedRef.current = durationSeconds
       }
+
+      onProgressChange?.(complete ? durationSeconds : nextPosition, complete)
     } finally {
       setSaving(false)
     }
@@ -112,6 +117,11 @@ export function LessonPlayer({
   function handleTimeUpdate() {
     const current = streamRef.current?.currentTime ?? 0
     setPosition(current)
+
+    if (Math.abs(current - lastReportedRef.current) >= 1) {
+      lastReportedRef.current = current
+      onProgressChange?.(current, completed)
+    }
 
     if (current - lastSavedRef.current >= 15) {
       lastSavedRef.current = current

@@ -366,7 +366,7 @@ export default function PatternsPage() {
           description="Player em destaque, currículo ao lado e progresso visível. O layout organiza, mas estado da aula, semântica do progresso e navegação são decisões explícitas."
           path="components/patterns/lesson-layout.tsx"
           contract={[
-            ['Player', 'Área principal, 16:9, sem competir com o currículo.'],
+            ['Player', 'Slot do player real; moldura e controles são do componente.'],
             ['Status', 'Não iniciada, em andamento, concluída, bloqueada ou indisponível.'],
             ['Progresso', 'Diga se é vídeo, aula, módulo ou edital; nunca só a barra.'],
             ['Navegação', 'Anterior, próxima e concluir com regras claras.'],
@@ -377,14 +377,17 @@ export default function PatternsPage() {
             breadcrumb={<span>Direito Administrativo / Atos administrativos</span>}
             title="Atos administrativos"
             subtitle="Aula 04 · Prof.ª Camila Nogueira · TJ-SP"
+            description="Manifestação unilateral de vontade da Administração Pública que produz efeitos jurídicos imediatos."
             status="in-progress"
             player={
-              <div className={styles.playerPlaceholder}>
-                <span className={styles.playOrb}>
-                  <Play size={20} aria-hidden="true" />
-                </span>
-                <strong>Atos administrativos</strong>
-                <span>48 min · Aula 04</span>
+              <div className={styles.playerPreview}>
+                <div className={styles.playerPlaceholder}>
+                  <span className={styles.playOrb}>
+                    <Play size={20} aria-hidden="true" />
+                  </span>
+                  <strong>Atos administrativos</strong>
+                  <span>48 min · Aula 04</span>
+                </div>
               </div>
             }
             tabs={

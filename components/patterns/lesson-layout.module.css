@@ -45,17 +45,22 @@
   font-size: var(--ds-text-sm);
 }
 
-.player {
-  position: relative;
-  display: flex;
+.description {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.headingMeta {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  background: radial-gradient(ellipse at 48% 42%, #1b3b62 0%, #142945 34%, #0d1728 78%);
+  gap: 8px;
+}
+
+.player {
+  min-width: 0;
 }
 
 .tabs {

@@ -20,6 +20,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Design system v2.0 com tokens em camadas, estados, componentes `.ds-*` e vitrine interativa em `/design-system`.
 - Patterns de produto v1.1 em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader`, `EmptyState` e `CourseCard`.
 - Páginas de concurso indexáveis em `/concursos/[slug]`, com conteúdo programático, FAQ, preparatórios relacionados, nota do fundador, canonical, JSON-LD, sitemap e robots.
+- Aula real usa `LessonLayout` com player, materiais, currículo, progresso do curso e navegação entre aulas.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.

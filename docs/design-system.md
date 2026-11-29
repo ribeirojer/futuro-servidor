@@ -383,7 +383,7 @@ Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva es
 | Refresh | `RefreshingState` | Implementado |
 | Form layout | `FormLayout` + `FormField` | Implementado · 1 coluna por padrão |
 | Confirmation dialog | `ConfirmDialog` | Implementado · confirmação assíncrona |
-| Lesson layout | `LessonLayout` | Implementado · status e navegação |
+| Lesson layout | `LessonLayout` | Implementado e aplicado na aula real · status, descrição, meta e navegação |
 | Course catalog | `CourseCard` + página `/concursos/[slug]` | Cards e detalhe migrados; conteúdo indexável |
 | SEO | `sitemap.ts` + `robots.ts` | Catálogo e concursos indexáveis |
 
@@ -541,7 +541,7 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 ### Em andamento
 
 - Patterns de produto v1.1: page header, section header, course card, empty/error/refresh/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
-- Catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`; cada card leva à página indexável `/concursos/[slug]`. Page header e lesson layout migram nas próximas telas.
+- Catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`; cada card leva à página indexável `/concursos/[slug]`. A aula real usa `LessonLayout` e o player existente.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
 - Governança de UI para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md) e `AGENTS.md`.
 
