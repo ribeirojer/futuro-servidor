@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { cache } from 'react'
 import type { Database } from '@/lib/database.types'
 import { demoExams } from '@/lib/catalog-demo'
 import type { CatalogExam, CatalogIconName, CatalogStatus } from '@/lib/catalog-types'
@@ -133,3 +134,8 @@ export async function getCatalogExams(
     return fallback ? demoExams : []
   }
 }
+
+export const getCatalogExam = cache(async (slug: string) => {
+  const exams = await getCatalogExams()
+  return exams.find((exam) => exam.slug === slug) ?? null
+})

@@ -32,6 +32,12 @@ const statusLabels: Record<CatalogStatus, string> = {
   PREVISTO: 'Previsto',
 }
 
+export const catalogStatusTone: Record<CatalogStatus, 'accent' | 'success' | 'neutral'> = {
+  'EDITAL ABERTO': 'accent',
+  AUTORIZADO: 'success',
+  PREVISTO: 'neutral',
+}
+
 export function catalogStatusLabel(status: CatalogStatus) {
   return statusLabels[status]
 }

@@ -87,12 +87,12 @@ Todos são exportados por `components/patterns/index.ts`.
 - Um CTA por card; o label descreve a ação.
 - Preço com “à vista no Pix”; `compareAt` opcional para o valor original; parcelamento quando existir.
 - `salary`, `metrics`, `installment` e `includes` são opcionais; não invente dado para preencher o layout.
-- `href` é opcional quando o consumidor passa `footerAction` (por exemplo, abrir um modal).
+- `href` leva à página do concurso; `footerAction` fica para ações específicas do contexto.
 - Não empilhe todos os atributos em todos os cards. Em uma grade de três, métricas iguais competem entre si e não explicam cobertura.
 
 **Acessibilidade.** O card é um `article` nomeado pelo título. O foco visível do CTA também destaca o card. Badge de status nunca é o único sinal: sempre há texto.
 
-**Aplicação real.** O catálogo público usa `CourseCard` com `compareAt`, métricas e CTA que abre o modal de conteúdo. O modal de detalhe ainda usa markup próprio e é o próximo bloco a migrar.
+**Aplicação real.** O catálogo público usa `CourseCard` com `compareAt`, métricas e CTA para `/concursos/[slug]`. A página de detalhe é indexável, tem canonical, JSON-LD e entra no sitemap.
 
 ### 2.4 EmptyState
 
@@ -255,13 +255,13 @@ import {
 
 Ordem recomendada, por impacto:
 
-1. **Course card:** catálogo migrado para `CourseCard` com dados reais; próximo é o modal de detalhe.
-2. **Lesson layout:** aula real, com estados, progresso e navegação.
+1. **Lesson layout:** aula real, com estados, progresso e navegação.
+2. **Course card e página de concurso:** revisar densidade, SEO e conversão com dados reais.
 3. **Estados:** catálogo, aluno, checkout e admin.
 4. **Form layout:** auth, checkout e admin.
 5. **Confirmação:** exclusões e revogações no admin.
 
-O catálogo já usa `SectionHeader`, `EmptyState` e `CourseCard`; os demais blocos migram por tela, com screenshot antes/depois.
+O catálogo usa `SectionHeader`, `EmptyState` e `CourseCard`, e cada card leva à página indexável do concurso. Checkout, aluno e admin migram por tela, com screenshot antes/depois.
 
 ---
 

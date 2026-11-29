@@ -1,0 +1,193 @@
+import Link from 'next/link'
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  FileText,
+  ShieldCheck,
+  Target,
+  Video,
+} from 'lucide-react'
+import { PageHeader } from '@/components/patterns/page-header'
+import { SectionHeader } from '@/components/patterns/section-header'
+import { brand } from '@/lib/brand'
+import { catalogStatusLabel, catalogStatusTone } from '@/lib/catalog-types'
+import type { CatalogExam } from '@/lib/catalog-types'
+import styles from './course-detail.module.css'
+
+export function CourseDetail({ exam }: { exam: CatalogExam }) {
+  const discount =
+    exam.compareAtCents > exam.priceCents
+      ? Math.round((1 - exam.priceCents / exam.compareAtCents) * 100)
+      : 0
+  const accessMonths = Math.max(1, Math.round(exam.accessDays / 30))
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.content}>
+        <PageHeader
+          breadcrumb={
+            <nav aria-label="Breadcrumb">
+              <Link href="/catalogo">Catálogo</Link>{' '}
+              <span aria-hidden="true">/</span> <span>{exam.category}</span>
+            </nav>
+          }
+          kicker={`Preparatório · ${exam.board}`}
+          title={exam.title}
+          description={`${exam.role}. Prepare-se do edital à posse com aulas em vídeo, PDFs e simulados.`}
+          meta={
+            <>
+              <span className={`ds-badge ds-badge--${catalogStatusTone[exam.status]}`}>
+                {catalogStatusLabel(exam.status)}
+              </span>
+              <span>
+                Remuneração de <strong>{exam.salary}</strong>
+              </span>
+            </>
+          }
+        />
+
+        <div className={styles.metrics} aria-label="Resumo do preparatório">
+          <span className={styles.metric}>
+            <Video size={15} aria-hidden="true" />
+            <span><b>{exam.hours}h</b> de vídeo</span>
+          </span>
+          <span className={styles.metric}>
+            <FileText size={15} aria-hidden="true" />
+            <span><b>{exam.pdfs}</b> PDFs</span>
+          </span>
+          <span className={styles.metric}>
+            <Target size={15} aria-hidden="true" />
+            <span><b>{exam.mocks}</b> simulados</span>
+          </span>
+          <span className={styles.metric}>
+            <ShieldCheck size={15} aria-hidden="true" />
+            <span><b>{exam.board}</b> · banca</span>
+          </span>
+        </div>
+
+        <div className={styles.grid}>
+          <div className={styles.main}>
+            <section>
+              <SectionHeader
+                kicker="Conteúdo programático"
+                title="O que você vai estudar"
+                description="As disciplinas que sustentam a prova, organizadas para você avançar sem perder o fio do edital."
+                meta={<span>{exam.subjects.length} disciplinas</span>}
+              />
+              <ol className={styles.subjects}>
+                {exam.subjects.map((subject, index) => (
+                  <li key={subject} className={styles.subject}>
+                    <span className={styles.subjectNumber} aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className={styles.subjectBody}>
+                      <strong>{subject}</strong>
+                      <span>Aulas em vídeo · PDF esquematizado</span>
+                    </div>
+                    <BookOpen size={16} aria-hidden="true" />
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section>
+              <SectionHeader
+                kicker="Incluído no pacote"
+                title="Tudo o que vem com você"
+                description="Material de estudo, atualizações e revisão para acompanhar o edital até a prova."
+              />
+              <ul className={styles.includes}>
+                {exam.includes.map((item) => (
+                  <li key={item} className={styles.include}>
+                    <Check size={15} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section>
+              <SectionHeader
+                kicker="Como funciona"
+                title="Do primeiro clique à posse"
+                description="Um caminho simples, sem promessa vazia: escolha o pacote, estude com direção e acompanhe seu progresso."
+              />
+              <div className={styles.steps}>
+                <div className={styles.step}>
+                  <span>01</span>
+                  <strong>Escolha o preparatório</strong>
+                  <p>Você compra o pacote do concurso e libera o acesso na hora.</p>
+                </div>
+                <div className={styles.step}>
+                  <span>02</span>
+                  <strong>Estude com um plano</strong>
+                  <p>Aulas, PDFs e simulados seguem a ordem do edital e da banca.</p>
+                </div>
+                <div className={styles.step}>
+                  <span>03</span>
+                  <strong>Acompanhe a evolução</strong>
+                  <p>O progresso mostra o que já foi batido e o que ainda falta.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside id="investimento" className={styles.checkout} aria-labelledby="investimento-title">
+            <span className="ds-kicker">Investimento</span>
+            <h2 id="investimento-title" className={styles.checkoutTitle}>
+              Garanta seu acesso
+            </h2>
+            <p className={styles.checkoutDescription}>
+              {exam.title} · {exam.role}
+            </p>
+
+            {discount > 0 ? (
+              <div className={styles.oldPrice}>
+                De <s>{exam.compareAt}</s>
+              </div>
+            ) : null}
+            <div className={styles.price}>
+              {exam.price}
+              <span>no Pix</span>
+            </div>
+            {discount > 0 ? (
+              <div className={styles.discount}>
+                <Check size={13} aria-hidden="true" /> {discount}% de desconto no Pix
+              </div>
+            ) : null}
+            <div className={styles.installments}>ou {exam.installment} no cartão</div>
+
+            <div className={styles.divider} />
+
+            <ul className={styles.benefits}>
+              <li>
+                <Check size={13} aria-hidden="true" /> {accessMonths} meses de acesso
+              </li>
+              <li>
+                <Check size={13} aria-hidden="true" /> Atualizações do edital inclusas
+              </li>
+              <li>
+                <Check size={13} aria-hidden="true" /> Garantia de 7 dias
+              </li>
+            </ul>
+
+            <Link
+              href={`/checkout/${exam.slug}`}
+              className={`ds-button ds-button--primary ${styles.cta}`}
+            >
+              Garantir meu acesso <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+
+            <span className={styles.secure}>
+              <ShieldCheck size={13} aria-hidden="true" /> Pagamento seguro
+            </span>
+            <p className={styles.support}>
+              Dúvidas? <a href={`mailto:${brand.supportEmail}`}>Fale com a gente</a>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+  )
+}
