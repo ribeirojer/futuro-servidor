@@ -7,6 +7,7 @@
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-lg);
   background: var(--ds-surface);
+  container-type: inline-size;
   transition: border-color var(--ds-motion-normal) var(--ds-ease-standard);
 }
 
@@ -182,12 +183,39 @@
   font-size: 10px;
 }
 
+.price .compareAt {
+  color: var(--ds-text-muted);
+  font-size: 11px;
+  font-weight: var(--ds-weight-medium);
+}
+
+.price .compareAt s {
+  color: inherit;
+  opacity: 0.85;
+}
+
 .cta {
   flex-shrink: 0;
 }
 
 .cta :global(.ds-button) {
   white-space: nowrap;
+}
+
+@container (max-width: 340px) {
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta,
+  .cta :global(.ds-button) {
+    width: 100%;
+  }
+
+  .cta :global(.ds-button) {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 600px) {

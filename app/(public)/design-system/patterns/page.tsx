@@ -50,6 +50,7 @@ const featuredCourse: CourseCardData = {
     { icon: <Target size={13} aria-hidden="true" />, label: <><b>12</b> simulados</> },
   ],
   price: 'R$ 1.079,10',
+  compareAt: 'R$ 1.199,00',
   installment: '12x de R$ 99,92',
   includes: [
     'Aulas em vídeo do edital completo',
@@ -234,7 +235,7 @@ export default function PatternsPage() {
             ['Featured', 'Um destaque por seção; inclui o que está incluso.'],
             ['Compact', 'Só decisão, remuneração e compra; sem métricas.'],
             ['CTA', 'Um por card; label descreve a ação.'],
-            ['Preço', 'À vista no Pix + parcelamento, quando houver.'],
+            ['Preço', 'À vista no Pix; valor original opcional; parcelamento quando houver.'],
           ]}
         >
           <div className={styles.cards}>

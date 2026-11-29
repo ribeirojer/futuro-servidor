@@ -85,14 +85,14 @@ Todos são exportados por `components/patterns/index.ts`.
 **Regras**
 
 - Um CTA por card; o label descreve a ação.
-- Preço com “à vista no Pix”; parcelamento quando existir.
+- Preço com “à vista no Pix”; `compareAt` opcional para o valor original; parcelamento quando existir.
 - `salary`, `metrics`, `installment` e `includes` são opcionais; não invente dado para preencher o layout.
 - `href` é opcional quando o consumidor passa `footerAction` (por exemplo, abrir um modal).
 - Não empilhe todos os atributos em todos os cards. Em uma grade de três, métricas iguais competem entre si e não explicam cobertura.
 
 **Acessibilidade.** O card é um `article` nomeado pelo título. O foco visível do CTA também destaca o card. Badge de status nunca é o único sinal: sempre há texto.
 
-**Limitação atual.** O catálogo público ainda usa o card legado com arte. A migração para `CourseCard` deve preservar a identidade visual do catálogo e ser feita com dados reais.
+**Aplicação real.** O catálogo público usa `CourseCard` com `compareAt`, métricas e CTA que abre o modal de conteúdo. O modal de detalhe ainda usa markup próprio e é o próximo bloco a migrar.
 
 ### 2.4 EmptyState
 
@@ -255,13 +255,13 @@ import {
 
 Ordem recomendada, por impacto:
 
-1. **Course card:** catálogo com dados reais, testando densidade e comparação.
+1. **Course card:** catálogo migrado para `CourseCard` com dados reais; próximo é o modal de detalhe.
 2. **Lesson layout:** aula real, com estados, progresso e navegação.
 3. **Estados:** catálogo, aluno, checkout e admin.
 4. **Form layout:** auth, checkout e admin.
 5. **Confirmação:** exclusões e revogações no admin.
 
-O catálogo já usa `SectionHeader` e `EmptyState`; os demais blocos migram por tela, com screenshot antes/depois.
+O catálogo já usa `SectionHeader`, `EmptyState` e `CourseCard`; os demais blocos migram por tela, com screenshot antes/depois.
 
 ---
 

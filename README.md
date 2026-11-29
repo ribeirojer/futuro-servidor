@@ -18,7 +18,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Design system v2.0 com tokens em camadas, estados, componentes `.ds-*` e vitrine interativa em `/design-system`.
-- Patterns de produto v1.1 em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader` e `EmptyState`.
+- Patterns de produto v1.1 em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader`, `EmptyState` e `CourseCard`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -254,6 +254,8 @@ scripts/
   db-types.sh        Regenera os tipos com segurança
   seed.mjs           Popula o catálogo de demonstração
   smoke-rls.sh       Smoke test de RLS
+video/
+  test-google-tts.mjs  Protótipo de TTS + slides + FFmpeg
 playwright.config.ts
 proxy.ts             Renovação de sessão e proteção de rotas
 vercel.json          Cron de reconciliação

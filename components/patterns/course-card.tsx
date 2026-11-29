@@ -19,6 +19,7 @@ export type CourseCardData = {
   salary?: string
   metrics?: CourseCardMetric[]
   price: string
+  compareAt?: string
   installment?: string
   includes?: string[]
   href?: string
@@ -124,6 +125,11 @@ export function CourseCard({
       <div className={styles.footer}>
         <div className={styles.price}>
           <span>À vista no Pix</span>
+          {course.compareAt ? (
+            <small className={styles.compareAt}>
+              De <s>{course.compareAt}</s>
+            </small>
+          ) : null}
           <strong>{course.price}</strong>
           {course.installment ? <small>ou {course.installment}</small> : null}
         </div>

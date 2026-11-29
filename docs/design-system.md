@@ -384,9 +384,9 @@ Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva es
 | Form layout | `FormLayout` + `FormField` | Implementado · 1 coluna por padrão |
 | Confirmation dialog | `ConfirmDialog` | Implementado · confirmação assíncrona |
 | Lesson layout | `LessonLayout` | Implementado · status e navegação |
-| Course catalog | — | Migração incremental |
+| Course catalog | `CourseCard` no catálogo | Cards migrados; modal de detalhe em migração |
 
-O catálogo público já usa `SectionHeader` e `EmptyState`. Page header, section header, course card, form layout e lesson layout estão demonstrados na vitrine. O catálogo completo, checkout e admin migram por bloco.
+O catálogo público já usa `SectionHeader`, `EmptyState` e `CourseCard`. O modal de detalhe, checkout e admin ainda usam markup próprio e migram por bloco.
 
 ### Regras
 
@@ -540,7 +540,7 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 ### Em andamento
 
 - Patterns de produto v1.1: page header, section header, course card, empty/error/refresh/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
-- Catálogo público já usa `SectionHeader` e `EmptyState`; course cards, page header e lesson layout migram nas próximas telas.
+- Catálogo público já usa `SectionHeader`, `EmptyState` e `CourseCard`; page header e lesson layout migram nas próximas telas.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
 - Governança de UI para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md) e `AGENTS.md`.
 

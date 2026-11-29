@@ -2,25 +2,48 @@
 
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowDown, ArrowRight, BookOpen, Check, Clock3, FileText, GraduationCap, Search, ShieldCheck, Sparkles, Video, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, Clock3, FileText, Search, ShieldCheck, Sparkles, Video, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { CourseCard } from '@/components/patterns/course-card'
+import type { CourseCardData } from '@/components/patterns/course-card'
 import { EmptyState } from '@/components/patterns/state-panel'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { demoExams } from '@/lib/catalog-demo'
-import type { CatalogExam } from '@/lib/catalog-types'
-
-const iconMap = {
-  shield: ShieldCheck,
-  book: BookOpen,
-  graduation: GraduationCap,
-  file: FileText,
-} as const
+import { catalogStatusLabel } from '@/lib/catalog-types'
+import type { CatalogExam, CatalogStatus } from '@/lib/catalog-types'
 
 const filters = ['Todos', 'Edital Aberto', 'Autorizado', 'Previsto', 'Carreiras Policiais', 'Tribunais', 'Administrativo']
 const bonuses = ['Edital Verticalizado Interativo', 'Vade Mecum Digital', '5 Simulados Inéditos']
 const originalPrice = (price: string) => {
   const numericPrice = Number(price.replace('R$ ', '').replaceAll('.', '').replace(',', '.'))
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(numericPrice / 0.9)
+}
+
+const statusTones: Record<CatalogStatus, 'accent' | 'success' | 'neutral'> = {
+  'EDITAL ABERTO': 'accent',
+  AUTORIZADO: 'success',
+  PREVISTO: 'neutral',
+}
+
+function toCourseCard(exam: CatalogExam): CourseCardData {
+  return {
+    id: exam.id,
+    status: catalogStatusLabel(exam.status),
+    statusTone: statusTones[exam.status],
+    board: exam.board,
+    category: `${exam.category} · Preparatório completo`,
+    title: exam.title,
+    role: exam.role,
+    salary: exam.salary,
+    metrics: [
+      { icon: <Video size={13} aria-hidden="true" />, label: <><b>{exam.hours}h</b> de vídeo</> },
+      { icon: <FileText size={13} aria-hidden="true" />, label: <><b>{exam.pdfs}</b> PDFs</> },
+      { icon: <Check size={13} aria-hidden="true" />, label: <><b>{exam.mocks}</b> simulados</> },
+    ],
+    price: exam.price,
+    compareAt: exam.compareAt || originalPrice(exam.price),
+    installment: exam.installment,
+  }
 }
 
 export function CatalogPage({
@@ -81,22 +104,10 @@ export function CatalogPage({
           action={<button type="button" className="ds-button ds-button--ghost ds-button--sm" onClick={clearFilters}>Limpar filtros <X size={14} aria-hidden="true"/></button>}
         />
       </div>
-      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <EmptyState kind="search" icon={<Search size={20}/>} title="Nenhum pacote encontrado" description="Tente outra busca ou remova alguns filtros para ver mais resultados." action={<button type="button" className="ds-button ds-button--secondary ds-button--sm" onClick={clearFilters}>Limpar filtros</button>} />}
+      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam) => <CourseCard key={exam.id} course={toCourseCard(exam)} footerAction={<button type="button" className="ds-button ds-button--primary" onClick={() => setSelectedExam(exam)}>Ver conteúdo do pacote <ArrowRight size={14} aria-hidden="true"/></button>} />)}</div> : <EmptyState kind="search" icon={<Search size={20}/>} title="Nenhum pacote encontrado" description="Tente outra busca ou remova alguns filtros para ver mais resultados." action={<button type="button" className="ds-button ds-button--secondary ds-button--sm" onClick={clearFilters}>Limpar filtros</button>} />}
     </section>
     <PackageDialog exam={selectedExam} onClose={() => setSelectedExam(null)} onCheckout={handleCheckout} isAuthenticated={isAuthenticated}/>
   </main>
-}
-
-function ExamCard({ exam, index, onSelect }: { exam: CatalogExam; index: number; onSelect: () => void }) {
-  const ExamIcon = iconMap[exam.iconName]
-  return <article className="catalog-card">
-    <div className="catalog-card-art"><div className="catalog-art-grid"/><span className={`exam-status ${exam.status === 'EDITAL ABERTO' ? 'status-open' : 'status-blue'}`}><i/>{exam.status}</span><span className="exam-board">{exam.board}</span><div className="catalog-art-icon"><ExamIcon size={30}/></div><span className="catalog-art-index">{String(index + 1).padStart(2, '0')}</span></div>
-    <div className="catalog-card-content"><div className="catalog-card-category">{exam.category.toUpperCase()} <span>·</span> PREPARATÓRIO COMPLETO</div><h3>{exam.title}</h3><p className="catalog-role">{exam.role}</p><div className="catalog-salary"><span>REMUNERAÇÃO</span><strong>{exam.salary}</strong></div>
-      <div className="catalog-metrics"><span><Video size={15}/><b>{exam.hours}h</b> de vídeo</span><span><FileText size={15}/><b>{exam.pdfs}</b> PDFs</span><span><Check size={15}/><b>{exam.mocks}</b> simulados</span></div>
-      <div className="catalog-pricing"><div><span>À vista no Pix <b>com 10% OFF</b></span><strong>{exam.price}</strong></div><div className="catalog-installment">ou <b>{exam.installment}</b> no cartão</div></div>
-      <button className="catalog-cta" onClick={onSelect}>Ver Conteúdo do Pacote <ArrowRight size={16}/></button>
-    </div>
-  </article>
 }
 
 function PackageDialog({ exam, onClose, onCheckout, isAuthenticated }: { exam: CatalogExam | null; onClose: () => void; onCheckout: (exam: CatalogExam) => void; isAuthenticated: boolean }) {
