@@ -9,10 +9,10 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "db:push": "bash scripts/db-push.sh",
-    "db:lint": "supabase db lint --linked --fail-on error",
-    "db:types": "supabase gen types typescript --linked > lib/database.types.ts",
-    "db:advisors": "supabase db advisors --linked",
+    "db:push": "bash scripts/db.sh db push --yes",
+    "db:lint": "bash scripts/db.sh db lint --fail-on error",
+    "db:types": "bash scripts/db-types.sh",
+    "db:advisors": "bash scripts/db.sh db advisors",
     "smoke:rls": "bash scripts/smoke-rls.sh"
   },
   "dependencies": {

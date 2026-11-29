@@ -18,8 +18,8 @@ Etapa 0 concluída em 28/11/2026:
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor), com o protótipo preservado em `/app`.
 - Estrutura de rotas públicas, de autenticação, da área do aluno e de API.
-- Projeto Supabase dedicado **trilha-dev** (`hjtcwnpquzdomvihdccj`, São Paulo; nome interno) com quatro migrações aplicadas.
-- Tipos TypeScript do banco gerados em `lib/database.types.ts`.
+- Projeto Supabase atual: **`dglddutznhfghnyvehez`** (West US / Oregon), com quatro migrações aplicadas e RLS validada.
+- Tipos TypeScript do banco em `lib/database.types.ts` (gerados a partir das mesmas migrações).
 - Smoke test de RLS: catálogo público responde `200`; dados sensíveis negam `anon` com `401`.
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
@@ -62,9 +62,9 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm start` | Servir o build |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript sem emitir arquivos |
-| `pnpm db:push` | Aplica migrações no projeto linkado (lê `.env.local`) |
-| `pnpm db:lint` | Lint de schema no projeto linkado |
-| `pnpm db:types` | Regenera `lib/database.types.ts` |
+| `pnpm db:push` | Aplica migrações no projeto via pooler (lê `.env.local`) |
+| `pnpm db:lint` | Lint de schema no projeto atual |
+| `pnpm db:types` | Regenera `lib/database.types.ts` (requer Docker ou projeto linkado) |
 | `pnpm db:advisors` | Advisors de segurança e performance |
 | `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
 
@@ -76,7 +76,9 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 - Região das funções: `gru1` (São Paulo)
 - Deploy automático a cada push na `main`
 
-Variáveis já configuradas na Vercel: `NEXT_PUBLIC_APP_URL` e `NEXT_PUBLIC_SUPABASE_URL`.
+Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
+
+> O projeto Supabase atual está em **us-west-2 (Oregon)**, enquanto as funções da Vercel estão em `gru1` (São Paulo). Isso adiciona latência. Se necessário, recrie o projeto em `sa-east-1` e reaplique as migrações — o schema é o mesmo.
 
 **Pendente:** adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel (podem ser copiadas do `.env.local` local) antes da Etapa 1.
 
@@ -99,7 +101,8 @@ lib/
   brand.ts           Nome, domínio, e-mail e cores da marca
   database.types.ts  Tipos gerados do Supabase
 scripts/
-  db-push.sh         Aplica migrações lendo .env.local
+  db.sh              Executa comandos do Supabase via pooler
+  db-types.sh        Regenera os tipos com segurança
   smoke-rls.sh       Smoke test de RLS
 supabase/
   config.toml        Configuração local
@@ -112,7 +115,9 @@ docs/
 
 ## Banco de dados
 
-Projeto dedicado: **trilha-dev** (`hjtcwnpquzdomvihdccj`, nome interno), região São Paulo.
+Projeto atual: **`dglddutznhfghnyvehez`**, região **us-west-2 (Oregon)**, acessado pelo pooler `aws-1-us-west-2.pooler.supabase.com`.
+
+O projeto antigo `trilha-dev` (`hjtcwnpquzdomvihdccj`, São Paulo) foi substituído e pode ser excluído.
 
 Migrações aplicadas:
 
@@ -121,12 +126,14 @@ Migrações aplicadas:
 3. `20261128140000_optimize_admin_policies.sql` — políticas de admin separadas por operação.
 4. `20261128150000_lock_down_privileges.sql` — grants mínimos por role e leitura pública sem depender de `is_admin()`.
 
-> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.** O projeto do Futuro Servidor é o `trilha-dev` (nome interno).
+> **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
+
+O projeto novo está em outra conta Supabase, então o CLI não usa `--linked`; os scripts montam uma conexão direta pelo pooler usando `SUPABASE_PROJECT_REF`, `SUPABASE_POOLER_HOST` e `SUPABASE_PROJECT_PASSWORD` do `.env.local`.
 
 Comandos:
 
 ```bash
-# .env.local contém SUPABASE_DB_PASSWORD (não versionado)
+# .env.local contém as credenciais (não versionado)
 pnpm db:push
 pnpm db:lint
 pnpm db:types
@@ -135,12 +142,12 @@ pnpm db:types
 Para consultas pontuais:
 
 ```bash
-supabase db query --linked "select * from public.exams;" --output table
+bash scripts/db.sh db query "select * from public.exams;" --output table
 ```
 
-O schema foi validado com `supabase db lint` sem erros. Os advisors de performance estão limpos. Restam **3 avisos intencionais** de segurança: `is_admin`, `has_entitlement_for_product` e `has_entitlement_for_lesson` são `security definer` executáveis por `authenticated` porque são usadas nas políticas de RLS. O `pnpm smoke:rls` confirma que o `anon` lê o catálogo, mas recebe `401` em perfis, pedidos, pagamentos, progresso, materiais, cupons e webhooks.
+O schema foi aplicado e o `pnpm smoke:rls` confirma que o `anon` lê o catálogo, mas recebe `401` em perfis, pedidos, pagamentos, progresso, materiais, cupons e webhooks. A geração de tipos via `db:types` exige Docker ou um projeto linkado; os tipos atuais vieram das mesmas migrações.
 
-Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto `trilha-dev` (nome interno).
+Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto atual.
 
 ## Decisões já fechadas
 
@@ -154,7 +161,7 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Adicionar `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` na Vercel.
+1. Configurar Site URL e redirect URLs no Supabase novo (`http://localhost:3000` e `https://trilha-bice.vercel.app`).
 2. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
 3. Etapa 1: autenticação com Supabase, middleware e seed do catálogo.
 4. Etapa 2: checkout Mercado Pago, webhook e entitlements.
