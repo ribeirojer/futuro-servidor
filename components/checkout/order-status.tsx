@@ -97,7 +97,7 @@ export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
 
   if (order.status === 'paid') {
     return (
-      <div className={styles.page}>
+      <div className={`${styles.page} light-mode`}>
         {header}
         <main className={styles.main}>
           <section className={styles.card}>
@@ -147,7 +147,7 @@ export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
 
   if (isExpired || order.status === 'failed' || order.status === 'cancelled') {
     return (
-      <div className={styles.page}>
+      <div className={`${styles.page} light-mode`}>
         {header}
         <main className={styles.main}>
           <section className={styles.card}>
@@ -178,7 +178,7 @@ export function OrderStatus({ initialOrder }: { initialOrder: OrderView }) {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} light-mode`}>
       {header}
       <main className={styles.main}>
         <section className={styles.card}>

@@ -22,10 +22,10 @@ export function RecoverForm() {
       </p>
 
       <form action={formAction} className={styles.form}>
-        <label className={styles.field}>
-          E-mail
+        <label className="ds-field">
+          <span className="ds-label">E-mail</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="email"
             name="email"
             autoComplete="email"
@@ -35,17 +35,21 @@ export function RecoverForm() {
         </label>
 
         {state.error && (
-          <p className={styles.error} role="alert">
+          <div className="ds-alert ds-alert--danger" role="alert">
             {state.error}
-          </p>
+          </div>
         )}
         {state.message && (
-          <p className={styles.success} role="status">
+          <div className="ds-alert ds-alert--success" role="status">
             {state.message}
-          </p>
+          </div>
         )}
 
-        <button className={styles.submit} type="submit" disabled={pending}>
+        <button
+          className={`ds-button ds-button--primary ds-button--lg ${styles.submit}`}
+          type="submit"
+          disabled={pending}
+        >
           {pending ? (
             <>
               <Loader2 className={styles.spinner} size={16} /> Enviando...

@@ -387,7 +387,7 @@ Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva es
 | Course catalog | `CourseCard` + página `/concursos/[slug]` | Cards e detalhe migrados; conteúdo indexável |
 | SEO | `sitemap.ts` + `robots.ts` | Catálogo e concursos indexáveis |
 
-O catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`. Cada card leva a uma página de concurso com canonical, JSON-LD, sitemap e robots. Checkout e admin ainda usam markup próprio e migram por bloco.
+O catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`. Cada card leva a uma página de concurso com canonical, JSON-LD, sitemap e robots. Auth, checkout e pedido usam tokens do design system; área do aluno e admin seguem em migração por bloco.
 
 ### Regras
 
@@ -519,9 +519,9 @@ Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ri
 | Bloco | Estado | Próximo passo |
 |---|---|---|
 | Homepage, catálogo público, placeholders e vitrine | Usa `--ds-*` e `.ds-*` | Manter |
-| Auth | CSS module próprio; CTA já com texto navy | Migrar inputs, labels, foco e erros |
-| Checkout e pedido | CSS module próprio; CTA já com texto navy | Migrar formulário, resumo e status |
-| Área do aluno | CSS module próprio | Migrar shell, cards e player por região |
+| Auth | Migrado para `light-mode`, `.ds-input`, `.ds-button` e `.ds-alert` | Manter contrato e testar Google |
+| Checkout e pedido | Migrados para tokens `--ds-*`, `light-mode` e raios do sistema | Revisar estados e mensagens |
+| Área do aluno | `LessonLayout` aplicado na aula; shell, dashboard e curso ainda usam CSS próprio | Migrar shell, cards e curso por região |
 | Admin | CSS module próprio | Migrar tabelas, formulários e ações destrutivas |
 | Protótipo antigo em `globals.css` | Legado; bridge `.app-shell` | Remover quando não houver mais telas usando |
 
@@ -542,6 +542,7 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 
 - Patterns de produto v1.1: page header, section header, course card, empty/error/refresh/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
 - Catálogo público usa `SectionHeader`, `EmptyState` e `CourseCard`; cada card leva à página indexável `/concursos/[slug]`. A aula real usa `LessonLayout` e o player existente.
+- Auth, checkout e pedido migrados para `light-mode`, tokens semânticos, `.ds-input`, `.ds-button` e `.ds-alert`.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
 - Governança de UI para pessoas e agentes em [`docs/ui-rules.md`](ui-rules.md) e `AGENTS.md`.
 

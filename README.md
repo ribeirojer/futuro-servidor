@@ -22,6 +22,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Páginas de concurso indexáveis em `/concursos/[slug]`, com conteúdo programático, FAQ, preparatórios relacionados, nota do fundador, canonical, JSON-LD, sitemap e robots.
 - Aula real usa `LessonLayout` com player, materiais, currículo, progresso do curso e navegação entre aulas.
 - Avaliações reais: aluno com acesso envia nota e depoimento no curso; admin modera em `/admin/avaliacoes`; só publicadas aparecem na página do concurso.
+- Auth, checkout e pedido migrados para o design system, com `light-mode`, tokens semânticos, inputs e botões oficiais.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.

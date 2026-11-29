@@ -6,7 +6,7 @@ import styles from '@/components/auth/auth.module.css'
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} light-mode`}>
       <aside className={styles.brandPanel}>
         <Link href="/" className={styles.brandLogo} aria-label={`${brand.name} — início`}>
           <Image

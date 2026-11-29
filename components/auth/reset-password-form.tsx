@@ -21,10 +21,10 @@ export function ResetPasswordForm() {
       </p>
 
       <form action={formAction} className={styles.form}>
-        <label className={styles.field}>
-          Nova senha
+        <label className="ds-field">
+          <span className="ds-label">Nova senha</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="password"
             name="password"
             autoComplete="new-password"
@@ -34,10 +34,10 @@ export function ResetPasswordForm() {
           />
         </label>
 
-        <label className={styles.field}>
-          Confirmar senha
+        <label className="ds-field">
+          <span className="ds-label">Confirmar senha</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="password"
             name="confirmPassword"
             autoComplete="new-password"
@@ -48,12 +48,16 @@ export function ResetPasswordForm() {
         </label>
 
         {state.error && (
-          <p className={styles.error} role="alert">
+          <div className="ds-alert ds-alert--danger" role="alert">
             {state.error}
-          </p>
+          </div>
         )}
 
-        <button className={styles.submit} type="submit" disabled={pending}>
+        <button
+          className={`ds-button ds-button--primary ds-button--lg ${styles.submit}`}
+          type="submit"
+          disabled={pending}
+        >
           {pending ? (
             <>
               <Loader2 className={styles.spinner} size={16} /> Salvando...

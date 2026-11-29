@@ -23,10 +23,10 @@ export function SignUpForm({ next }: { next: string }) {
       <form action={formAction} className={styles.form}>
         <input type="hidden" name="next" value={next} />
 
-        <label className={styles.field}>
-          Nome completo
+        <label className="ds-field">
+          <span className="ds-label">Nome completo</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="text"
             name="fullName"
             autoComplete="name"
@@ -36,10 +36,10 @@ export function SignUpForm({ next }: { next: string }) {
           />
         </label>
 
-        <label className={styles.field}>
-          E-mail
+        <label className="ds-field">
+          <span className="ds-label">E-mail</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="email"
             name="email"
             autoComplete="email"
@@ -48,10 +48,10 @@ export function SignUpForm({ next }: { next: string }) {
           />
         </label>
 
-        <label className={styles.field}>
-          Senha
+        <label className="ds-field">
+          <span className="ds-label">Senha</span>
           <input
-            className={styles.input}
+            className="ds-input"
             type="password"
             name="password"
             autoComplete="new-password"
@@ -59,7 +59,7 @@ export function SignUpForm({ next }: { next: string }) {
             minLength={8}
             required
           />
-          <span className={styles.passwordHint}>Mínimo de 8 caracteres.</span>
+          <span className="ds-hint">Mínimo de 8 caracteres.</span>
         </label>
 
         <label className={styles.checkboxRow}>
@@ -78,17 +78,21 @@ export function SignUpForm({ next }: { next: string }) {
         </label>
 
         {state.error && (
-          <p className={styles.error} role="alert">
+          <div className="ds-alert ds-alert--danger" role="alert">
             {state.error}
-          </p>
+          </div>
         )}
         {state.message && (
-          <p className={styles.success} role="status">
+          <div className="ds-alert ds-alert--success" role="status">
             {state.message}
-          </p>
+          </div>
         )}
 
-        <button className={styles.submit} type="submit" disabled={pending}>
+        <button
+          className={`ds-button ds-button--primary ds-button--lg ${styles.submit}`}
+          type="submit"
+          disabled={pending}
+        >
           {pending ? (
             <>
               <Loader2 className={styles.spinner} size={16} /> Criando conta...

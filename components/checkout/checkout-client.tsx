@@ -297,7 +297,7 @@ export function CheckoutClient({
   }
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} light-mode`}>
       <header className={styles.header}>
         <Link href="/" className={styles.logo} aria-label="Futuro Servidor — início">
           <Image src="/brand/logo.svg" alt="Futuro Servidor" width={190} height={54} priority />
