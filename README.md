@@ -27,7 +27,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Termos e Privacidade com layout editorial, índice lateral, conteúdo de LGPD e links de suporte.
 - Catálogo, homepage, player, 404 e estados de rota migrados para o design system; CSS legado removido de `globals.css`.
 - `loading.tsx`, `error.tsx` e `not-found.tsx` cobrem carregamento, falha e rota inexistente com os patterns do DS.
-- Páginas institucionais `/sobre` e `/contato`, com história da marca, canais e formulário de e-mail.
+- Páginas institucionais `/sobre` e `/contato`, com história da marca, canais e formulário de contato com envio real via Resend.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -42,7 +42,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
-**Pendências de configuração:** Site URL/redirects no Supabase, provider Google, SMTP de produção (Resend), ativação das credenciais de produção do Mercado Pago e domínio definitivo.
+**Pendências de configuração:** Site URL/redirects no Supabase, provider Google, ativação das credenciais de produção do Mercado Pago e registro do domínio definitivo.
 
 O plano completo está em [`docs/plano-mvp.md`](docs/plano-mvp.md).
 
@@ -98,7 +98,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 - Região das funções: `gru1` (São Paulo)
 - Deploy automático a cada push na `main`
 
-Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED` e `CRON_SECRET`.
+Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`, `CRON_SECRET`, `RESEND_API_KEY` e `EMAIL_FROM`.
 
 > Supabase e Vercel estão na mesma região (São Paulo), reduzindo a latência das consultas e do login.
 
@@ -132,7 +132,7 @@ Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Sit
 - Webhook em `/api/webhooks/mercadopago` com validação HMAC, idempotência e reconferência na API.
 - Cron de reconciliação em `/api/cron/reconcile-orders` diariamente às 03:00 UTC (`vercel.json`). No plano Pro, pode ser a cada 15 minutos.
 - No pagamento aprovado, o entitlement de 12 meses é criado automaticamente.
-- E-mail de compra via Resend, opcional até `RESEND_API_KEY` ser configurada.
+- E-mail de compra via Resend, usando o remetente configurado em `EMAIL_FROM`.
 - Cupom de demonstração: `FUTURO5` (5%).
 
 **Para ativar os pagamentos:**
@@ -149,6 +149,17 @@ Para e-mails de produção, configure o SMTP do Supabase (Resend) e ajuste **Sit
 5. Teste Pix e cartão com usuários/cartões de teste do Mercado Pago.
 
 Enquanto as credenciais não estiverem configuradas, a página de checkout continua navegável e a cotação de cupom funciona, mas os botões de pagamento ficam desabilitados.
+
+## E-mail
+
+- Domínio de envio temporário no Resend: **`flashcardspro.com.br`**, com SPF, DKIM e recebimento verificados.
+- `EMAIL_FROM="Futuro Servidor <nao-responda@flashcardspro.com.br>"`.
+- `RESEND_API_KEY` é uma chave somente de envio, restrita a esse domínio, configurada no `.env.local` e na Vercel (Production + Preview).
+- O formulário `/contato` envia a mensagem pelo servidor para `contato@flashcardspro.com.br`, com `reply_to` do visitante, validação, honeypot e limite de tentativas por IP.
+- O e-mail de compra em `lib/email/purchase.ts` usa o mesmo remetente.
+- Inbox `contato@flashcardspro.com.br` ativo no Resend para receber as mensagens do site.
+
+**Ao registrar `futuroservidor.com.br`:** verifique o novo domínio no Resend, crie uma chave de envio restrita a ele, atualize `RESEND_API_KEY` e `EMAIL_FROM` no `.env.local` e na Vercel, ajuste `emailDomain` e `supportEmail` em `lib/brand.ts` e faça um novo deploy.
 
 ## Vídeo e área do aluno
 
@@ -349,5 +360,5 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 1. Configurar Cloudflare Stream (upload, assinatura RS256), subir o vídeo piloto e vincular `lessons.stream_uid`.
 2. Ativar as credenciais de produção do Mercado Pago e validar o webhook no app definitivo.
 3. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
-4. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
+4. Registrar `futuroservidor.com.br`, migrar o envio do Resend de `flashcardspro.com.br` e configurar o domínio na Vercel.
 5. Etapa 4: endurecimento, observabilidade e lançamento.

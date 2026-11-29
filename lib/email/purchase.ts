@@ -17,7 +17,8 @@ export async function sendPurchaseEmail(input: {
   accessUntil: string | null
 }) {
   const apiKey = process.env.RESEND_API_KEY
-  const from = process.env.EMAIL_FROM ?? 'Futuro Servidor <nao-responda@futuroservidor.com.br>'
+  const from =
+    process.env.EMAIL_FROM ?? 'Futuro Servidor <nao-responda@flashcardspro.com.br>'
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000').replace(/\/$/, '')
 
   if (!apiKey) {

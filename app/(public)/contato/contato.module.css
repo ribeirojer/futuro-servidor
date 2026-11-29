@@ -82,6 +82,34 @@
   line-height: var(--ds-leading-normal);
 }
 
+.actions > span a {
+  color: var(--ds-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions > span a:hover {
+  color: var(--ds-text);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.spinner {
+  animation: contato-spin 0.8s linear infinite;
+}
+
+@keyframes contato-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .aside {
   display: flex;
   flex-direction: column;
@@ -210,5 +238,11 @@
 
   .actions :global(.ds-button) {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
   }
 }

@@ -13,7 +13,8 @@ export const brand = {
     'Preparação para concursos públicos com aulas em vídeo, materiais de apoio e acompanhamento de progresso.',
   url: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
   domain: 'futuroservidor.com.br',
-  supportEmail: 'contato@futuroservidor.com.br',
+  emailDomain: 'flashcardspro.com.br',
+  supportEmail: 'contato@flashcardspro.com.br',
   colors: {
     background: '#0f172a',
     surface: '#141f32',
