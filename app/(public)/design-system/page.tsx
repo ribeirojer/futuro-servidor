@@ -172,6 +172,7 @@ export default function DesignSystemPage() {
             <a href="#componentes">Componentes</a>
             <a href="#estados">Estados</a>
             <a href="#padroes">Padrões</a>
+            <Link href="/design-system/patterns">Patterns de produto</Link>
             <a href="#acessibilidade">Acessibilidade</a>
             <a href="#implementacao">Implementação</a>
             <a href="#roadmap">Roadmap</a>
@@ -755,6 +756,12 @@ export default function DesignSystemPage() {
                   </button>
                 </div>
               </div>
+            </div>
+
+            <div className={styles.patternsLink}>
+              <Link href="/design-system/patterns" className="ds-button ds-button--secondary">
+                Abrir a biblioteca de patterns <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </section>
 

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowDown, ArrowRight, BookOpen, Check, Clock3, FileText, GraduationCap, Search, ShieldCheck, Sparkles, Video, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { EmptyState } from '@/components/patterns/state-panel'
+import { SectionHeader } from '@/components/patterns/section-header'
 import { demoExams } from '@/lib/catalog-demo'
 import type { CatalogExam } from '@/lib/catalog-types'
 
@@ -53,6 +55,12 @@ export function CatalogPage({
     router.push(`/checkout/${exam.slug}`)
   }
 
+  function clearFilters() {
+    setFilter('Todos')
+    setBoard('')
+    setSearch('')
+  }
+
   return <main className="catalog-page">
     <section className="catalog-hero">
       <div className="catalog-hero-copy"><span className="catalog-eyebrow"><Sparkles size={13}/> ESCOLA DE QUEM VAI SERVIR</span><h1>Seu próximo cargo<br/><em>começa aqui.</em></h1><p>Encontre o pacote certo para o concurso que vai transformar sua carreira.</p></div>
@@ -66,8 +74,14 @@ export function CatalogPage({
     </section>
 
     <section className="catalog-results" aria-label="Pacotes preparatórios">
-      <div className="catalog-section-title"><div><span className="catalog-eyebrow">A SUA PRÓXIMA CONQUISTA</span><h2>Pacotes em destaque</h2></div><button className="catalog-sort" onClick={() => { setFilter('Todos'); setBoard(''); setSearch('') }}>Limpar filtros <X size={14}/></button></div>
-      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <div className="catalog-empty"><Search size={24}/><strong>Nenhum pacote encontrado</strong><span>Tente outra busca ou remova alguns filtros.</span></div>}
+      <div style={{ marginBottom: 16 }}>
+        <SectionHeader
+          kicker="Sua próxima conquista"
+          title="Pacotes em destaque"
+          action={<button type="button" className="ds-button ds-button--ghost ds-button--sm" onClick={clearFilters}>Limpar filtros <X size={14} aria-hidden="true"/></button>}
+        />
+      </div>
+      {filteredExams.length ? <div className="catalog-grid">{filteredExams.map((exam, index) => <ExamCard key={exam.id} exam={exam} index={index} onSelect={() => setSelectedExam(exam)}/>)}</div> : <EmptyState icon={<Search size={20}/>} title="Nenhum pacote encontrado" description="Tente outra busca ou remova alguns filtros para ver mais resultados." action={<button type="button" className="ds-button ds-button--secondary ds-button--sm" onClick={clearFilters}>Limpar filtros</button>} />}
     </section>
     <PackageDialog exam={selectedExam} onClose={() => setSelectedExam(null)} onCheckout={handleCheckout} isAuthenticated={isAuthenticated}/>
   </main>

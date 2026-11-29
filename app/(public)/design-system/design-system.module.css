@@ -856,6 +856,12 @@
   margin-top: 14px;
 }
 
+.patternsLink {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
 .pageHeaderPreview {
   display: flex;
   align-items: flex-start;

@@ -370,20 +370,29 @@ A matriz visual está na vitrine em [`/design-system#estados`](https://trilha-bi
 
 ## 8. Padrões de produto
 
-Padrões são soluções recorrentes, não peças isoladas.
+Padrões são soluções recorrentes, não peças isoladas. A biblioteca viva está em `components/patterns` e na vitrine [`/design-system/patterns`](https://trilha-bice.vercel.app/design-system/patterns). Contratos detalhados em [`docs/patterns.md`](patterns.md).
 
-1. **Page header** — kicker, título, descrição e ação.
-2. **Section header** — contexto, título e lead curta.
-3. **Course card** — status, banca, cargo, remuneração, métricas, preço e CTA.
-4. **Course catalog** — busca, filtros, cards e estado vazio.
-5. **Empty state** — título, explicação e ação de recuperação.
-6. **Loading** — skeleton sem layout shift.
-7. **Error** — o que aconteceu, o que fazer e como tentar de novo.
-8. **Confirmation dialog** — ação destrutiva, consequência e confirmação.
-9. **Form layout** — label, input, hint/erro e ação.
-10. **Lesson layout** — player, materiais, progresso e navegação.
+| Pattern | Componente | Estado |
+|---|---|---|
+| Page header | `PageHeader` | Implementado |
+| Section header | `SectionHeader` | Implementado |
+| Course card | `CourseCard` | Implementado |
+| Empty state | `EmptyState` | Implementado e aplicado no catálogo |
+| Error state | `ErrorState` | Implementado |
+| Loading skeleton | `CourseCardSkeleton` | Implementado |
+| Form layout | `FormLayout` + `FormField` | Implementado |
+| Confirmation dialog | `ConfirmDialog` | Implementado |
+| Lesson layout | `LessonLayout` | Implementado |
+| Course catalog | — | Migração incremental |
 
-A vitrine mostra page header, form layout, course card e section header; os demais entram conforme as telas reais.
+O catálogo público já usa `SectionHeader` e `EmptyState`. Page header, section header, course card, form layout e lesson layout estão demonstrados na vitrine. O catálogo completo, checkout e admin migram por bloco.
+
+### Regras
+
+- Use o pattern antes de criar composição nova.
+- Pattern novo só entra com contrato, estados e responsividade.
+- Não copie o markup da vitrine; importe de `components/patterns`.
+- Empty, loading e error são obrigatórios em toda tela assíncrona.
 
 ---
 
@@ -527,7 +536,8 @@ Ordem recomendada: **auth → checkout → shell do aluno → player/currículo 
 
 ### Em andamento
 
-- Patterns de produto: page header, form layout, catálogo, aula, checkout e feedback de compra.
+- Patterns de produto: page header, section header, course card, empty/error/loading, form layout, confirmação e lesson layout estão implementados em `components/patterns`.
+- Catálogo público já usa `EmptyState`; page header, course cards e lesson layout migram nas próximas telas.
 - Contratos de componentes P1: select, checkbox, radio, switch, modal, toast, tooltip, breadcrumb, pagination, table e drawer.
 
 ### Próximo

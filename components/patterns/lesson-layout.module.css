@@ -1,0 +1,92 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+.breadcrumb {
+  margin-bottom: 10px;
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-text-strong);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-3xl);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.player {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: radial-gradient(ellipse at 48% 42%, #1b3b62 0%, #142945 34%, #0d1728 78%);
+}
+
+.tabs {
+  margin-top: 14px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.materials {
+  margin-top: 18px;
+}
+
+.aside {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+}
+
+.progress {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.curriculum {
+  padding: 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    position: static;
+  }
+}

@@ -18,6 +18,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Marca definida: **Futuro Servidor** (`lib/brand.ts`), com tagline “A aprovação é o começo.”.
 - Identidade aplicada: logo, símbolo da cadeira, favicons e imagem de compartilhamento.
 - Design system v2.0 com tokens em camadas, estados, componentes `.ds-*` e vitrine interativa em `/design-system`.
+- Patterns de produto em `components/patterns` e vitrine em `/design-system/patterns`; o catálogo já usa `SectionHeader` e `EmptyState`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
@@ -208,7 +209,7 @@ E2E_BASE_URL=https://trilha-bice.vercel.app RUN_MP_E2E=1 pnpm exec playwright te
 ```
 app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
-  (public)/design-system/  Vitrine do design system
+  (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, curso, aula e perfil
   admin/             Painel de conteúdo protegido por role admin
@@ -228,6 +229,7 @@ components/
   checkout/          Checkout real e acompanhamento do pedido
   student/           Shell, player, pacotes, curso e aula
   ui/                Componentes shadcn
+  patterns/          Page header, course card, estados, formulário, confirmação e aula
   catalog-page.tsx   Catálogo e modal de pacote
   catalog-route.tsx  Rota pública do catálogo
   student-dashboard.tsx
@@ -263,6 +265,7 @@ docs/
   plano-mvp.md       Plano de produto, arquitetura e roadmap
   marca.md           Estratégia, identidade e diretrizes da marca
   design-system.md   Tokens, componentes e regras de interface
+  patterns.md        Contratos dos padrões de produto
 ```
 
 ## Banco de dados

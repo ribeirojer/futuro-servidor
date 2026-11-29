@@ -1,0 +1,356 @@
+.page {
+  min-height: 100vh;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p {
+  margin: 0;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page code {
+  color: var(--ds-text-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 32px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.headerTitle {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+}
+
+.headerLead {
+  max-width: 680px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.main {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 12px 0 96px;
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.sectionHeadCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.sectionHead h2 {
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-snug);
+  letter-spacing: -0.02em;
+}
+
+.sectionLead {
+  max-width: 62ch;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.componentPath {
+  flex-shrink: 0;
+  color: var(--ds-text-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+.preview {
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-bg-subtle);
+}
+
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.featuredCard {
+  display: flex;
+  grid-row: span 2;
+}
+
+.featuredCard > * {
+  flex: 1;
+}
+
+.compactStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.formPreview {
+  max-width: 760px;
+}
+
+.playerPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  color: #dbeafe;
+  text-align: center;
+}
+
+.playerPlaceholder strong {
+  font-size: var(--ds-text-lg);
+}
+
+.playerPlaceholder > span:last-child {
+  color: #a8bad1;
+  font-size: var(--ds-text-xs);
+}
+
+.playOrb {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 4px;
+  border: 1px solid #d9e8ff40;
+  border-radius: 50%;
+  background: #1429469c;
+  color: #b6d6ff;
+}
+
+.materialPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.materialPlaceholder strong {
+  color: var(--ds-text);
+  font-size: var(--ds-text-base);
+}
+
+.materialPlaceholder p {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.curriculumList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.curriculumRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 6px;
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+}
+
+.curriculumRow svg {
+  flex-shrink: 0;
+  color: var(--ds-success);
+}
+
+.curriculumRow.current {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+.curriculumRow.pending {
+  color: var(--ds-text-subtle);
+}
+
+.curriculumRow.pending svg {
+  color: var(--ds-text-subtle);
+}
+
+.contract {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin-top: 18px;
+}
+
+.contractItem {
+  display: flex;
+  gap: 8px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.contractItem strong {
+  color: var(--ds-text);
+}
+
+.code {
+  margin: 18px 0 0;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-bg);
+  color: var(--ds-text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  color: var(--ds-text-subtle);
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .headerMeta {
+    justify-content: flex-start;
+  }
+
+  .sectionHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredCard {
+    grid-row: auto;
+  }
+
+  .states {
+    grid-template-columns: 1fr;
+  }
+
+  .contract {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .header,
+  .main {
+    width: calc(100% - 32px);
+  }
+
+  .header {
+    padding-top: 40px;
+  }
+
+  .headerTitle {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+
+  .preview {
+    padding: 16px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

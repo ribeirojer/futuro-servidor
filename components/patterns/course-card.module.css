@@ -1,0 +1,195 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  transition: border-color var(--ds-motion-normal) var(--ds-ease-standard);
+}
+
+.card:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.featured {
+  padding: 28px;
+  border-color: var(--ds-border-strong);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.compact {
+  gap: 12px;
+  padding: 20px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.board {
+  margin-left: auto;
+  color: var(--ds-text-subtle);
+  font-size: 11px;
+}
+
+.category {
+  color: var(--ds-text-subtle);
+  font-size: 11px;
+}
+
+.title {
+  margin: 4px 0 2px;
+  color: var(--ds-text-strong);
+  font-family: var(--ds-font-sans);
+  font-size: 22px;
+  font-weight: var(--ds-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.featured .title {
+  font-size: 30px;
+}
+
+.compact .title {
+  font-size: 18px;
+}
+
+.role {
+  color: var(--ds-text-muted);
+  font-size: 14px;
+}
+
+.compact .role {
+  font-size: 12px;
+}
+
+.salary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.salaryLabel {
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.salaryValue {
+  color: var(--ds-text);
+  font-size: 20px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.compact .salaryValue {
+  font-size: 16px;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--ds-text-muted);
+  font-size: 11px;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric svg {
+  flex-shrink: 0;
+  color: var(--ds-primary);
+}
+
+.includes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ds-border);
+  color: var(--ds-text-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.includes li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.includes svg {
+  flex-shrink: 0;
+  color: var(--ds-accent);
+}
+
+.footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--ds-border);
+}
+
+.price span {
+  display: block;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+}
+
+.price strong {
+  display: block;
+  color: var(--ds-text);
+  font-size: 24px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.03em;
+}
+
+.compact .price strong {
+  font-size: 19px;
+}
+
+.price small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+}
+
+.cta {
+  flex-shrink: 0;
+}
+
+.cta :global(.ds-button) {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta,
+  .cta :global(.ds-button) {
+    width: 100%;
+  }
+}
