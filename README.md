@@ -81,7 +81,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 - Região das funções: `gru1` (São Paulo)
 - Deploy automático a cada push na `main`
 
-Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
+Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`.
 
 > Supabase e Vercel estão na mesma região (São Paulo), reduzindo a latência das consultas e do login.
 
