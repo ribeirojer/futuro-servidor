@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, LogOut, Mail, Settings2, ShieldCheck, UserRound } from 'lucide-react'
+import { LogOut, Mail, Settings2, ShieldCheck, UserRound } from 'lucide-react'
+import { PageHeader } from '@/components/patterns/page-header'
+import { StudentShell } from '@/components/student/student-shell'
 import { signOut } from '@/lib/auth/actions'
 import { requireUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
@@ -33,57 +35,72 @@ export default async function ProfilePage() {
       .toUpperCase() || 'FS'
 
   return (
-    <main className={styles.page}>
-      <div className={styles.shell}>
-        <Link href="/app" className={styles.back}>
-          <ArrowLeft size={14} aria-hidden="true" /> Voltar para a sala de estudos
-        </Link>
+    <StudentShell
+      user={{ name, email }}
+      active="perfil"
+      section="Meu perfil"
+      backHref="/app"
+      backLabel="Voltar para a sala de estudos"
+    >
+      <PageHeader
+        kicker="Minha conta"
+        title={name}
+        description={email}
+        meta={<span className="ds-badge ds-badge--success">Conta ativa</span>}
+      />
 
-        <section className={styles.card}>
-          <div className={styles.avatar}>{initials}</div>
-          <span className={styles.eyebrow}>MINHA CONTA</span>
-          <h1 className={styles.title}>{name}</h1>
-          <p className={styles.email}>{email}</p>
-
-          <div className={styles.rows}>
-            <div className={styles.row}>
-              <span>
-                <UserRound size={14} aria-hidden="true" /> Nome
-              </span>
-              <strong>{name}</strong>
-            </div>
-            <div className={styles.row}>
-              <span>
-                <Mail size={14} aria-hidden="true" /> E-mail
-              </span>
-              <strong>{email}</strong>
-            </div>
-            <div className={styles.row}>
-              <span>
-                <ShieldCheck size={14} aria-hidden="true" /> Conta
-              </span>
-              <strong>Ativa</strong>
-            </div>
+      <section className={styles.card} aria-labelledby="dados-title">
+        <div className={styles.cardHead}>
+          <span className={styles.avatar}>{initials}</span>
+          <div>
+            <h2 id="dados-title" className={styles.cardTitle}>
+              Dados da conta
+            </h2>
+            <p className={styles.cardText}>
+              Informações usadas no seu acesso e no suporte.
+            </p>
           </div>
+        </div>
 
-          {profile?.role === 'admin' && (
-            <Link href="/admin" className={styles.adminLink}>
+        <div className={styles.rows}>
+          <div className={styles.row}>
+            <span>
+              <UserRound size={14} aria-hidden="true" /> Nome
+            </span>
+            <strong>{name}</strong>
+          </div>
+          <div className={styles.row}>
+            <span>
+              <Mail size={14} aria-hidden="true" /> E-mail
+            </span>
+            <strong>{email}</strong>
+          </div>
+          <div className={styles.row}>
+            <span>
+              <ShieldCheck size={14} aria-hidden="true" /> Conta
+            </span>
+            <strong>Ativa</strong>
+          </div>
+        </div>
+
+        <div className={styles.actions}>
+          {profile?.role === 'admin' ? (
+            <Link href="/admin" className="ds-button ds-button--secondary">
               <Settings2 size={15} aria-hidden="true" /> Painel administrativo
             </Link>
-          )}
-
+          ) : null}
           <form action={signOut}>
-            <button type="submit" className={styles.signOut}>
+            <button type="submit" className="ds-button ds-button--ghost">
               <LogOut size={15} aria-hidden="true" /> Sair da conta
             </button>
           </form>
-        </section>
+        </div>
+      </section>
 
-        <p className={styles.note}>
-          Precisa alterar seus dados? Fale com a gente em{' '}
-          <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.
-        </p>
-      </div>
-    </main>
+      <p className={styles.note}>
+        Precisa alterar seus dados? Fale com a gente em{' '}
+        <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.
+      </p>
+    </StudentShell>
   )
 }

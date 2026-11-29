@@ -274,46 +274,6 @@
   --ds-focus: var(--fs-orange-400);
 }
 
-/* Legacy prototype bridge */
-
-.app-shell {
-  --surface: var(--ds-surface);
-  --surface-2: var(--ds-surface-raised);
-  --border: var(--ds-border);
-  --muted: var(--ds-text-muted);
-  --text: var(--ds-text);
-  --subtle: var(--ds-text-subtle);
-  --blue: var(--ds-primary);
-  --orange: var(--ds-accent);
-  background: var(--ds-bg);
-  color: var(--ds-text);
-}
-
-.app-shell.light-mode {
-  background: var(--ds-bg);
-  color: var(--ds-text);
-}
-
-.app-shell .sidebar {
-  background: var(--ds-sidebar);
-  border-color: var(--ds-border);
-}
-
-.app-shell.light-mode .sidebar {
-  background: var(--ds-sidebar);
-  border-color: var(--ds-border);
-}
-
-.app-shell .topbar {
-  border-color: var(--ds-border);
-  background: color-mix(in srgb, var(--ds-bg) 90%, transparent);
-}
-
-.app-shell.light-mode .topbar {
-  border-color: var(--ds-border);
-  background: color-mix(in srgb, var(--ds-surface) 90%, transparent);
-}
-
 /* Contraste em CTAs legados */
 .primary-button,
 .catalog-cta,
