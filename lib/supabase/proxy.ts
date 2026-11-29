@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import type { Database } from '@/lib/database.types'
 import { safeNext } from '@/lib/auth/next'
 
-const protectedPrefixes = ['/app', '/checkout', '/pedido']
+const protectedPrefixes = ['/app', '/admin', '/checkout', '/pedido']
 const authPages = ['/entrar', '/criar-conta', '/recuperar-senha']
 
 function copyCookies(from: NextResponse, to: NextResponse) {

@@ -24,7 +24,8 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
 - Área do aluno com meus pacotes, curso, aulas, player Cloudflare Stream, progresso e retomada.
-- Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron e pagamento de sandbox (cartão aprovado e Pix gerado).
+- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF e publicação.
+- Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron, admin e pagamento de sandbox (cartão aprovado e Pix gerado).
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
 
@@ -156,10 +157,28 @@ Enquanto as credenciais não estiverem configuradas, a página de checkout conti
    - `CLOUDFLARE_STREAM_SIGNING_PRIVATE_KEY_B64` (PEM em base64)
    - `NEXT_PUBLIC_CLOUDFLARE_STREAM_CUSTOMER_CODE`
 3. Em cada vídeo, ative `requireSignedURLs` e configure `allowedOrigins` para o domínio.
-4. Suba o vídeo, aguarde o status `ready` e vincule o UID em `lessons.stream_uid`.
+4. Suba o vídeo pelo admin (ou pelo dashboard do Stream), aguarde o status `ready` e confira o UID vinculado em `lessons.stream_uid`.
 5. Redeploy. O player busca o token em `/api/video/token` somente após validar sessão e acesso.
 
-O seed cria 64 aulas de demonstração sem vídeo. Para publicar conteúdo real, use o Supabase Studio ou o script de seed/admin mínimo (Etapa 3.5).
+O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já permite enviar o vídeo direto para o Stream e anexar thumbnail, legenda `.vtt` e materiais em PDF.
+
+## Admin de conteúdo
+
+- `/admin` é protegido por `profiles.role = 'admin'`; alunos são redirecionados para `/app`.
+- O painel permite criar e editar cursos, módulos e aulas, publicar/despublicar, reordenar, enviar vídeo (Direct Creator Upload), thumbnail, legenda e PDFs.
+- Cursos herdam o acesso do produto: o aluno vê todas as aulas publicadas do curso ao comprar o preparatório.
+- Aulas em rascunho não aparecem na área do aluno e a URL direta retorna 404.
+
+**Para liberar seu acesso:**
+
+1. Crie a conta normalmente em `/criar-conta`.
+2. Rode:
+   ```bash
+   pnpm admin:grant seu-email@exemplo.com
+   ```
+3. Entre em `/admin`. O link “Painel administrativo” também aparece no seu perfil.
+
+O upload de vídeo e legenda usa `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_STREAM_API_TOKEN`. Sem essas variáveis, o restante do admin funciona e o envio fica desabilitado com instrução na tela. Thumbnails vão para o bucket público `thumbnails`; PDFs vão para o bucket privado `materials`, com URL assinada de 1 hora.
 
 ## Testes
 
@@ -171,7 +190,14 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa as credenciais do `.env.local`; não roda no CI por padrão para não depender de segredos. A suíte cobre login, catálogo, checkout, pedido pendente, assinatura HMAC do webhook e proteção do cron.
+O teste cria um usuário confirmado via Admin API e o remove ao final. Ele usa as credenciais do `.env.local`; não roda no CI por padrão para não depender de segredos. A suíte cobre login, catálogo, checkout, pedido pendente, assinatura HMAC do webhook, proteção do cron e o admin de conteúdo.
+
+Testes opcionais que criam dados reais e limpam ao final:
+
+```bash
+RUN_ADMIN_E2E=1 pnpm exec playwright test tests/admin.spec.ts
+E2E_BASE_URL=https://trilha-bice.vercel.app RUN_MP_E2E=1 pnpm exec playwright test tests/payment.spec.ts
+```
 
 ## Estrutura
 
@@ -180,6 +206,8 @@ app/
   (public)/          Homepage, catálogo, concursos, checkout, pedido e páginas legais
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, curso, aula e perfil
+  admin/             Painel de conteúdo protegido por role admin
+  api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido
   api/progress/      Progresso das aulas
@@ -189,6 +217,7 @@ app/
   api/health/        Health check
   auth/              Callback e confirmação de e-mail
 components/
+  admin/             Shell, uploads e editor de conteúdo
   auth/              Layout e formulários de autenticação
   checkout/          Checkout real e acompanhamento do pedido
   student/           Shell, player, pacotes, curso e aula
@@ -197,7 +226,8 @@ components/
   catalog-route.tsx  Rota pública do catálogo
   student-dashboard.tsx
 lib/
-  auth/              Sessão, actions e validação de next
+  admin/             Actions de CRUD, slug e validação
+  auth/              Sessão, actions, admin e validação de next
   cloudflare/        Token assinado do Stream
   email/             E-mail transacional (Resend)
   payments/          Mercado Pago, preços, webhook e fulfillment
@@ -288,9 +318,8 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Configurar Cloudflare Stream, subir o vídeo piloto e vincular `lessons.stream_uid`.
-2. Executar a **Etapa 3.5**: admin mínimo para cursos, aulas, upload e materiais.
-3. Ativar as credenciais de produção do Mercado Pago e validar o webhook no app definitivo.
-4. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
-5. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
-6. Etapa 4: endurecimento, observabilidade e lançamento.
+1. Configurar Cloudflare Stream (upload, assinatura RS256), subir o vídeo piloto e vincular `lessons.stream_uid`.
+2. Ativar as credenciais de produção do Mercado Pago e validar o webhook no app definitivo.
+3. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
+4. Registrar `futuroservidor.com.br` e configurar o domínio na Vercel.
+5. Etapa 4: endurecimento, observabilidade e lançamento.

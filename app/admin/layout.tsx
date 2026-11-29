@@ -1,0 +1,16 @@
+import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
+import { AdminShell } from '@/components/admin/admin-shell'
+import { requireAdmin } from '@/lib/auth/admin'
+
+export const metadata: Metadata = {
+  title: 'Admin',
+}
+
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  const { profile, user } = await requireAdmin()
+  const name = profile?.full_name?.trim() || user.email?.split('@')[0] || 'Admin'
+  const email = profile?.email || user.email || ''
+
+  return <AdminShell user={{ name, email }}>{children}</AdminShell>
+}

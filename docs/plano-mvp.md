@@ -906,4 +906,15 @@ Enquanto o conteúdo é produzido, o desenvolvimento avança com seed/demo. O la
 - Polling do pedido sincroniza o status pendente direto na Orders API, cobrindo a ausência de webhook no app de teste automático. O cron diário segue como reconciliação.
 - E2E de sandbox adicionado em `tests/payment.spec.ts` (protegido por `RUN_MP_E2E=1`).
 
-**Próxima etapa:** Etapa 3.5 — admin mínimo de conteúdo (cursos, aulas, upload e materiais), antes do lançamento.
+### 29/11/2026 — Etapa 3.5 implementada
+
+- `/admin` protegido por `profiles.role = 'admin'`, com redirecionamento de alunos e link no perfil.
+- CRUD de cursos, módulos e aulas com ordem, slug, duração, aula grátis e publicar/despublicar.
+- Upload de vídeo por Direct Creator Upload do Cloudflare Stream, com progresso no navegador.
+- Upload de thumbnail no bucket público e PDF no bucket privado, ambos por URL assinada direto do navegador.
+- Envio de legenda `.vtt` ao Cloudflare Stream por idioma.
+- Aulas em rascunho somem da área do aluno e a URL direta retorna 404.
+- E2E `tests/admin.spec.ts` cobre bloqueio de aluno, criação, edição, publicação e exclusão de curso/módulo/aula.
+- Script `pnpm admin:grant <email>` para promover a primeira conta.
+
+**Próxima etapa:** Etapa 4 — endurecimento e lançamento, assim que as credenciais do Cloudflare Stream e a produção do Mercado Pago estiverem disponíveis.

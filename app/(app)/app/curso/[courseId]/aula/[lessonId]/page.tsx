@@ -139,6 +139,10 @@ export default async function LessonPage({
     notFound()
   }
 
+  if (!lesson.published_at) {
+    notFound()
+  }
+
   const name = profile?.full_name?.trim() || user.email?.split('@')[0] || 'Aluno'
   const email = profile?.email || user.email || ''
 

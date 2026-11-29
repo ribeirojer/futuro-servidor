@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, LogOut, Mail, ShieldCheck, UserRound } from 'lucide-react'
+import { ArrowLeft, LogOut, Mail, Settings2, ShieldCheck, UserRound } from 'lucide-react'
 import { signOut } from '@/lib/auth/actions'
 import { requireUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
@@ -17,7 +17,7 @@ export default async function ProfilePage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('full_name, email')
+    .select('full_name, email, role')
     .eq('id', user.id)
     .maybeSingle()
 
@@ -65,6 +65,12 @@ export default async function ProfilePage() {
               <strong>Ativa</strong>
             </div>
           </div>
+
+          {profile?.role === 'admin' && (
+            <Link href="/admin" className={styles.adminLink}>
+              <Settings2 size={15} aria-hidden="true" /> Painel administrativo
+            </Link>
+          )}
 
           <form action={signOut}>
             <button type="submit" className={styles.signOut}>

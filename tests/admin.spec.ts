@@ -1,0 +1,150 @@
+import { expect, test } from '@playwright/test'
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+const password = 'Teste123!'
+
+test.describe('admin de conteúdo', () => {
+  const stamp = Date.now()
+  const courseTitle = `Curso Admin E2E ${stamp}`
+  const adminEmail = `admin-e2e-${stamp}@futuroservidor.com.br`
+  const studentEmail = `aluno-admin-e2e-${stamp}@futuroservidor.com.br`
+  let adminUserId: string | undefined
+  let studentUserId: string | undefined
+
+  test.skip(
+    process.env.RUN_ADMIN_E2E !== '1',
+    'Defina RUN_ADMIN_E2E=1 para executar os testes do admin.'
+  )
+  test.setTimeout(120_000)
+
+  function adminClient() {
+    if (!supabaseUrl || !serviceRoleKey) {
+      throw new Error('Credenciais do Supabase ausentes.')
+    }
+    return createClient(supabaseUrl, serviceRoleKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    })
+  }
+
+  test.beforeAll(async () => {
+    const admin = adminClient()
+
+    const { data: adminUser, error: adminError } = await admin.auth.admin.createUser({
+      email: adminEmail,
+      password,
+      email_confirm: true,
+      user_metadata: { full_name: 'Admin E2E' },
+    })
+    if (adminError) throw adminError
+    adminUserId = adminUser.user.id
+
+    const { error: roleError } = await admin
+      .from('profiles')
+      .update({ role: 'admin' })
+      .eq('id', adminUserId)
+    if (roleError) throw roleError
+
+    const { data: studentUser, error: studentError } =
+      await admin.auth.admin.createUser({
+        email: studentEmail,
+        password,
+        email_confirm: true,
+        user_metadata: { full_name: 'Aluno E2E' },
+      })
+    if (studentError) throw studentError
+    studentUserId = studentUser.user.id
+  })
+
+  test.afterAll(async () => {
+    const admin = adminClient()
+
+    await admin.from('courses').delete().like('title', `Curso Admin E2E ${stamp}%`)
+
+    if (adminUserId) await admin.auth.admin.deleteUser(adminUserId)
+    if (studentUserId) await admin.auth.admin.deleteUser(studentUserId)
+  })
+
+  async function login(page: import('@playwright/test').Page, email: string) {
+    await page.goto('/entrar')
+    await page.getByLabel('E-mail').fill(email)
+    await page.getByLabel('Senha').fill(password)
+    await page.getByRole('button', { name: /^Entrar$/ }).click()
+    await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
+  }
+
+  test('aluno comum não acessa o painel', async ({ page }) => {
+    await login(page, studentEmail)
+    await page.goto('/admin')
+    await expect(page).toHaveURL(/\/app\?acesso=restrito/, { timeout: 15_000 })
+    await expect(page.getByRole('heading', { name: 'Painel de conteúdo' })).toHaveCount(0)
+  })
+
+  test('cria, publica e exclui um curso completo', async ({ page }) => {
+    await login(page, adminEmail)
+
+    await page.goto('/admin')
+    await expect(
+      page.getByRole('heading', { name: 'Painel de conteúdo' })
+    ).toBeVisible()
+
+    await page.goto('/admin/cursos')
+    await expect(page.getByRole('heading', { name: 'Cursos e aulas' })).toBeVisible()
+
+    await page.getByLabel('Produto *').selectOption({ index: 1 })
+    await page.getByLabel('Título do curso *').fill(courseTitle)
+    await page.getByLabel('Descrição').fill('Curso criado pelo teste E2E do admin.')
+    await page.getByRole('button', { name: 'Criar curso' }).click()
+
+    await expect(page).toHaveURL(/\/admin\/cursos\/[0-9a-f-]+/, { timeout: 20_000 })
+    await expect(page.getByRole('heading', { name: courseTitle })).toBeVisible()
+    await expect(page.getByText('Curso criado.')).toBeVisible()
+
+    await page.getByLabel('Título do módulo *').fill('Módulo 1 — E2E')
+    await page.getByRole('button', { name: 'Criar módulo' }).click()
+    await expect(page.getByText('Módulo criado.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Módulo 1 — E2E' })).toBeVisible()
+
+    await page.getByText('Adicionar aula', { exact: true }).click()
+    await page.getByLabel('Título da aula *').fill('Aula 1 — E2E')
+    await page.getByLabel('Duração (min)').fill('5')
+    await page.getByLabel('Publicar agora').check()
+    await page.getByRole('button', { name: 'Criar aula' }).click()
+
+    await expect(page).toHaveURL(/\/admin\/cursos\/[0-9a-f-]+\/aulas\/[0-9a-f-]+/, {
+      timeout: 20_000,
+    })
+    await expect(page.getByRole('heading', { name: 'Aula 1 — E2E' })).toBeVisible()
+    await expect(page.getByText('Aula criada.')).toBeVisible()
+
+    await page.getByLabel('Título *', { exact: true }).fill('Aula 1 — E2E editada')
+    await page.getByRole('button', { name: 'Salvar aula' }).click()
+    await expect(page.getByText('Aula atualizada.')).toBeVisible()
+
+    await page.getByRole('link', { name: /Voltar para/ }).click()
+    await expect(page.getByRole('heading', { name: courseTitle })).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: /Aula 1 — E2E editada/ })
+    ).toBeVisible()
+    await expect(page.getByText('Publicada', { exact: true })).toBeVisible()
+
+    await page.getByRole('link', { name: /Aula 1 — E2E editada/ }).click()
+    page.once('dialog', dialog => dialog.accept())
+    await page.getByRole('button', { name: 'Excluir aula' }).click()
+    await expect(page.getByText('Aula excluída.')).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: /Aula 1 — E2E editada/ })
+    ).toHaveCount(0)
+
+    page.once('dialog', dialog => dialog.accept())
+    await page.getByRole('button', { name: /^Excluir$/ }).click()
+    await expect(page.getByText('Módulo excluído.')).toBeVisible()
+
+    page.once('dialog', dialog => dialog.accept())
+    await page.getByRole('button', { name: 'Excluir curso' }).click()
+    await expect(page).toHaveURL(/\/admin\/cursos(\?|$)/, { timeout: 20_000 })
+    await expect(page.getByText('Curso excluído.')).toBeVisible()
+    await expect(page.getByText(courseTitle)).toHaveCount(0)
+  })
+})

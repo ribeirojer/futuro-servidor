@@ -1,0 +1,135 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import type { ReactNode } from 'react'
+import {
+  BookOpen,
+  ExternalLink,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+} from 'lucide-react'
+import { signOut } from '@/lib/auth/actions'
+import { brand } from '@/lib/brand'
+import styles from './admin.module.css'
+
+type AdminSection = 'visao' | 'cursos'
+
+const navItems: Array<{
+  id: AdminSection
+  label: string
+  href: string
+  icon: typeof BookOpen
+}> = [
+  { id: 'visao', label: 'Visão geral', href: '/admin', icon: LayoutDashboard },
+  { id: 'cursos', label: 'Cursos e aulas', href: '/admin/cursos', icon: BookOpen },
+]
+
+export function AdminShell({
+  user,
+  children,
+}: {
+  user: { name: string; email: string }
+  children: ReactNode
+}) {
+  const pathname = usePathname()
+  const active: AdminSection = pathname.startsWith('/admin/cursos') ? 'cursos' : 'visao'
+  const section = active === 'cursos' ? 'Cursos e aulas' : 'Visão geral'
+
+  const initials =
+    user.name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0])
+      .join('')
+      .toUpperCase() || 'FS'
+
+  return (
+    <div className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <Link href="/admin" className={styles.brand} aria-label={`${brand.name} — admin`}>
+          <span className={styles.brandMark}>
+            <Image src="/brand/monogram.svg" alt="" width={26} height={26} priority />
+          </span>
+          <span className={styles.brandText}>
+            <strong>{brand.wordmark}.</strong>
+            <small>PAINEL DE CONTEÚDO</small>
+          </span>
+        </Link>
+
+        <span className={styles.navLabel}>ADMINISTRAÇÃO</span>
+        <nav className={styles.nav} aria-label="Painel administrativo">
+          {navItems.map(item => {
+            const Icon = item.icon
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`${styles.navItem} ${active === item.id ? styles.navItemActive : ''}`}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+
+        <div className={styles.sidebarBottom}>
+          <div className={styles.siteLinks}>
+            <Link href="/app" className={styles.siteLink}>
+              <GraduationCap size={14} aria-hidden="true" /> Área do aluno
+            </Link>
+            <Link href="/" className={styles.siteLink} target="_blank">
+              <ExternalLink size={14} aria-hidden="true" /> Ver site
+            </Link>
+          </div>
+
+          <div className={styles.profile}>
+            <span className={styles.avatar}>{initials}</span>
+            <span className={styles.profileText}>
+              <strong>{user.name}</strong>
+              <small>{user.email}</small>
+            </span>
+          </div>
+          <form action={signOut}>
+            <button type="submit" className={styles.signOut}>
+              <LogOut size={13} aria-hidden="true" /> Sair da conta
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <div className={styles.main}>
+        <header className={styles.topbar}>
+          <div className={styles.breadcrumb}>
+            <span>Admin</span>
+            <span aria-hidden="true">/</span>
+            <strong>{section}</strong>
+          </div>
+          <span className={styles.badge}>PAINEL INTERNO</span>
+        </header>
+
+        <nav className={styles.mobileNav} aria-label="Painel administrativo no celular">
+          {navItems.map(item => {
+            const Icon = item.icon
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`${styles.navItem} ${active === item.id ? styles.navItemActive : ''}`}
+              >
+                <Icon size={15} aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+
+        <main className={styles.content}>{children}</main>
+      </div>
+    </div>
+  )
+}

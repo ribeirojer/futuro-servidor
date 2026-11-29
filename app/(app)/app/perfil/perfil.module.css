@@ -135,6 +135,28 @@
   transition: background 0.15s, border-color 0.15s;
 }
 
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 43px;
+  margin-bottom: 10px;
+  border: 1px solid #2f66c8;
+  border-radius: 8px;
+  background: #17305c;
+  color: #b9d4ff;
+  font: 600 11px 'Lexend', Arial, sans-serif;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.adminLink:hover {
+  border-color: #4d86e8;
+  background: #1c3b70;
+}
+
 .signOut:hover {
   border-color: #64748b;
   background: #20344f;

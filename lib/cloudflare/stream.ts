@@ -12,6 +12,98 @@ export function isStreamConfigured() {
   )
 }
 
+export function isStreamUploadConfigured() {
+  return Boolean(
+    process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_STREAM_API_TOKEN
+  )
+}
+
+function getStreamApiConfig() {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID
+  const token = process.env.CLOUDFLARE_STREAM_API_TOKEN
+
+  if (!accountId || !token) {
+    throw new Error('Cloudflare Stream não configurado para upload.')
+  }
+
+  return { accountId, token }
+}
+
+async function streamApi(path: string, init: RequestInit) {
+  const { accountId, token } = getStreamApiConfig()
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${accountId}${path}`,
+    {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(init.headers ?? {}),
+      },
+      signal: AbortSignal.timeout(30_000),
+    }
+  )
+
+  const text = await response.text()
+  let data: {
+    success?: boolean
+    errors?: Array<{ message?: string }>
+    result?: unknown
+  } | null = null
+
+  try {
+    data = text ? JSON.parse(text) : null
+  } catch {
+    data = null
+  }
+
+  if (!response.ok || !data?.success) {
+    const message =
+      data?.errors?.map(error => error.message).filter(Boolean).join(' ') ||
+      'A Cloudflare recusou a operação.'
+    throw new Error(message)
+  }
+
+  return data.result
+}
+
+export async function createStreamDirectUpload(input: {
+  name: string
+  maxDurationSeconds?: number
+}) {
+  const result = (await streamApi('/stream/direct_upload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      maxDurationSeconds: input.maxDurationSeconds ?? 14_400,
+      requireSignedURLs: true,
+      meta: { name: input.name.slice(0, 120) },
+    }),
+  })) as { uploadURL?: string; uid?: string } | null
+
+  if (!result?.uploadURL || !result.uid) {
+    throw new Error('A Cloudflare não retornou a URL de upload.')
+  }
+
+  return { uploadURL: result.uploadURL, uid: result.uid }
+}
+
+export async function uploadStreamCaption(input: {
+  videoUid: string
+  language: string
+  file: File
+}) {
+  const form = new FormData()
+  form.append('file', input.file)
+
+  await streamApi(
+    `/stream/${encodeURIComponent(input.videoUid)}/captions/${encodeURIComponent(input.language)}`,
+    {
+      method: 'PUT',
+      body: form,
+    }
+  )
+}
+
 function getPrivateKey() {
   if (privateKeyPromise) return privateKeyPromise
 
