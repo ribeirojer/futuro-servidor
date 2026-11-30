@@ -320,6 +320,7 @@ docs/
   avaliacoes.md      Coleta, moderação e exibição de avaliações
   plano-simulados.md  Planejamento da entrega de simulados
   plano-certificados.md  Planejamento e pendências de certificados
+  proximos-passos.md  Roadmap do deploy ao lançamento
   ui-rules.md        Regras de UI para pessoas e agentes
   producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
   prompts/roteiro-videoaula.md  Prompt de geração de roteiro
@@ -394,8 +395,11 @@ Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o p
 
 ## Próximos passos
 
-1. Configurar Cloudflare Stream (upload, assinatura RS256), subir o vídeo piloto e vincular `lessons.stream_uid`.
-2. Ativar as credenciais de produção do Mercado Pago e validar o webhook no app definitivo.
-3. Configurar Site URL/redirects, Google e SMTP de produção no Supabase.
-4. Registrar `futuroservidor.com.br`, migrar o envio do Resend de `flashcardspro.com.br` e configurar o domínio na Vercel.
-5. Etapa 4: endurecimento, observabilidade e lançamento.
+O roadmap priorizado está em [`docs/proximos-passos.md`](docs/proximos-passos.md). Resumo:
+
+1. Escolher o produto piloto e alinhar catálogo, vídeos, PDFs e promessas ao conteúdo real.
+2. Revisar Termos/Privacidade e registrar o domínio definitivo, migrando o Resend.
+3. Validar pagamento de produção, webhook, reembolso e reconciliação.
+4. Configurar backup, monitoramento, uptime e proteção contra spam.
+5. Rodar beta fechado, coletar avaliações e só então abrir o lançamento público.
+6. Retomar simulados após a especificação do SEE-SP; decidir certificados depois.
