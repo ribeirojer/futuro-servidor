@@ -36,7 +36,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Biblioteca central em `/app/materiais`, com PDFs e arquivos das aulas dos pacotes ativos e links de download assinados.
 - Suporte em `/app/suporte`: abertura de solicitações, histórico e acompanhamento de status, com fila operacional em `/admin/suporte`.
 - Central de notificações em `/app/notificacoes`: pedidos, acesso, edital, suporte e avaliações, com estado de leitura persistido.
-- Simulados e certificados **não implementados**. O piloto definido é o **SEE-SP**; o catálogo será reduzido a ele. Certificados ficam arquivados por enquanto. Planos em [`docs/plano-simulados.md`](docs/plano-simulados.md), [`docs/plano-certificados.md`](docs/plano-certificados.md) e [`docs/plano-see-sp.md`](docs/plano-see-sp.md).
+- Simulados e certificados **não implementados**. O piloto definido é o **SEE-SP**, com catálogo reduzido em modo teste. Certificados ficam arquivados por enquanto. Planos em [`docs/plano-simulados.md`](docs/plano-simulados.md), [`docs/plano-certificados.md`](docs/plano-certificados.md) e [`docs/plano-see-sp.md`](docs/plano-see-sp.md).
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com dezessete migrações aplicadas e RLS validada.
@@ -96,7 +96,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm db:types` | Regenera `lib/database.types.ts` (requer Docker ou projeto linkado) |
 | `pnpm db:advisors` | Advisors de segurança e performance |
 | `pnpm db:seed` | Popula o catálogo de demonstração no Supabase |
-| `pnpm seed:see-sp` | Prepara o piloto SEE-SP inativo; `--activate` faz o cutover após 30 aulas de Gestão |
+| `pnpm seed:see-sp` | Prepara o piloto SEE-SP inativo; `--activate --force` ativa em teste e `--rollback` restaura o catálogo anterior |
 | `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
 | `pnpm test:e2e` | Build + testes Playwright de auth e catálogo |
 
@@ -391,13 +391,25 @@ Piloto SEE-SP:
 pnpm seed:see-sp
 ```
 
-Cria o concurso e o produto `see-sp-pefm-completo` inativo, com 4 cursos, 37 módulos e 192 aulas. O cutover só é permitido depois de 30 aulas de Gestão publicadas com vídeo:
+Cria o concurso e o produto `see-sp-pefm-completo` inativo, com 4 cursos, 37 módulos e 192 aulas.
+
+Modo teste (catálogo reduzido, mesmo sem aulas publicadas):
+
+```bash
+pnpm seed:see-sp -- --activate --force
+```
+
+Cutover definitivo, permitido apenas depois de 30 aulas de Gestão publicadas com vídeo:
 
 ```bash
 pnpm seed:see-sp -- --activate
 ```
 
-O cutover desativa os outros produtos e ativa o SEE-SP.
+Rollback do catálogo anterior:
+
+```bash
+pnpm seed:see-sp -- --rollback
+```
 
 Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto atual.
 

@@ -44,7 +44,7 @@ const steps = [
   },
   {
     title: 'Receba o plano',
-    text: 'Aulas, PDFs e revisões na ordem certa, com uma trilha que cabe na sua rotina.',
+    text: 'Aulas e revisões na ordem certa, com uma trilha que cabe na sua rotina.',
   },
   {
     title: 'Estude com método',
@@ -263,7 +263,7 @@ export default async function HomePage() {
           <section className={styles.trustStrip} aria-label="O que está incluído">
             <div className={styles.trustInner}>
               <div className={styles.trustItem}>
-                <Video size={15} aria-hidden="true" /> Aulas em vídeo + PDFs
+                <Video size={15} aria-hidden="true" /> Aulas em vídeo
               </div>
               <div className={styles.trustItem}>
                 <CalendarCheck size={15} aria-hidden="true" /> Plano de estudos por edital

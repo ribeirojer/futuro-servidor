@@ -50,7 +50,9 @@ export function CourseDetail({
           }
           kicker={`Preparatório · ${exam.board}`}
           title={exam.title}
-          description={`${exam.role}. Prepare-se do edital à posse com aulas em vídeo e PDFs.`}
+          description={`${exam.role}. Prepare-se do edital à posse com aulas em vídeo${
+            exam.pdfs > 0 ? ' e PDFs' : ''
+          }.`}
           meta={
             <>
               <span className={`ds-badge ds-badge--${catalogStatusTone[exam.status]}`}>
@@ -97,7 +99,7 @@ export function CourseDetail({
                     </span>
                     <div className={styles.subjectBody}>
                       <strong>{subject}</strong>
-                      <span>Aulas em vídeo · PDF esquematizado</span>
+                      <span>Aulas em vídeo{exam.pdfs > 0 ? ' · PDF esquematizado' : ''}</span>
                     </div>
                     <BookOpen size={16} aria-hidden="true" />
                   </li>
@@ -136,7 +138,9 @@ export function CourseDetail({
                 <div className={styles.step}>
                   <span>02</span>
                   <strong>Estude com um plano</strong>
-                  <p>Aulas e PDFs seguem a ordem do edital e da banca.</p>
+                  <p>
+                    Aulas{exam.pdfs > 0 ? ' e PDFs' : ''} seguem a ordem do edital e da banca.
+                  </p>
                 </div>
                 <div className={styles.step}>
                   <span>03</span>

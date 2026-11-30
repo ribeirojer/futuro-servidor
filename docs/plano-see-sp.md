@@ -1,6 +1,6 @@
 # Plano de lançamento — SEE-SP
 
-> **Status:** piloto aprovado em 30/11/2026 · estrutura criada no banco, produto inativo · conteúdo em produção
+> **Status:** piloto em **modo teste** desde 30/11/2026 · catálogo reduzido ao SEE-SP · produto ativo com 0/30 aulas de Gestão publicadas · conteúdo em produção
 > **Concurso:** SEE SP / SEDUC-SP — Professor de Ensino Fundamental e Médio (PEFM)
 > **Edital:** nº 01/2026, banca FGV, retificado em 25/11/2026
 > **Provas:** 25/04/2027
@@ -55,10 +55,16 @@ O produto foi criado no banco como **inativo** com esse preço. O checkout só d
 A estrutura já existe no banco:
 
 - Concurso `see-sp-pefm`.
-- Produto `see-sp-pefm-completo`, inativo, R$ 397,00, 64h, 0 PDFs e 0 simulados.
+- Produto `see-sp-pefm-completo`, ativo em modo teste, R$ 397,00, 64h, 0 PDFs e 0 simulados.
 - 4 cursos, 37 módulos e 192 aulas, todas ainda sem vídeo e não publicadas.
 
-No cutover:
+O catálogo já foi reduzido ao SEE-SP em **modo teste**. Para reverter temporariamente:
+
+```bash
+pnpm seed:see-sp -- --rollback
+```
+
+Para o lançamento real, o cutover continua protegido e só passa sem `--force` depois de 30 aulas de Gestão publicadas com vídeo:
 
 - Criar o concurso `see-sp-pefm` e o produto `see-sp-pefm-completo`.
 - Vincular os quatro cursos ao produto.
@@ -124,7 +130,7 @@ O código já suporta Google OAuth. Para habilitar:
 
 1. Produzir e publicar as 30 aulas de Gestão de Sala de Aula.
 2. Validar player, progresso, materiais e e-mail com uma aula real.
-3. Rodar o cutover do catálogo (`pnpm seed:see-sp -- --activate`).
+3. Rodar o cutover definitivo sem `--force` (ou manter o modo teste enquanto necessário).
 4. Configurar Google OAuth no Supabase e habilitar `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`.
 5. Testar compra real, acesso e suporte.
-6. Abrir a venda.
+6. Abrir a venda pública — **não divulgar a venda enquanto 0/30 aulas estiverem publicadas**.

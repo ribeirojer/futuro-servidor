@@ -14,6 +14,8 @@ const supabase = createClient(url, serviceRoleKey, {
 })
 
 const activate = process.argv.includes('--activate')
+const rollback = process.argv.includes('--rollback')
+const force = process.argv.includes('--force')
 const seeSpSlug = 'see-sp-pefm-completo'
 
 const courses = [
@@ -329,6 +331,23 @@ async function main() {
     }
   }
 
+  if (rollback) {
+    const { error: deactivateSeeSpError } = await supabase
+      .from('products')
+      .update({ is_active: false })
+      .eq('id', productId)
+    if (deactivateSeeSpError) throw deactivateSeeSpError
+
+    const { error: reactivateError } = await supabase
+      .from('products')
+      .update({ is_active: true })
+      .neq('slug', seeSpSlug)
+    if (reactivateError) throw reactivateError
+
+    console.log('Rollback aplicado: SEE-SP inativo e os produtos anteriores reativados.')
+    return
+  }
+
   if (activate) {
     const { data: gestaoCourse, error: gestaoError } = await supabase
       .from('courses')
@@ -356,9 +375,15 @@ async function main() {
 
     if (countError) throw countError
 
-    if ((publishedGestao ?? 0) < 30) {
+    if ((publishedGestao ?? 0) < 30 && !force) {
       throw new Error(
-        `Cutover bloqueado: ${publishedGestao ?? 0}/30 aulas de Gestão estão publicadas com vídeo.`
+        `Cutover bloqueado: ${publishedGestao ?? 0}/30 aulas de Gestão estão publicadas com vídeo. Use --force apenas para teste.`
+      )
+    }
+
+    if ((publishedGestao ?? 0) < 30) {
+      console.warn(
+        `ATENÇÃO: ativando em modo de teste com ${publishedGestao ?? 0}/30 aulas de Gestão publicadas.`
       )
     }
 
