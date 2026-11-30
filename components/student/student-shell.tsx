@@ -4,7 +4,9 @@ import type { ReactNode } from 'react'
 import {
   ArrowLeft,
   BookOpen,
+  FileText,
   Home,
+  LifeBuoy,
   LogOut,
   ReceiptText,
   ShieldCheck,
@@ -14,12 +16,21 @@ import { signOut } from '@/lib/auth/actions'
 import { brand } from '@/lib/brand'
 import styles from './student-shell.module.css'
 
-type Section = 'sala' | 'pacotes' | 'pedidos' | 'seguranca' | 'perfil'
+type Section =
+  | 'sala'
+  | 'pacotes'
+  | 'materiais'
+  | 'pedidos'
+  | 'suporte'
+  | 'seguranca'
+  | 'perfil'
 
 const navItems: Array<{ id: Section; label: string; href: string; icon: typeof BookOpen }> = [
   { id: 'sala', label: 'Sala de estudos', href: '/app', icon: BookOpen },
   { id: 'pacotes', label: 'Meus pacotes', href: '/app/meus-pacotes', icon: Home },
+  { id: 'materiais', label: 'Materiais', href: '/app/materiais', icon: FileText },
   { id: 'pedidos', label: 'Pedidos', href: '/app/pedidos', icon: ReceiptText },
+  { id: 'suporte', label: 'Suporte', href: '/app/suporte', icon: LifeBuoy },
   { id: 'seguranca', label: 'Segurança', href: '/app/seguranca', icon: ShieldCheck },
   { id: 'perfil', label: 'Meu perfil', href: '/app/perfil', icon: UserRound },
 ]

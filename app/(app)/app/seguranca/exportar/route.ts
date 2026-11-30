@@ -13,7 +13,7 @@ export async function GET() {
     return NextResponse.json({ error: 'Não autenticado.' }, { status: 401 })
   }
 
-  const [profile, orders, entitlements, progress, reviews] = await Promise.all([
+  const [profile, orders, entitlements, progress, reviews, supportRequests] = await Promise.all([
     supabase
       .from('profiles')
       .select('full_name, email, phone, cpf, created_at, updated_at')
@@ -66,11 +66,21 @@ export async function GET() {
       .select('rating, title, body, status, created_at, updated_at, products ( title, slug )')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false }),
+    supabase
+      .from('support_requests')
+      .select('category, subject, message, status, created_at, updated_at, resolved_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false }),
   ])
 
-  const errors = [profile.error, orders.error, entitlements.error, progress.error, reviews.error].filter(
-    Boolean
-  )
+  const errors = [
+    profile.error,
+    orders.error,
+    entitlements.error,
+    progress.error,
+    reviews.error,
+    supportRequests.error,
+  ].filter(Boolean)
 
   if (errors.length > 0) {
     console.error('Falha ao gerar exportação de dados:', errors)
@@ -92,6 +102,7 @@ export async function GET() {
     entitlements: entitlements.data ?? [],
     lesson_progress: progress.data ?? [],
     reviews: reviews.data ?? [],
+    support_requests: supportRequests.data ?? [],
   }
 
   const filename = `futuro-servidor-dados-${new Date().toISOString().slice(0, 10)}.json`

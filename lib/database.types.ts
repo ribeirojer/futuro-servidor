@@ -728,6 +728,50 @@ export type Database = {
         }
         Relationships: []
       }
+      support_requests: {
+        Row: {
+          category: Database["public"]["Enums"]["support_request_category"]
+          created_at: string
+          id: string
+          message: string
+          resolved_at: string | null
+          status: Database["public"]["Enums"]["support_request_status"]
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["support_request_category"]
+          created_at?: string
+          id?: string
+          message: string
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["support_request_status"]
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["support_request_category"]
+          created_at?: string
+          id?: string
+          message?: string
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["support_request_status"]
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       webhook_events: {
         Row: {
           error: string | null
@@ -796,6 +840,8 @@ export type Database = {
         | "chargeback"
         | "cancelled"
       payment_method: "pix" | "credit_card" | "boleto"
+      support_request_category: "access" | "payment" | "content" | "privacy" | "other"
+      support_request_status: "open" | "in_progress" | "resolved" | "closed"
       user_role: "student" | "admin"
     }
     CompositeTypes: {
@@ -939,6 +985,8 @@ export const Constants = {
         "cancelled",
       ],
       payment_method: ["pix", "credit_card", "boleto"],
+      support_request_category: ["access", "payment", "content", "privacy", "other"],
+      support_request_status: ["open", "in_progress", "resolved", "closed"],
       user_role: ["student", "admin"],
     },
   },

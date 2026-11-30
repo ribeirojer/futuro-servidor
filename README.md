@@ -33,16 +33,18 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Página `/como-produzimos` com o pipeline editorial de curadoria, IA, revisão técnica, voz, slides e publicação.
 - Página `/depoimentos` com avaliações reais moderadas e estado vazio para estimular novos alunos a começar e enviar a própria história.
 - Autoatendimento em `/app/seguranca`: troca de senha, encerramento das outras sessões, exportação JSON dos dados e solicitação de exclusão com retenção legal.
+- Biblioteca central em `/app/materiais`, com PDFs e arquivos das aulas dos pacotes ativos e links de download assinados.
+- Suporte em `/app/suporte`: abertura de solicitações, histórico e acompanhamento de status, com fila operacional em `/admin/suporte`.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com oito migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com onze migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
 - Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
 - Checkout real com Pix e cartão via Mercado Pago Orders API, cupom e acompanhamento do pedido.
 - Webhook idempotente com HMAC, cron de reconciliação e entitlement automático de 12 meses.
-- Área do aluno com meus pacotes, histórico de pedidos, curso, aulas, player Cloudflare Stream, progresso e retomada.
-- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF, catálogo comercial em `/admin/produtos`, operação de alunos, pedidos e cupons e relatórios em `/admin/relatorios`.
+- Área do aluno com meus pacotes, biblioteca de materiais, histórico de pedidos, suporte, curso, aulas, player Cloudflare Stream, progresso e retomada.
+- Admin de conteúdo em `/admin` com CRUD de cursos, módulos e aulas, upload de vídeo/thumbnail/legenda/PDF, catálogo comercial em `/admin/produtos`, operação de alunos, pedidos, cupons e suporte e relatórios em `/admin/relatorios`.
 - Testes E2E de login, catálogo, checkout, pedido pendente, curso, aula/progresso, assinatura de webhook, cron, admin e pagamento de sandbox (cartão aprovado e Pix gerado).
 - Projeto Vercel **trilha** (nome interno) conectado ao GitHub, com deploy de produção em [trilha-bice.vercel.app](https://trilha-bice.vercel.app) e funções em `gru1`.
 - CI configurada em `.github/workflows/ci.yml` e rodando no GitHub Actions.
@@ -170,6 +172,8 @@ Enquanto as credenciais não estiverem configuradas, a página de checkout conti
 
 - `/app/pedidos` reúne o histórico de compras, status de pagamento, valores e atalhos para retomar um checkout ou refazer um pedido.
 - `/app/seguranca` permite trocar a senha, encerrar outras sessões, baixar os dados da conta e solicitar exclusão com análise de retenção legal.
+- `/app/materiais` reúne PDFs e arquivos de todas as aulas dos pacotes ativos, com links assinados de 1 hora.
+- `/app/suporte` permite abrir solicitações, acompanhar status e consultar o histórico; a equipe responde pelo e-mail da conta.
 - `/app/meus-pacotes` lista os pacotes ativos, validade e disciplinas.
 - `/app/curso/[courseId]` mostra módulos, aulas, progresso e o botão de continuar.
 - `/app/curso/[courseId]/aula/[lessonId]` entrega o player, materiais, navegação e conclusão.
@@ -201,6 +205,7 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
 - `/admin/pedidos` é uma visão operacional somente leitura: busca, filtros por status, itens, pagamentos, IDs do Mercado Pago, falhas e estornos. Reembolsos continuam sendo feitos no painel do Mercado Pago.
 - `/admin/cupons` permite criar, editar, ativar e desativar cupons percentuais, com validade, valor mínimo e limite de usos. O checkout valida tudo no servidor.
 - `/admin/relatorios` reúne receita confirmada, conversão de pedidos, ticket médio, alunos ativos, aulas concluídas, avaliações e ranking de preparatórios por valor vendido.
+- `/admin/suporte` lista as solicitações dos alunos, aplica filtros e atualiza o status acompanhado em `/app/suporte`.
 - O painel permite criar e editar cursos, módulos e aulas, publicar/despublicar, reordenar, enviar vídeo (Direct Creator Upload), thumbnail, legenda e PDFs.
 - Cursos herdam o acesso do produto: o aluno vê todas as aulas publicadas do curso ao comprar o preparatório.
 - Aulas em rascunho não aparecem na área do aluno e a URL direta retorna 404.
@@ -243,8 +248,8 @@ app/
   (public)/          Homepage, catálogo, concursos, blog, como produzimos, depoimentos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
-  (app)/app/         Dashboard, meus pacotes, pedidos, segurança, curso, aula e perfil
-  admin/             Painel de conteúdo, catálogo, alunos, pedidos, cupons e relatórios
+  (app)/app/         Dashboard, meus pacotes, materiais, pedidos, suporte, segurança, curso, aula e perfil
+  admin/             Painel de conteúdo, catálogo, alunos, pedidos, cupons, relatórios e suporte
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido
@@ -327,6 +332,9 @@ Migrações aplicadas:
 6. `20261129140000_product_metrics.sql` — métricas de vitrine (`video_hours`, `pdf_count`, `mock_count`, `display_order`).
 7. `20261129150000_coupon_functions.sql` — consumo e liberação atômica de cupons.
 8. `20261129160000_free_lesson_access.sql` — aulas gratuitas contam como acesso para progresso e materiais.
+9. `20261129180000_product_reviews.sql` — avaliações reais com moderação.
+10. `20261129181000_optimize_review_policies.sql` — políticas de leitura e moderação de avaliações.
+11. `20261129210000_support_requests.sql` — solicitações de suporte com status, RLS e fila administrativa.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 

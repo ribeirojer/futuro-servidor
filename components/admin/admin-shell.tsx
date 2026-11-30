@@ -10,6 +10,7 @@ import {
   ExternalLink,
   GraduationCap,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   Package,
   ReceiptText,
@@ -29,6 +30,7 @@ type AdminSection =
   | 'pedidos'
   | 'cupons'
   | 'relatorios'
+  | 'suporte'
   | 'avaliacoes'
 
 const navItems: Array<{
@@ -49,6 +51,7 @@ const navItems: Array<{
     href: '/admin/relatorios',
     icon: ChartNoAxesCombined,
   },
+  { id: 'suporte', label: 'Suporte', href: '/admin/suporte', icon: LifeBuoy },
   { id: 'avaliacoes', label: 'Avaliações', href: '/admin/avaliacoes', icon: Star },
 ]
 
@@ -74,9 +77,11 @@ export function AdminShell({
             ? 'cupons'
             : pathname.startsWith('/admin/relatorios')
               ? 'relatorios'
-              : pathname.startsWith('/admin/avaliacoes')
-                ? 'avaliacoes'
-                : 'visao'
+              : pathname.startsWith('/admin/suporte')
+                ? 'suporte'
+                : pathname.startsWith('/admin/avaliacoes')
+                  ? 'avaliacoes'
+                  : 'visao'
   const section =
     active === 'cursos'
       ? 'Cursos e aulas'
@@ -90,9 +95,11 @@ export function AdminShell({
               ? 'Cupons'
               : active === 'relatorios'
                 ? 'Relatórios'
-                : active === 'avaliacoes'
-                  ? 'Avaliações'
-                  : 'Visão geral'
+                : active === 'suporte'
+                  ? 'Suporte'
+                  : active === 'avaliacoes'
+                    ? 'Avaliações'
+                    : 'Visão geral'
 
   const initials =
     user.name
