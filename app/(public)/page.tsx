@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
+  BookOpen,
   CalendarCheck,
   Check,
   Clock3,
@@ -25,7 +26,7 @@ import styles from './home.module.css'
 export const metadata: Metadata = {
   title: 'Sua cadeira está esperando',
   description:
-    'Preparatórios completos para concursos públicos, do edital à posse. Aulas em vídeo, materiais objetivos e um plano que cabe na sua rotina.',
+    'Preparatórios para concursos públicos organizados pelo edital, com aulas em vídeo, materiais e uma trilha para acompanhar sua evolução até a prova.',
   alternates: { canonical: '/' },
 }
 
@@ -33,31 +34,49 @@ const nav = [
   { label: 'Preparatórios', href: '/catalogo' },
   { label: 'Concursos', href: '/concursos' },
   { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'A cadeira', href: '#a-cadeira' },
   { label: 'Sobre', href: '/sobre' },
   { label: 'Dúvidas', href: '#faq' },
 ]
 
+const heroMethod = [
+  'Edital organizado',
+  'Plano de estudos',
+  'Aulas e revisão',
+  'Progresso',
+]
+
 const steps = [
   {
+    label: 'Direção',
     title: 'Escolha seu concurso',
-    text: 'Comece pelo cargo que faz sentido para a sua vida. O preparatório já vem com o edital organizado.',
+    text: 'Comece pelo cargo que você quer. O preparatório já nasce do edital e da banca.',
   },
   {
+    label: 'Planejamento',
     title: 'Receba o plano',
-    text: 'Aulas e revisões na ordem certa, com uma trilha que cabe na sua rotina.',
+    text: 'Disciplinas, aulas e materiais na ordem certa, para não perder tempo decidindo o que estudar.',
   },
   {
+    label: 'Preparação',
     title: 'Estude com método',
-    text: 'Assista, leia, revise e acompanhe o progresso. O player retoma de onde você parou.',
+    text: 'Avance pelas aulas, retome de onde parou e acompanhe o progresso.',
   },
   {
+    label: 'Objetivo',
     title: 'Chegue à posse',
-    text: 'Você chega na prova com direção — e começa a carreira com propósito.',
+    text: 'Você chega na prova sabendo o que estudou, o que revisou e onde precisa melhorar.',
   },
 ]
 
 const faqs = [
+  {
+    q: 'Como o preparatório é organizado?',
+    a: 'O conteúdo parte do edital do concurso: disciplinas, aulas e materiais são organizados em uma sequência para você saber o que estudar e qual é o próximo passo.',
+  },
+  {
+    q: 'O que está incluído na compra?',
+    a: 'Aulas em vídeo, materiais de apoio e atualizações previstas na descrição do preparatório, pelo período de acesso informado. Conteúdos em produção são liberados conforme o cronograma do curso.',
+  },
   {
     q: 'Por quanto tempo tenho acesso?',
     a: 'Por 12 meses a partir da confirmação do pagamento. Durante esse período, você pode assistir às aulas quantas vezes quiser.',
@@ -72,7 +91,7 @@ const faqs = [
   },
   {
     q: 'O conteúdo é atualizado?',
-    a: 'Sim. As atualizações pós-edital estão incluídas no acesso, para você não estudar com material defasado.',
+    a: 'As atualizações previstas no preparatório estão incluídas no acesso. O que já está disponível e o que está em produção aparece descrito no curso antes da compra.',
   },
   {
     q: 'Preciso ter experiência com concursos?',
@@ -151,6 +170,16 @@ export default async function HomePage() {
   const featuredExam = exams[0] ?? demoExams[0]!
   const compactExams = (exams.length ? exams : demoExams).slice(1, 3)
   const hasCompactPair = compactExams.length === 2
+  const accessMonths = Math.max(1, Math.round(featuredExam.accessDays / 30))
+  const previewModules = (
+    featuredExam.subjects.length
+      ? featuredExam.subjects
+      : ['Conteúdo organizado por disciplina', 'Aulas em vídeo', 'Materiais de apoio', 'Revisão']
+  ).slice(0, 4)
+  const nextModule = previewModules[1] ?? previewModules[0]
+  const hasPendingContent = featuredExam.includes.some((item) =>
+    /produção|lotes|previsto|cronograma/i.test(item)
+  )
 
   return (
     <>
@@ -229,15 +258,31 @@ export default async function HomePage() {
                   está esperando<span className={styles.titleDot}>.</span>
                 </h1>
                 <p className={styles.heroLead}>
-                  Preparatórios completos para concursos públicos, do edital à posse. Aulas em
-                  vídeo, materiais objetivos e um plano que cabe na sua rotina.
+                  Você não precisa descobrir sozinho o que estudar. Um preparatório organizado
+                  pelo edital, com aulas, materiais e uma trilha para acompanhar sua evolução até a
+                  prova.
                 </p>
+                <ol className={styles.heroMethod} aria-label="O caminho da preparação">
+                  {heroMethod.map((item, index) => (
+                    <li key={item} className={styles.heroMethodItem}>
+                      <span className={styles.heroMethodDot} aria-hidden="true" />
+                      {item}
+                      {index < heroMethod.length - 1 ? (
+                        <ArrowRight
+                          size={12}
+                          className={styles.heroMethodArrow}
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
                 <div className={styles.heroActions}>
                   <Link href="/catalogo" className={styles.primaryButton}>
                     Ver preparatórios <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <Link href="#como-funciona" className={styles.secondaryButton}>
-                    Como funciona
+                    Conhecer o método
                   </Link>
                 </div>
                 <div className={styles.heroNote}>
@@ -311,10 +356,15 @@ export default async function HomePage() {
                     <p className={styles.courseCategory}>{featuredExam.category} · Preparatório completo</p>
                     <h3 className={styles.courseTitle}>{featuredExam.title}</h3>
                     <p className={styles.courseRole}>{featuredExam.role}</p>
-                    <div className={styles.courseSalary}>
-                      <span>Remuneração</span>
-                      <strong>{featuredExam.salary}</strong>
-                    </div>
+                    <p className={styles.coursePitch}>
+                      Uma trilha organizada por disciplinas, do edital à revisão.
+                    </p>
+                    {featuredExam.salary !== 'A definir' ? (
+                      <div className={styles.courseSalary}>
+                        <span>Remuneração</span>
+                        <strong>{featuredExam.salary}</strong>
+                      </div>
+                    ) : null}
                     <div className={styles.courseMetrics}>
                       <span>
                         <Video size={13} aria-hidden="true" /> {featuredExam.hours}h de vídeo
@@ -324,14 +374,28 @@ export default async function HomePage() {
                           <FileText size={13} aria-hidden="true" /> {featuredExam.pdfs} PDFs
                         </span>
                       ) : null}
+                      <span>
+                        <CalendarCheck size={13} aria-hidden="true" /> {accessMonths} meses de
+                        acesso
+                      </span>
                     </div>
-                    <ul className={styles.courseIncludes}>
-                      {featuredExam.includes.map((item) => (
-                        <li key={item}>
-                          <Check size={13} aria-hidden="true" /> {item}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className={styles.courseIncludesBlock}>
+                      <span className={styles.courseIncludesLabel}>Incluído no preparatório</span>
+                      <ul className={styles.courseIncludes}>
+                        {featuredExam.includes.map((item) => (
+                          <li key={item}>
+                            <Check size={13} aria-hidden="true" /> {item}
+                          </li>
+                        ))}
+                      </ul>
+                      {hasPendingContent ? (
+                        <p className={styles.courseAvailability}>
+                          <Clock3 size={12} aria-hidden="true" />
+                          Conteúdos em produção são liberados conforme o cronograma do
+                          preparatório.
+                        </p>
+                      ) : null}
+                    </div>
                   </div>
                   <div className={styles.courseFooter}>
                     <div className={styles.coursePrice}>
@@ -339,7 +403,10 @@ export default async function HomePage() {
                       <strong>{featuredExam.price}</strong>
                       <small>ou {featuredExam.installment}</small>
                     </div>
-                    <Link href="/catalogo" className={styles.courseButton}>
+                    <Link
+                      href={`/concursos/${featuredExam.slug}`}
+                      className={styles.courseButton}
+                    >
                       Ver preparatório <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
@@ -356,9 +423,11 @@ export default async function HomePage() {
                       <h3 className={styles.courseTitle}>{exam.title}</h3>
                       <p className={styles.courseRole}>{exam.role}</p>
                     </div>
-                    <div className={styles.courseSalary}>
-                      <strong>{exam.salary}</strong>
-                    </div>
+                    {exam.salary !== 'A definir' ? (
+                      <div className={styles.courseSalary}>
+                        <strong>{exam.salary}</strong>
+                      </div>
+                    ) : null}
                     <div className={styles.courseMetrics}>
                       <span>
                         <Video size={12} aria-hidden="true" /> {exam.hours}h
@@ -371,7 +440,7 @@ export default async function HomePage() {
                         <strong>{exam.price}</strong>
                         <small>ou {exam.installment}</small>
                       </div>
-                      <Link href="/catalogo" className={styles.courseButton}>
+                      <Link href={`/concursos/${exam.slug}`} className={styles.courseButton}>
                         Ver pacote <ArrowRight size={13} aria-hidden="true" />
                       </Link>
                     </div>
@@ -383,6 +452,140 @@ export default async function HomePage() {
                 <Link href="/catalogo">
                   Ver todos os preparatórios <ArrowRight size={14} aria-hidden="true" />
                 </Link>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="por-dentro"
+            className={`${styles.section} ${styles.sectionWhite}`}
+            aria-labelledby="por-dentro-title"
+          >
+            <div className={styles.sectionInner}>
+              <div className={styles.sectionHeader}>
+                <span className={styles.kicker}>Por dentro</span>
+                <h2 id="por-dentro-title" className={styles.sectionTitle}>
+                  Você sempre sabe o que estudar a seguir.
+                </h2>
+                <p className={styles.sectionLead}>
+                  O edital deixa de ser uma lista interminável. Ele vira uma trilha com aulas,
+                  progresso e um próximo passo claro.
+                </p>
+              </div>
+
+              <div className={styles.demoLayout}>
+                <div>
+                  <div
+                    className={styles.demoWindow}
+                    role="img"
+                    aria-label={`Prévia ilustrativa da plataforma com progresso de 32%, próxima aula de ${nextModule} e uma trilha de módulos do preparatório ${featuredExam.title}.`}
+                  >
+                    <div className={styles.demoChrome}>
+                      <span className={styles.demoDots} aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className={styles.demoChromeTitle}>
+                        Futuro Servidor · Minha área
+                      </span>
+                      <span className={styles.demoChromeTag}>Prévia</span>
+                    </div>
+                    <div className={styles.demoBody}>
+                      <div className={styles.demoTop}>
+                        <div>
+                          <span className={styles.demoEyebrow}>Seu preparatório</span>
+                          <strong className={styles.demoCourse}>{featuredExam.title}</strong>
+                          <span className={styles.demoRole}>{featuredExam.role}</span>
+                        </div>
+                        <div className={styles.demoProgress}>
+                          <div className={styles.demoProgressTop}>
+                            <span>Progresso geral</span>
+                            <strong>32%</strong>
+                          </div>
+                          <div className={styles.demoTrack} aria-hidden="true">
+                            <span />
+                          </div>
+                          <small>Exemplo de progresso</small>
+                        </div>
+                      </div>
+
+                      <div className={styles.demoNext}>
+                        <span className={styles.demoNextIcon} aria-hidden="true">
+                          <PlayCircle size={15} />
+                        </span>
+                        <div className={styles.demoNextBody}>
+                          <span>Próxima aula</span>
+                          <strong>{nextModule}</strong>
+                          <small>Retome de onde parou</small>
+                        </div>
+                        <span className={styles.demoNextAction}>Continuar</span>
+                      </div>
+
+                      <ul className={styles.demoModules}>
+                        {previewModules.map((subject, index) => {
+                          const state =
+                            index === 0 && previewModules.length > 1
+                              ? 'done'
+                              : index <= 1
+                                ? 'current'
+                                : 'next'
+
+                          return (
+                            <li
+                              key={`${subject}-${index}`}
+                              className={styles.demoModule}
+                              data-state={state}
+                            >
+                              <span className={styles.demoModuleIndex} aria-hidden="true">
+                                {state === 'done' ? <Check size={11} /> : `0${index + 1}`}
+                              </span>
+                              <span className={styles.demoModuleName}>{subject}</span>
+                              <span className={styles.demoModuleState}>
+                                {state === 'done'
+                                  ? 'Concluído'
+                                  : state === 'current'
+                                    ? 'Em andamento'
+                                    : 'A seguir'}
+                              </span>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                  <p className={styles.demoDisclaimer}>
+                    <Clock3 size={12} aria-hidden="true" /> Prévia ilustrativa. Na plataforma, o
+                    progresso é o seu.
+                  </p>
+                </div>
+
+                <div className={styles.demoCopy}>
+                  <h3 className={styles.demoCopyTitle}>Uma trilha, não uma pilha de aulas.</h3>
+                  <p className={styles.demoCopyText}>
+                    O preparatório organiza disciplinas, aulas e materiais na ordem do edital.
+                    Você abre a plataforma e vê onde está e qual é o próximo passo.
+                  </p>
+                  <ul className={styles.demoPoints}>
+                    <li>
+                      <Check size={14} aria-hidden="true" /> Disciplinas e aulas na ordem do
+                      edital.
+                    </li>
+                    <li>
+                      <Check size={14} aria-hidden="true" /> Progresso por aula, com retomada de
+                      onde parou.
+                    </li>
+                    <li>
+                      <Check size={14} aria-hidden="true" /> Próxima atividade sempre visível.
+                    </li>
+                  </ul>
+                  <Link
+                    href={`/concursos/${featuredExam.slug}`}
+                    className={`${styles.textLink} ${styles.demoCopyLink}`}
+                  >
+                    Ver o preparatório <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           </section>
@@ -410,10 +613,115 @@ export default async function HomePage() {
                     ) : (
                       <div className={styles.stepNumber}>0{index + 1}</div>
                     )}
+                    <span className={styles.stepLabel}>{step.label}</span>
                     <h3 className={styles.stepTitle}>{step.title}</h3>
                     <p className={styles.stepText}>{step.text}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="confianca"
+            className={`${styles.section} ${styles.sectionWhite}`}
+            aria-labelledby="confianca-title"
+          >
+            <div className={styles.sectionInner}>
+              <div className={styles.sectionHeader}>
+                <span className={styles.kicker}>Por que o Futuro Servidor</span>
+                <h2 id="confianca-title" className={styles.sectionTitle}>
+                  Preparação séria se prova com o que está à vista.
+                </h2>
+                <p className={styles.sectionLead}>
+                  Sem prometer aprovação. Mostramos o conteúdo, o método e as condições antes de
+                  você comprar.
+                </p>
+              </div>
+
+              <div className={styles.trustGrid}>
+                <article className={styles.trustCard}>
+                  <span className={styles.trustIcon} aria-hidden="true">
+                    <BookOpen size={18} />
+                  </span>
+                  <h3>Organizado pelo edital</h3>
+                  <p>
+                    A trilha parte do conteúdo cobrado pela banca, não de uma pasta de aulas
+                    soltas.
+                  </p>
+                  <Link href="/catalogo" className={styles.textLink}>
+                    Ver preparatórios <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </article>
+                <article className={styles.trustCard}>
+                  <span className={styles.trustIcon} aria-hidden="true">
+                    <PlayCircle size={18} />
+                  </span>
+                  <h3>Conteúdo à vista</h3>
+                  <p>
+                    A estrutura do curso, os materiais previstos e uma prévia da plataforma
+                    aparecem antes da compra.
+                  </p>
+                  <Link href="#por-dentro" className={styles.textLink}>
+                    Por dentro da plataforma <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </article>
+                <article className={styles.trustCard}>
+                  <span className={styles.trustIcon} aria-hidden="true">
+                    <RefreshCw size={18} />
+                  </span>
+                  <h3>Atualizações transparentes</h3>
+                  <p>
+                    O que está disponível e o que está em produção aparece descrito no
+                    preparatório antes da compra.
+                  </p>
+                  <Link href="/como-produzimos" className={styles.textLink}>
+                    Como produzimos <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </article>
+                <article className={styles.trustCard}>
+                  <span className={styles.trustIcon} aria-hidden="true">
+                    <ShieldCheck size={18} />
+                  </span>
+                  <h3>Compra segura</h3>
+                  <p>
+                    7 dias de garantia, acesso por 12 meses e pagamento transparente via Pix ou
+                    cartão.
+                  </p>
+                  <Link href="#faq" className={styles.textLink}>
+                    Ver dúvidas <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </article>
+              </div>
+
+              <div className={styles.founderNote}>
+                <Image
+                  src="/brand/eduardo-ribeiro.webp"
+                  alt="Eduardo Ribeiro, fundador do Futuro Servidor"
+                  width={160}
+                  height={160}
+                  className={styles.founderAvatar}
+                />
+                <div>
+                  <span className={styles.kicker}>Quem está por trás</span>
+                  <blockquote className={styles.founderQuote}>
+                    “Criei o Futuro Servidor porque a preparação para concursos ainda é tratada
+                    como um mercado de promessas. Quero um lugar em que o aluno saiba o que
+                    estudar, por que estudar e como medir o próprio avanço.”
+                  </blockquote>
+                  <div className={styles.founderCite}>
+                    <strong>Eduardo Ribeiro</strong>
+                    <span>Fundador e desenvolvedor</span>
+                  </div>
+                  <div className={styles.founderLinks}>
+                    <Link href="/sobre" className={styles.textLink}>
+                      Conhecer o projeto <ArrowRight size={13} aria-hidden="true" />
+                    </Link>
+                    <Link href="/como-produzimos" className={styles.textLink}>
+                      Como produzimos <ArrowRight size={13} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
