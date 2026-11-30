@@ -538,6 +538,7 @@ export default async function HomePage() {
               <div className={styles.footerColumn}>
                 <strong>Institucional</strong>
                 <Link href="/sobre">Sobre</Link>
+                <Link href="/depoimentos">Depoimentos</Link>
                 <Link href="/como-produzimos">Como produzimos</Link>
                 <Link href="/ajuda">Ajuda</Link>
                 <Link href="/contato">Contato</Link>

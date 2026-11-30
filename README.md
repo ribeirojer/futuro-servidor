@@ -31,6 +31,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Hub indexável em `/concursos`, agrupado por situação, com JSON-LD `CollectionPage` e `BreadcrumbList` e links canônicos para cada concurso.
 - Blog editorial em `/blog`, com artigos sobre concursos, método e bastidores, JSON-LD `Blog`/`BlogPosting` e páginas individuais indexáveis.
 - Página `/como-produzimos` com o pipeline editorial de curadoria, IA, revisão técnica, voz, slides e publicação.
+- Página `/depoimentos` com avaliações reais moderadas e estado vazio para estimular novos alunos a começar e enviar a própria história.
 - Autoatendimento em `/app/seguranca`: troca de senha, encerramento das outras sessões, exportação JSON dos dados e solicitação de exclusão com retenção legal.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
@@ -239,7 +240,7 @@ E2E_BASE_URL=https://trilha-bice.vercel.app RUN_MP_E2E=1 pnpm exec playwright te
 
 ```
 app/
-  (public)/          Homepage, catálogo, concursos, blog, como produzimos, sobre, contato, checkout, pedido e páginas legais
+  (public)/          Homepage, catálogo, concursos, blog, como produzimos, depoimentos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, pedidos, segurança, curso, aula e perfil
