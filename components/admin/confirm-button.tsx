@@ -7,12 +7,14 @@ import { ConfirmDialog } from '@/components/patterns/confirm-dialog'
 export function ConfirmButton({
   title = 'Confirmar esta ação?',
   message,
+  tone = 'danger',
   children,
   onClick,
   ...props
 }: {
   title?: string
   message: string
+  tone?: 'default' | 'danger'
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -38,7 +40,7 @@ export function ConfirmButton({
         description={message}
         confirmLabel="Confirmar"
         cancelLabel="Cancelar"
-        tone="danger"
+        tone={tone}
         onConfirm={() => buttonRef.current?.form?.requestSubmit()}
       />
     </>

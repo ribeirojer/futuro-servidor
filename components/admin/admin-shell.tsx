@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import {
   BookOpen,
@@ -14,8 +15,11 @@ import {
   LogOut,
   Package,
   ReceiptText,
+  ScrollText,
+  Settings,
   Star,
   TicketPercent,
+  UserCog,
   Users,
 } from 'lucide-react'
 import { signOut } from '@/lib/auth/actions'
@@ -27,11 +31,14 @@ type AdminSection =
   | 'cursos'
   | 'produtos'
   | 'alunos'
+  | 'usuarios'
   | 'pedidos'
   | 'cupons'
   | 'relatorios'
   | 'suporte'
+  | 'auditoria'
   | 'avaliacoes'
+  | 'configuracoes'
 
 const navItems: Array<{
   id: AdminSection
@@ -43,6 +50,7 @@ const navItems: Array<{
   { id: 'cursos', label: 'Cursos e aulas', href: '/admin/cursos', icon: BookOpen },
   { id: 'produtos', label: 'Produtos', href: '/admin/produtos', icon: Package },
   { id: 'alunos', label: 'Alunos', href: '/admin/alunos', icon: Users },
+  { id: 'usuarios', label: 'Usuários', href: '/admin/usuarios', icon: UserCog },
   { id: 'pedidos', label: 'Pedidos', href: '/admin/pedidos', icon: ReceiptText },
   { id: 'cupons', label: 'Cupons', href: '/admin/cupons', icon: TicketPercent },
   {
@@ -52,7 +60,14 @@ const navItems: Array<{
     icon: ChartNoAxesCombined,
   },
   { id: 'suporte', label: 'Suporte', href: '/admin/suporte', icon: LifeBuoy },
+  { id: 'auditoria', label: 'Auditoria', href: '/admin/auditoria', icon: ScrollText },
   { id: 'avaliacoes', label: 'Avaliações', href: '/admin/avaliacoes', icon: Star },
+  {
+    id: 'configuracoes',
+    label: 'Configurações',
+    href: '/admin/configuracoes',
+    icon: Settings,
+  },
 ]
 
 export function AdminShell({
@@ -65,23 +80,37 @@ export function AdminShell({
   children: ReactNode
 }) {
   const pathname = usePathname()
+  const mobileNavRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const nav = mobileNavRef.current
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    current?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [pathname])
+
   const active: AdminSection = pathname.startsWith('/admin/cursos')
     ? 'cursos'
     : pathname.startsWith('/admin/produtos')
       ? 'produtos'
       : pathname.startsWith('/admin/alunos')
         ? 'alunos'
-        : pathname.startsWith('/admin/pedidos')
-          ? 'pedidos'
-          : pathname.startsWith('/admin/cupons')
-            ? 'cupons'
-            : pathname.startsWith('/admin/relatorios')
-              ? 'relatorios'
-              : pathname.startsWith('/admin/suporte')
-                ? 'suporte'
-                : pathname.startsWith('/admin/avaliacoes')
-                  ? 'avaliacoes'
-                  : 'visao'
+        : pathname.startsWith('/admin/usuarios')
+          ? 'usuarios'
+          : pathname.startsWith('/admin/pedidos')
+            ? 'pedidos'
+            : pathname.startsWith('/admin/cupons')
+              ? 'cupons'
+              : pathname.startsWith('/admin/relatorios')
+                ? 'relatorios'
+                : pathname.startsWith('/admin/suporte')
+                  ? 'suporte'
+                  : pathname.startsWith('/admin/auditoria')
+                    ? 'auditoria'
+                    : pathname.startsWith('/admin/avaliacoes')
+                      ? 'avaliacoes'
+                      : pathname.startsWith('/admin/configuracoes')
+                        ? 'configuracoes'
+                        : 'visao'
   const section =
     active === 'cursos'
       ? 'Cursos e aulas'
@@ -89,17 +118,23 @@ export function AdminShell({
         ? 'Produtos'
         : active === 'alunos'
           ? 'Alunos'
-          : active === 'pedidos'
-            ? 'Pedidos'
-            : active === 'cupons'
-              ? 'Cupons'
-              : active === 'relatorios'
-                ? 'Relatórios'
-                : active === 'suporte'
-                  ? 'Suporte'
-                  : active === 'avaliacoes'
-                    ? 'Avaliações'
-                    : 'Visão geral'
+          : active === 'usuarios'
+            ? 'Usuários'
+            : active === 'pedidos'
+              ? 'Pedidos'
+              : active === 'cupons'
+                ? 'Cupons'
+                : active === 'relatorios'
+                  ? 'Relatórios'
+                  : active === 'suporte'
+                    ? 'Suporte'
+                    : active === 'auditoria'
+                      ? 'Auditoria'
+                      : active === 'avaliacoes'
+                        ? 'Avaliações'
+                        : active === 'configuracoes'
+                          ? 'Configurações'
+                          : 'Visão geral'
 
   const initials =
     user.name
@@ -131,6 +166,7 @@ export function AdminShell({
               <Link
                 key={item.id}
                 href={item.href}
+                aria-current={active === item.id ? 'page' : undefined}
                 className={`${styles.navItem} ${active === item.id ? styles.navItemActive : ''}`}
               >
                 <Icon size={17} aria-hidden="true" />
@@ -178,13 +214,18 @@ export function AdminShell({
           <span className={styles.badge}>PAINEL INTERNO</span>
         </header>
 
-        <nav className={styles.mobileNav} aria-label="Painel administrativo no celular">
+        <nav
+          ref={mobileNavRef}
+          className={styles.mobileNav}
+          aria-label="Painel administrativo no celular"
+        >
           {navItems.map(item => {
             const Icon = item.icon
             return (
               <Link
                 key={item.id}
                 href={item.href}
+                aria-current={active === item.id ? 'page' : undefined}
                 className={`${styles.navItem} ${active === item.id ? styles.navItemActive : ''}`}
               >
                 <Icon size={15} aria-hidden="true" />

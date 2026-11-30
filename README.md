@@ -38,7 +38,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Central de notificações em `/app/notificacoes`: pedidos, acesso, edital, suporte e avaliações, com estado de leitura persistido.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com doze migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com dezesseis migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
 - Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
@@ -208,6 +208,9 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
 - `/admin/cupons` permite criar, editar, ativar e desativar cupons percentuais, com validade, valor mínimo e limite de usos. O checkout valida tudo no servidor.
 - `/admin/relatorios` reúne receita confirmada, conversão de pedidos, ticket médio, alunos ativos, aulas concluídas, avaliações e ranking de preparatórios por valor vendido.
 - `/admin/suporte` lista as solicitações dos alunos, aplica filtros e atualiza o status acompanhado em `/app/suporte`.
+- `/admin/usuarios` promove e revoga administradores com confirmação. O admin não altera o próprio papel e a troca passa por função no banco.
+- `/admin/auditoria` mostra as alterações administrativas registradas por triggers: autor, entidade, alvo, data e metadados.
+- `/admin/configuracoes` diagnostica presença das variáveis de ambiente e leva aos painéis de Supabase, Resend, Mercado Pago, Cloudflare e Vercel. Segredos não são exibidos.
 - O painel permite criar e editar cursos, módulos e aulas, publicar/despublicar, reordenar, enviar vídeo (Direct Creator Upload), thumbnail, legenda e PDFs.
 - Cursos herdam o acesso do produto: o aluno vê todas as aulas publicadas do curso ao comprar o preparatório.
 - Aulas em rascunho não aparecem na área do aluno e a URL direta retorna 404.
@@ -221,6 +224,8 @@ O seed cria 64 aulas de demonstração sem vídeo. O admin de conteúdo já perm
    ```
    O comando confirma o e-mail e promove a conta a administrador. Isso permite entrar mesmo se o e-mail de confirmação não chegar.
 3. Entre em `/admin`. O link “Painel administrativo” também aparece no seu perfil.
+
+Depois do primeiro admin, outras contas podem ser promovidas ou rebaixadas em `/admin/usuarios`, com confirmação e registro em `/admin/auditoria`.
 
 O upload de vídeo e legenda usa `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_STREAM_API_TOKEN`. Sem essas variáveis, o restante do admin funciona e o envio fica desabilitado com instrução na tela. Thumbnails vão para o bucket público `thumbnails`; PDFs vão para o bucket privado `materials`, com URL assinada de 1 hora.
 
@@ -251,7 +256,7 @@ app/
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, materiais, pedidos, notificações, suporte, segurança, curso, aula e perfil
-  admin/             Painel de conteúdo, catálogo, alunos, pedidos, cupons, relatórios e suporte
+  admin/             Painel de conteúdo, catálogo, alunos, usuários, pedidos, cupons, relatórios, suporte, auditoria e configurações
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
   api/orders/        Status do pedido
@@ -338,6 +343,10 @@ Migrações aplicadas:
 10. `20261129181000_optimize_review_policies.sql` — políticas de leitura e moderação de avaliações.
 11. `20261129210000_support_requests.sql` — solicitações de suporte com status, RLS e fila administrativa.
 12. `20261129220000_notification_reads.sql` — estado de leitura das notificações derivadas da conta.
+13. `20261129230000_admin_audit.sql` — trilha de auditoria administrativa com triggers e leitura restrita a admins.
+14. `20261129231000_admin_set_user_role.sql` — troca de papel via função protegida, sem expor a coluna `role` ao cliente.
+15. `20261129232000_harden_admin_role_change.sql` — serializa trocas de papel e impede remover o último admin.
+16. `20261129233000_fix_admin_role_guard.sql` — restringe a checagem de último admin a alvos que realmente são admins.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
