@@ -1,6 +1,7 @@
 # Plano de entrega — Simulados
 
 > **Status:** plano salvo em 29/11/2026 · decisões iniciais aprovadas · implementação não iniciada
+> **Pendência registrada:** nenhuma rota de simulado existe e as menções públicas foram removidas em 29/11/2026. O catálogo não anuncia mais a entrega; `mock_count` foi zerado e os itens de simulado saíram dos inclusos. A retomada depende da especificação oficial do SEE-SP e da produção das questões.
 > **Base:** schema atual, catálogo, entitlements, admin de conteúdo e design system
 > **Objetivo:** transformar o `mock_count` do catálogo em uma entrega real, sem prometer mais do que existe
 
@@ -16,7 +17,7 @@
 
 ## 1. O problema
 
-Hoje o catálogo anuncia entre 10 e 18 simulados por preparatório (`products.mock_count`) e o texto de inclusos fala em “simulados e revisão pós-edital”. Mas o produto não tem:
+Até 29/11/2026, o catálogo anunciava entre 10 e 18 simulados por preparatório (`products.mock_count`) e o texto de inclusos falava em “simulados e revisão pós-edital”. Nessa data, as menções públicas foram removidas do catálogo, da homepage, das páginas de concurso, do checkout, da FAQ, dos termos e da privacidade. O `mock_count` foi zerado e os itens de simulado saíram dos inclusos. O produto ainda não tem:
 
 - tabela de questões, alternativas ou gabaritos;
 - página de simulado na área do aluno;
@@ -24,7 +25,7 @@ Hoje o catálogo anuncia entre 10 e 18 simulados por preparatório (`products.mo
 - admin para cadastrar e publicar simulados;
 - histórico de tentativas ou desempenho.
 
-A maior parte dos produtos também não tem a quantidade de simulados anunciada. **O primeiro problema é de verdade comercial, não de código.** A entrega precisa alinhar o que é prometido com o que está publicado.
+A quantidade anunciada não correspondia a nenhuma entrega disponível. **O primeiro problema era de verdade comercial, não de código.** A retomada precisa manter alinhado o que é prometido com o que está publicado.
 
 ### Modelos possíveis
 

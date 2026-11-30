@@ -317,7 +317,7 @@ function ProductFields({ product }: { product?: ProductRow }) {
       </label>
 
       <label className={adminStyles.field}>
-        <span className={adminStyles.label}>Quantidade de simulados</span>
+        <span className={adminStyles.label}>Simulados publicados (interno)</span>
         <input
           name="mock_count"
           className={adminStyles.input}
@@ -326,6 +326,9 @@ function ProductFields({ product }: { product?: ProductRow }) {
           step={1}
           defaultValue={product?.mock_count ?? 0}
         />
+        <span className={adminStyles.hint}>
+          Não aparece no site até a entrega de simulados existir.
+        </span>
       </label>
 
       <label className={adminStyles.field}>
@@ -347,7 +350,7 @@ function ProductFields({ product }: { product?: ProductRow }) {
           className={adminStyles.textarea}
           rows={4}
           defaultValue={includesFromJson(product?.includes).join('\n')}
-          placeholder={'Aulas em vídeo do edital completo\nPDFs por disciplina\nSimulados e revisão pós-edital'}
+          placeholder={'Aulas em vídeo do edital completo\nPDFs por disciplina\nAtualizações do edital'}
         />
         <span className={adminStyles.hint}>Um item por linha.</span>
       </label>
@@ -630,7 +633,6 @@ export default async function AdminProductsPage({
                 <div className={styles.metrics}>
                   <span>{product.video_hours}h de vídeo</span>
                   <span>{product.pdf_count} PDFs</span>
-                  <span>{product.mock_count} simulados</span>
                   <span>{courses.length} cursos</span>
                   <span>{modules} módulos</span>
                   <span>{lessons} aulas</span>

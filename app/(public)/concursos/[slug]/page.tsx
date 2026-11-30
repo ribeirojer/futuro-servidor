@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
   }
 
   const title = `${exam.title} — ${exam.role}`
-  const description = `Preparatório completo para ${exam.title} (${exam.role}): ${exam.hours}h de vídeo, ${exam.pdfs} PDFs e ${exam.mocks} simulados. Remuneração de ${exam.salary}.`
+  const description = `Preparatório completo para ${exam.title} (${exam.role}): ${exam.hours}h de vídeo e ${exam.pdfs} PDFs. Remuneração de ${exam.salary}.`
 
   return {
     title,
@@ -67,7 +67,7 @@ export default async function ExamPage({ params }: ExamPageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${exam.title} — ${exam.role}`,
-    description: `Preparatório completo para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo, ${exam.pdfs} PDFs e ${exam.mocks} simulados.`,
+    description: `Preparatório completo para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo e ${exam.pdfs} PDFs.`,
     image: [`${baseUrl}/brand/og.png`],
     url: `${baseUrl}/concursos/${exam.slug}`,
     brand: { '@type': 'Brand', name: brand.name },

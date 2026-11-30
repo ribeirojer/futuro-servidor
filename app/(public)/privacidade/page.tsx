@@ -34,7 +34,7 @@ export default async function PrivacyPage() {
               </p>
               <p>
                 Esta política se aplica ao site, à área do aluno, ao checkout, aos cursos,
-                materiais, simulados e canais de atendimento.
+                materiais e canais de atendimento.
               </p>
             </>
           ),

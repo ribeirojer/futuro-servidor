@@ -36,9 +36,10 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Biblioteca central em `/app/materiais`, com PDFs e arquivos das aulas dos pacotes ativos e links de download assinados.
 - Suporte em `/app/suporte`: abertura de solicitações, histórico e acompanhamento de status, com fila operacional em `/admin/suporte`.
 - Central de notificações em `/app/notificacoes`: pedidos, acesso, edital, suporte e avaliações, com estado de leitura persistido.
+- Simulados e certificados **não implementados**. As menções públicas a simulados foram removidas do catálogo, das páginas de concurso e do checkout; os planos ficam em [`docs/plano-simulados.md`](docs/plano-simulados.md) e [`docs/plano-certificados.md`](docs/plano-certificados.md).
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com dezesseis migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com dezessete migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
 - Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
@@ -318,6 +319,7 @@ docs/
   patterns.md        Contratos dos padrões de produto
   avaliacoes.md      Coleta, moderação e exibição de avaliações
   plano-simulados.md  Planejamento da entrega de simulados
+  plano-certificados.md  Planejamento e pendências de certificados
   ui-rules.md        Regras de UI para pessoas e agentes
   producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
   prompts/roteiro-videoaula.md  Prompt de geração de roteiro
@@ -347,6 +349,7 @@ Migrações aplicadas:
 14. `20261129231000_admin_set_user_role.sql` — troca de papel via função protegida, sem expor a coluna `role` ao cliente.
 15. `20261129232000_harden_admin_role_change.sql` — serializa trocas de papel e impede remover o último admin.
 16. `20261129233000_fix_admin_role_guard.sql` — restringe a checagem de último admin a alvos que realmente são admins.
+17. `20261129234000_remove_mock_promises.sql` — zera `mock_count` e remove itens de simulado dos produtos até a entrega existir.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 

@@ -56,7 +56,7 @@ const catalog = [
       status: 'edital_aberto',
       category: 'Tribunais',
       description:
-        'Preparatório completo para o TJ-SP, do edital à prova, com aulas, PDFs e simulados.',
+        'Preparatório completo para o TJ-SP, do edital à prova, com aulas e PDFs.',
       is_active: true,
     },
     product: {
@@ -69,13 +69,12 @@ const catalog = [
       access_days: 365,
       video_hours: 420,
       pdf_count: 186,
-      mock_count: 12,
+      mock_count: 0,
       display_order: 1,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs esquematizados por disciplina',
-        'Simulados e revisão pós-edital',
       ],
     },
     courses: [
@@ -109,13 +108,12 @@ const catalog = [
       access_days: 365,
       video_hours: 560,
       pdf_count: 242,
-      mock_count: 15,
+      mock_count: 0,
       display_order: 2,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs por disciplina',
-        'Simulados no formato Cebraspe',
       ],
     },
     courses: [
@@ -150,13 +148,12 @@ const catalog = [
       access_days: 365,
       video_hours: 380,
       pdf_count: 164,
-      mock_count: 10,
+      mock_count: 0,
       display_order: 3,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs esquematizados por disciplina',
-        'Simulados e revisão pós-edital',
       ],
     },
     courses: [
@@ -190,13 +187,12 @@ const catalog = [
       access_days: 365,
       video_hours: 490,
       pdf_count: 208,
-      mock_count: 14,
+      mock_count: 0,
       display_order: 4,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs por disciplina',
-        'Simulados no formato Vunesp',
       ],
     },
     courses: [
@@ -230,13 +226,12 @@ const catalog = [
       access_days: 365,
       video_hours: 640,
       pdf_count: 296,
-      mock_count: 18,
+      mock_count: 0,
       display_order: 5,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs por disciplina',
-        'Simulados no formato Cebraspe',
       ],
     },
     courses: [
@@ -271,13 +266,12 @@ const catalog = [
       access_days: 365,
       video_hours: 360,
       pdf_count: 152,
-      mock_count: 10,
+      mock_count: 0,
       display_order: 6,
       is_active: true,
       includes: [
         'Aulas em vídeo do edital completo',
         'PDFs por disciplina',
-        'Simulados no formato FGV',
       ],
     },
     courses: [

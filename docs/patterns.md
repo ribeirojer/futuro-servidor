@@ -73,7 +73,7 @@ Todos são exportados por `components/patterns/index.ts`.
 | Nível | Informação | Onde aparece |
 |---|---|---|
 | 1 — Decisão | Status, concurso, cargo | Sempre |
-| 2 — Valor | Remuneração, carga, PDFs, simulados, inclusos | `default` e `featured` |
+| 2 — Valor | Remuneração, carga, PDFs, banca, inclusos | `default` e `featured` |
 | 3 — Compra | Preço, Pix, parcelamento, CTA | Sempre |
 
 **Variantes**

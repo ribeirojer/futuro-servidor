@@ -698,7 +698,7 @@ export default function DesignSystemPage() {
                 <p>Escrevente Técnico Judiciário</p>
                 <div className={styles.patternMeta}>
                   <span>R$ 8.450,00</span>
-                  <span>420h · 186 PDFs · 12 simulados</span>
+                  <span>420h · 186 PDFs</span>
                 </div>
                 <div className={styles.patternFooter}>
                   <div>

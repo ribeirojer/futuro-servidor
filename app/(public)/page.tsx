@@ -12,7 +12,6 @@ import {
   PlayCircle,
   RefreshCw,
   ShieldCheck,
-  Target,
   Video,
 } from 'lucide-react'
 import { brand } from '@/lib/brand'
@@ -319,9 +318,6 @@ export default async function HomePage() {
                       <span>
                         <FileText size={13} aria-hidden="true" /> {featuredExam.pdfs} PDFs
                       </span>
-                      <span>
-                        <Target size={13} aria-hidden="true" /> {featuredExam.mocks} simulados
-                      </span>
                     </div>
                     <ul className={styles.courseIncludes}>
                       {featuredExam.includes.map((item) => (
@@ -359,8 +355,7 @@ export default async function HomePage() {
                     </div>
                     <div className={styles.courseMetrics}>
                       <span>
-                        <Video size={12} aria-hidden="true" /> {exam.hours}h · {exam.pdfs} PDFs ·{' '}
-                        {exam.mocks} simulados
+                        <Video size={12} aria-hidden="true" /> {exam.hours}h · {exam.pdfs} PDFs
                       </span>
                     </div>
                     <div className={styles.courseFooter}>

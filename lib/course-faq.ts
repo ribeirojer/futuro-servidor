@@ -20,7 +20,7 @@ export function getCourseFaq(exam: CatalogExam): CourseFaqItem[] {
     },
     {
       question: 'O conteúdo cobre as disciplinas do edital?',
-      answer: `A trilha reúne ${exam.subjects.length} disciplinas e ${exam.hours} horas de vídeo, com PDFs e ${exam.mocks} simulados para revisar o conteúdo.`,
+      answer: `A trilha reúne ${exam.subjects.length} disciplinas e ${exam.hours} horas de vídeo, com PDFs para revisar o conteúdo.`,
     },
     {
       question: 'As atualizações do edital estão inclusas?',

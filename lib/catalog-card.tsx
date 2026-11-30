@@ -1,4 +1,4 @@
-import { Check, FileText, Video } from 'lucide-react'
+import { FileText, Video } from 'lucide-react'
 import type { CourseCardData } from '@/components/patterns/course-card'
 import { catalogStatusLabel, catalogStatusTone } from '@/lib/catalog-types'
 import type { CatalogExam } from '@/lib/catalog-types'
@@ -21,7 +21,6 @@ export function toCourseCardData(exam: CatalogExam): CourseCardData {
     metrics: [
       { icon: <Video size={13} aria-hidden="true" />, label: <><b>{exam.hours}h</b> de vídeo</> },
       { icon: <FileText size={13} aria-hidden="true" />, label: <><b>{exam.pdfs}</b> PDFs</> },
-      { icon: <Check size={13} aria-hidden="true" />, label: <><b>{exam.mocks}</b> simulados</> },
     ],
     price: exam.price,
     compareAt: exam.compareAt || originalPrice(exam.price),

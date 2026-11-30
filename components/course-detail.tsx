@@ -8,7 +8,6 @@ import {
   ExternalLink,
   FileText,
   ShieldCheck,
-  Target,
   Video,
 } from 'lucide-react'
 import { CourseCard } from '@/components/patterns/course-card'
@@ -51,7 +50,7 @@ export function CourseDetail({
           }
           kicker={`Preparatório · ${exam.board}`}
           title={exam.title}
-          description={`${exam.role}. Prepare-se do edital à posse com aulas em vídeo, PDFs e simulados.`}
+          description={`${exam.role}. Prepare-se do edital à posse com aulas em vídeo e PDFs.`}
           meta={
             <>
               <span className={`ds-badge ds-badge--${catalogStatusTone[exam.status]}`}>
@@ -72,10 +71,6 @@ export function CourseDetail({
           <span className={styles.metric}>
             <FileText size={15} aria-hidden="true" />
             <span><b>{exam.pdfs}</b> PDFs</span>
-          </span>
-          <span className={styles.metric}>
-            <Target size={15} aria-hidden="true" />
-            <span><b>{exam.mocks}</b> simulados</span>
           </span>
           <span className={styles.metric}>
             <ShieldCheck size={15} aria-hidden="true" />
@@ -139,7 +134,7 @@ export function CourseDetail({
                 <div className={styles.step}>
                   <span>02</span>
                   <strong>Estude com um plano</strong>
-                  <p>Aulas, PDFs e simulados seguem a ordem do edital e da banca.</p>
+                  <p>Aulas e PDFs seguem a ordem do edital e da banca.</p>
                 </div>
                 <div className={styles.step}>
                   <span>03</span>

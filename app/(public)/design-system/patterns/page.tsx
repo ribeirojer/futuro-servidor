@@ -9,7 +9,6 @@ import {
   FileText,
   Play,
   Search,
-  Target,
   Video,
 } from 'lucide-react'
 import {
@@ -47,7 +46,6 @@ const featuredCourse: CourseCardData = {
   metrics: [
     { icon: <Video size={13} aria-hidden="true" />, label: <><b>420h</b> de vídeo</> },
     { icon: <FileText size={13} aria-hidden="true" />, label: <><b>186</b> PDFs</> },
-    { icon: <Target size={13} aria-hidden="true" />, label: <><b>12</b> simulados</> },
   ],
   price: 'R$ 1.079,10',
   compareAt: 'R$ 1.199,00',
@@ -55,7 +53,6 @@ const featuredCourse: CourseCardData = {
   includes: [
     'Aulas em vídeo do edital completo',
     'PDFs esquematizados por disciplina',
-    'Simulados e revisão pós-edital',
   ],
   href: '/catalogo',
 }

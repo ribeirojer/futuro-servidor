@@ -16,7 +16,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 8.450,00',
     hours: 420,
     pdfs: 186,
-    mocks: 12,
+    mocks: 0,
     price: 'R$ 1.079,10',
     compareAt: 'R$ 1.199,00',
     installment: '12x de R$ 99,92',
@@ -24,7 +24,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs esquematizados por disciplina',
-      'Simulados e revisão pós-edital',
     ],
     subjects: [
       'Língua Portuguesa',
@@ -49,7 +48,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 14.164,81',
     hours: 560,
     pdfs: 242,
-    mocks: 15,
+    mocks: 0,
     price: 'R$ 1.349,10',
     compareAt: 'R$ 1.499,00',
     installment: '12x de R$ 124,92',
@@ -57,7 +56,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs por disciplina',
-      'Simulados no formato Cebraspe',
     ],
     subjects: [
       'Língua Portuguesa',
@@ -83,7 +81,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 5.938,52',
     hours: 380,
     pdfs: 164,
-    mocks: 10,
+    mocks: 0,
     price: 'R$ 899,10',
     compareAt: 'R$ 999,00',
     installment: '12x de R$ 83,25',
@@ -91,7 +89,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs esquematizados por disciplina',
-      'Simulados e revisão pós-edital',
     ],
     subjects: [
       'Seguridade Social',
@@ -116,7 +113,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 13.994,78',
     hours: 490,
     pdfs: 208,
-    mocks: 14,
+    mocks: 0,
     price: 'R$ 1.169,10',
     compareAt: 'R$ 1.299,00',
     installment: '12x de R$ 108,25',
@@ -124,7 +121,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs por disciplina',
-      'Simulados no formato Vunesp',
     ],
     subjects: [
       'Língua Portuguesa',
@@ -149,7 +145,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 22.921,71',
     hours: 640,
     pdfs: 296,
-    mocks: 18,
+    mocks: 0,
     price: 'R$ 1.619,10',
     compareAt: 'R$ 1.799,00',
     installment: '12x de R$ 149,92',
@@ -157,7 +153,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs por disciplina',
-      'Simulados no formato Cebraspe',
     ],
     subjects: [
       'Direito Tributário',
@@ -183,7 +178,7 @@ export const demoExams: CatalogExam[] = [
     salary: 'R$ 5.332,62',
     hours: 360,
     pdfs: 152,
-    mocks: 10,
+    mocks: 0,
     price: 'R$ 809,10',
     compareAt: 'R$ 899,00',
     installment: '12x de R$ 74,92',
@@ -191,7 +186,6 @@ export const demoExams: CatalogExam[] = [
     includes: [
       'Aulas em vídeo do edital completo',
       'PDFs por disciplina',
-      'Simulados no formato FGV',
     ],
     subjects: [
       'Direito Penal',

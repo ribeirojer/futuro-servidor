@@ -29,7 +29,7 @@ export default async function TermsPage() {
               <p>
                 Estes Termos de Uso regulam o acesso e a utilização da plataforma{' '}
                 <strong>{brand.name}</strong>, incluindo o site, a área do aluno, os cursos
-                em vídeo, os materiais em PDF, os simulados e os canais de suporte.
+                em vídeo, os materiais em PDF e os canais de suporte.
               </p>
               <p>
                 Ao criar uma conta, comprar um preparatório ou utilizar a plataforma, você
