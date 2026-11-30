@@ -40,6 +40,8 @@ O bloco de Gestão é comum a todos os candidatos e cobre 10 das 30 questões da
 - Acesso por 365 dias.
 - Garantia de 7 dias.
 
+No modo teste, o item de Gestão aparece como **“em produção”** para não prometer aula que ainda não existe. O cutover definitivo troca para “disponível no lançamento”.
+
 ### Preço e acesso
 
 - **Preço:** R$ 397,00/ano.

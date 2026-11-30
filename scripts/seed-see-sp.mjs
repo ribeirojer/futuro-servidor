@@ -290,7 +290,7 @@ async function main() {
     mock_count: 0,
     display_order: 1,
     includes: [
-      'Gestão de Sala de Aula disponível no lançamento',
+      'Gestão de Sala de Aula em produção',
       'Língua Portuguesa liberada em lotes até março de 2027',
       'Questões comentadas em vídeo',
       'Atualizações do edital',
@@ -385,6 +385,19 @@ async function main() {
       console.warn(
         `ATENÇÃO: ativando em modo de teste com ${publishedGestao ?? 0}/30 aulas de Gestão publicadas.`
       )
+    } else {
+      const { error: includesError } = await supabase
+        .from('products')
+        .update({
+          includes: [
+            'Gestão de Sala de Aula disponível no lançamento',
+            'Língua Portuguesa liberada em lotes até março de 2027',
+            'Questões comentadas em vídeo',
+            'Atualizações do edital',
+          ],
+        })
+        .eq('id', productId)
+      if (includesError) throw includesError
     }
 
     const { error: deactivateError } = await supabase
@@ -401,11 +414,21 @@ async function main() {
   }
 
   console.log(
-    `SEE-SP ${activate ? 'ATIVADO' : 'preparado inativo'}: ${parsedCourses.length} cursos, ${moduleCount} módulos, ${lessonCount} aulas.`
+    `SEE-SP ${
+      activate
+        ? 'ATIVADO'
+        : existingProduct?.is_active
+          ? 'atualizado (produto permanece ativo)'
+          : 'preparado inativo'
+    }: ${parsedCourses.length} cursos, ${moduleCount} módulos, ${lessonCount} aulas.`
   )
   console.log(`Produto: ${seeSpSlug} · R$ 397,00/ano · 64h · 365 dias`)
   if (!activate) {
-    console.log('O catálogo atual não foi alterado. Use --activate no cutover, após o conteúdo ser publicado.')
+    console.log(
+      existingProduct?.is_active
+        ? 'Produto já está ativo em modo teste; o catálogo continua reduzido ao SEE-SP.'
+        : 'O catálogo atual não foi alterado. Use --activate no cutover, após o conteúdo ser publicado.'
+    )
   }
 }
 
