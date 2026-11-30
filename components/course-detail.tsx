@@ -68,10 +68,12 @@ export function CourseDetail({
             <Video size={15} aria-hidden="true" />
             <span><b>{exam.hours}h</b> de vídeo</span>
           </span>
-          <span className={styles.metric}>
-            <FileText size={15} aria-hidden="true" />
-            <span><b>{exam.pdfs}</b> PDFs</span>
-          </span>
+          {exam.pdfs > 0 ? (
+            <span className={styles.metric}>
+              <FileText size={15} aria-hidden="true" />
+              <span><b>{exam.pdfs}</b> PDFs</span>
+            </span>
+          ) : null}
           <span className={styles.metric}>
             <ShieldCheck size={15} aria-hidden="true" />
             <span><b>{exam.board}</b> · banca</span>

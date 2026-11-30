@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
   }
 
   const title = `${exam.title} — ${exam.role}`
-  const description = `Preparatório completo para ${exam.title} (${exam.role}): ${exam.hours}h de vídeo e ${exam.pdfs} PDFs. Remuneração de ${exam.salary}.`
+  const pdfLabel = exam.pdfs > 0 ? ` e ${exam.pdfs} PDFs` : ''
+  const description = `Preparatório completo para ${exam.title} (${exam.role}): ${exam.hours}h de vídeo${pdfLabel}. Remuneração de ${exam.salary}.`
 
   return {
     title,
@@ -59,6 +60,7 @@ export default async function ExamPage({ params }: ExamPageProps) {
   if (!exam) notFound()
 
   const baseUrl = brand.url.replace(/\/$/, '')
+  const pdfLabel = exam.pdfs > 0 ? ` e ${exam.pdfs} PDFs` : ''
   const faq = getCourseFaq(exam)
   const reviews = await getPublishedProductReviews(exam.id)
   const reviewAverage = averageRating(reviews)
@@ -67,7 +69,7 @@ export default async function ExamPage({ params }: ExamPageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${exam.title} — ${exam.role}`,
-    description: `Preparatório completo para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo e ${exam.pdfs} PDFs.`,
+    description: `Preparatório completo para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo${pdfLabel}.`,
     image: [`${baseUrl}/brand/og.png`],
     url: `${baseUrl}/concursos/${exam.slug}`,
     brand: { '@type': 'Brand', name: brand.name },

@@ -1,6 +1,8 @@
 # Próximos passos — do deploy ao lançamento
 
-> **Status:** produto em produção no alias `trilha-bice.vercel.app` · 29/11/2026
+> **Status:** produto em produção no alias `trilha-bice.vercel.app` · 30/11/2026
+> **Estrutura SEE-SP:** produto inativo com 4 cursos, 37 módulos e 192 aulas; 0 aulas publicadas.
+> **Decisões de 30/11/2026:** piloto **SEE-SP**; catálogo reduzido ao SEE-SP; **venda aberta**; **sem certificado** por enquanto; **Google login desejado**.
 > **Premissa:** não abrir novas frentes de produto antes de conteúdo, jurídico, pagamento e operação estarem coerentes com o que o site promete.
 
 ## 1. O que já está pronto
@@ -18,15 +20,14 @@
 
 Hoje o banco tem **6 produtos ativos**, mas o seed cria **64 aulas de demonstração sem vídeo**. O catálogo ainda anuncia faixas de **360–640 horas de vídeo e 152–296 PDFs** por preparatório. Isso é a maior promessa não sustentada do produto.
 
-**Decisão necessária:** escolher **um produto piloto** e congelar os outros até terem entrega real.
+**Decisão fechada:** o piloto é o **SEE-SP** e o catálogo será reduzido a ele. O plano específico está em [`plano-see-sp.md`](plano-see-sp.md).
 
 **Tarefas:**
-- Escolher o piloto (SEE-SP, TJ-SP ou outro com edital e conteúdo mais prontos).
-- Auditar o catálogo do piloto: horas, PDFs, banca, disciplinas, preço, acesso e inclusos.
+- Auditar o catálogo do SEE-SP: horas, PDFs, banca, disciplinas, preço, acesso e inclusos.
 - Subir vídeo piloto no Cloudflare Stream, com legenda e thumbnail.
 - Publicar PDFs reais e vincular materiais às aulas.
 - Ajustar `video_hours` e `pdf_count` para o que existe.
-- Desativar no catálogo os produtos sem conteúdo real; manter apenas o piloto comprável.
+- Desativar no catálogo os seis produtos atuais e ativar apenas o SEE-SP.
 - Revisar promessas de “edital completo” e “atualizações” conforme a entrega.
 
 **Aceite:** nenhum produto comprável anuncia conteúdo que o aluno não consegue acessar.
@@ -84,30 +85,29 @@ As variáveis do Mercado Pago existem na Vercel, mas a validação de produção
 
 **Aceite:** falha de produção é detectada e existe procedimento de recuperação.
 
-## 3. Fase 1 — beta fechado
+## 3. Fase 1 — validação interna
 
-**Objetivo:** validar a jornada com alunos reais antes de abrir o catálogo inteiro.
+**Objetivo:** validar a jornada antes de abrir a venda, sem tratar como beta fechado.
 
-- Convite manual para 10–30 alunos.
-- Onboarding assistido e canal direto de feedback.
+- QA interno de compra, acesso, player, progresso, materiais, suporte e reembolso.
 - Acompanhar ativação: primeiro login, primeira aula, primeira semana, conclusão.
-- Corrigir os principais atritos de player, materiais, e-mail e suporte.
-- Coletar 3–5 avaliações reais para `/depoimentos`.
+- Corrigir os principais atritos antes de divulgar.
 - Rodar Lighthouse e revisão de acessibilidade nas rotas críticas.
 - Fazer um bug bash com pagamento, reembolso e exclusão de conta.
 
 **Aceite:** aluno consegue comprar, assistir, baixar material, pedir suporte e receber resposta sem intervenção manual.
 
-## 4. Fase 2 — lançamento público
+## 4. Fase 2 — abertura da venda
 
 - Configurar Google Search Console e enviar sitemap.
 - Medir funil no Vercel Analytics: catálogo → concurso → checkout → compra → primeira aula.
-- Revisar SEO das páginas do piloto e publicar conteúdo editorial.
+- Revisar SEO das páginas do SEE-SP e publicar conteúdo editorial.
 - Definir calendário de conteúdo e próxima produção.
-- Ativar Google login somente se houver demanda e provider configurado.
+- Habilitar Google login depois de configurar o provider e as credenciais OAuth.
 - Acompanhar reembolso, chargeback, suporte e estabilidade.
+- Coletar as primeiras avaliações reais para `/depoimentos`.
 
-**Aceite:** lançamento público com catálogo coerente, jurídico revisado e operação monitorada.
+**Aceite:** venda aberta com catálogo coerente, jurídico revisado e operação monitorada.
 
 ## 5. Fase 3 — simulados
 
@@ -124,21 +124,14 @@ Não iniciar código antes dos gates 1–3. Não usar “simulados em produção
 
 ## 6. Fase 4 — certificados
 
-**Status:** decisão de produto pendente. Plano em [`plano-certificados.md`](plano-certificados.md).
+**Status:** arquivado em 30/11/2026. Não implementar por enquanto. Plano em [`plano-certificados.md`](plano-certificados.md).
 
-Perguntas que precisam de resposta antes de qualquer página:
-- Certificado certifica curso, preparatório, trilha ou simulado?
-- Qual é o critério de conclusão?
-- Haverá validação pública, código e revogação?
-- Quais dados aparecem no PDF e na validação?
-- A emissão será automática ou manual?
-
-Se a resposta for “não é promessa real”, arquivar a frente e não criar `/app/certificados`.
+Não criar `/app/certificados`, validação pública, tabela, PDF ou emissão até nova decisão de produto.
 
 ## 7. Backlog — depois do lançamento
 
 - Edital verticalizado e plano de estudos.
-- Google login.
+- Google login (em implantação; depende de credenciais OAuth).
 - Relatórios em SQL/RPC quando passar de 2.000 pedidos/5.000 progressos.
 - Comunidade, ranking e gamificação.
 - Assinatura recorrente, afiliados e cupons mais complexos.
@@ -146,21 +139,28 @@ Se a resposta for “não é promessa real”, arquivar a frente e não criar `/
 
 ## 8. Ordem recomendada
 
-1. Escolher o produto piloto.
-2. Auditar e ajustar o catálogo para a entrega real.
-3. Produzir e publicar o conteúdo piloto.
+1. Produzir e publicar as 30 aulas de Gestão de Sala de Aula.
+2. Validar player, progresso, materiais e e-mail com uma aula real.
+3. Rodar o cutover do catálogo e desativar os outros produtos.
 4. Revisar Termos/Privacidade e definir dados legais.
 5. Registrar domínio, migrar e-mail e atualizar URLs.
 6. Validar pagamento de produção com compra real.
 7. Configurar backup, Sentry, uptime e rate limit.
-8. Rodar beta fechado e coletar avaliações.
-9. Abrir o lançamento público.
-10. Retomar simulados somente após spec e conteúdo; decidir certificados depois.
+8. Configurar Google OAuth e habilitar o login.
+9. Fazer QA interno e abrir a venda.
+10. Retomar simulados somente após spec e conteúdo; certificados ficam arquivados.
 
-## 9. Decisões que dependem de você
+## 9. Decisões fechadas e pendências
 
-1. Qual produto será o piloto e qual a data-alvo?
-2. O catálogo será reduzido a um produto até o conteúdo ficar pronto?
-3. Certificado é promessa real ou fica arquivado?
-4. Google login entra no lançamento ou fica para depois?
-5. O lançamento será beta fechado ou venda aberta desde o início?
+**Fechadas em 30/11/2026**
+- Piloto: SEE-SP.
+- Catálogo: apenas SEE-SP.
+- Oferta: combo de 64h (Gestão + Língua Portuguesa).
+- Preço: R$ 397,00/ano, em até 12x.
+- Venda: aberta, sem beta fechado, após as 30 aulas de Gestão publicadas.
+- Certificados: arquivados.
+- Google login: aprovado; provider será configurado por você no Supabase.
+
+**Ainda precisam de decisão**
+1. Data-alvo para publicar as 30 aulas de Gestão.
+2. Aviso de que o provider Google está configurado, para eu ativar a variável e fazer o deploy.

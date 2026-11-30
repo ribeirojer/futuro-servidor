@@ -567,7 +567,8 @@ export function CheckoutClient({
               <Check size={13} /> Acesso por {product.accessDays} dias
             </li>
             <li>
-              <Check size={13} /> {product.hours}h de vídeo e {product.pdfs} PDFs
+              <Check size={13} /> {product.hours}h de vídeo
+              {product.pdfs > 0 ? ` e ${product.pdfs} PDFs` : ''}
             </li>
             {product.includes.map(item => (
               <li key={item}>

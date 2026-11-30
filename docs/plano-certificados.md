@@ -1,10 +1,14 @@
 # Plano de entrega — Certificados
 
-> **Status:** pendente de decisão de produto · nenhuma página, tabela ou emissão implementada
+> **Status:** arquivado por decisão de produto em 30/11/2026 · não implementar por enquanto
 > **Registrado em:** 29/11/2026
-> **Objetivo:** só transformar certificado em entrega real quando houver critério, emissão e validação definidos
+> **Objetivo:** manter o planejamento caso certificado volte a ser uma promessa real
 
-## 1. Pendência registrada
+## 1. Decisão atual
+
+**Certificados não entram no lançamento do SEE-SP.** Não criar `/app/certificados`, página pública de validação, tabela, PDF ou emissão até nova decisão.
+
+O restante deste documento fica como referência para uma retomada futura.
 
 Hoje o certificado **não é uma promessa do produto**:
 

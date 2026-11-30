@@ -36,7 +36,7 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Biblioteca central em `/app/materiais`, com PDFs e arquivos das aulas dos pacotes ativos e links de download assinados.
 - Suporte em `/app/suporte`: abertura de solicitações, histórico e acompanhamento de status, com fila operacional em `/admin/suporte`.
 - Central de notificações em `/app/notificacoes`: pedidos, acesso, edital, suporte e avaliações, com estado de leitura persistido.
-- Simulados e certificados **não implementados**. As menções públicas a simulados foram removidas do catálogo, das páginas de concurso e do checkout; os planos ficam em [`docs/plano-simulados.md`](docs/plano-simulados.md) e [`docs/plano-certificados.md`](docs/plano-certificados.md).
+- Simulados e certificados **não implementados**. O piloto definido é o **SEE-SP**; o catálogo será reduzido a ele. Certificados ficam arquivados por enquanto. Planos em [`docs/plano-simulados.md`](docs/plano-simulados.md), [`docs/plano-certificados.md`](docs/plano-certificados.md) e [`docs/plano-see-sp.md`](docs/plano-see-sp.md).
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
 - Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com dezessete migrações aplicadas e RLS validada.
@@ -96,6 +96,7 @@ Acesse <http://localhost:3000>. O health check fica em `/api/health`.
 | `pnpm db:types` | Regenera `lib/database.types.ts` (requer Docker ou projeto linkado) |
 | `pnpm db:advisors` | Advisors de segurança e performance |
 | `pnpm db:seed` | Popula o catálogo de demonstração no Supabase |
+| `pnpm seed:see-sp` | Prepara o piloto SEE-SP inativo; `--activate` faz o cutover após 30 aulas de Gestão |
 | `pnpm smoke:rls` | Valida catálogo público e bloqueio de dados sensíveis |
 | `pnpm test:e2e` | Build + testes Playwright de auth e catálogo |
 
@@ -299,6 +300,7 @@ scripts/
   db.sh              Executa comandos do Supabase via pooler
   db-types.sh        Regenera os tipos com segurança
   seed.mjs           Popula o catálogo de demonstração
+  seed-see-sp.mjs    Prepara o piloto SEE-SP e faz o cutover do catálogo
   smoke-rls.sh       Smoke test de RLS
 video/
   test-google-tts.mjs  Protótipo de TTS + slides + FFmpeg
@@ -320,7 +322,9 @@ docs/
   avaliacoes.md      Coleta, moderação e exibição de avaliações
   plano-simulados.md  Planejamento da entrega de simulados
   plano-certificados.md  Planejamento e pendências de certificados
+  plano-see-sp.md    Plano de lançamento do piloto SEE-SP
   proximos-passos.md  Roadmap do deploy ao lançamento
+  conteudo/see-sp/   Planos de conteúdo e aulas do piloto SEE-SP
   ui-rules.md        Regras de UI para pessoas e agentes
   producao-videoaulas.md  Pipeline de roteiro, TTS, slides e vídeo
   prompts/roteiro-videoaula.md  Prompt de geração de roteiro
@@ -380,6 +384,20 @@ pnpm db:seed
 ```
 
 O seed cria 6 concursos (TJ-SP, PF, INSS, TRF-3, Receita Federal e PC-MG), seus pacotes, preços, métricas e disciplinas. É idempotente por `slug`.
+
+Piloto SEE-SP:
+
+```bash
+pnpm seed:see-sp
+```
+
+Cria o concurso e o produto `see-sp-pefm-completo` inativo, com 4 cursos, 37 módulos e 192 aulas. O cutover só é permitido depois de 30 aulas de Gestão publicadas com vídeo:
+
+```bash
+pnpm seed:see-sp -- --activate
+```
+
+O cutover desativa os outros produtos e ativa o SEE-SP.
 
 Sem Docker, o Supabase local não sobe neste ambiente. O desenvolvimento usa o projeto remoto atual.
 

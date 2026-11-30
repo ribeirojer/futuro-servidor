@@ -315,9 +315,11 @@ export default async function HomePage() {
                       <span>
                         <Video size={13} aria-hidden="true" /> {featuredExam.hours}h de vídeo
                       </span>
-                      <span>
-                        <FileText size={13} aria-hidden="true" /> {featuredExam.pdfs} PDFs
-                      </span>
+                      {featuredExam.pdfs > 0 ? (
+                        <span>
+                          <FileText size={13} aria-hidden="true" /> {featuredExam.pdfs} PDFs
+                        </span>
+                      ) : null}
                     </div>
                     <ul className={styles.courseIncludes}>
                       {featuredExam.includes.map((item) => (
@@ -355,7 +357,8 @@ export default async function HomePage() {
                     </div>
                     <div className={styles.courseMetrics}>
                       <span>
-                        <Video size={12} aria-hidden="true" /> {exam.hours}h · {exam.pdfs} PDFs
+                        <Video size={12} aria-hidden="true" /> {exam.hours}h
+                        {exam.pdfs > 0 ? ` · ${exam.pdfs} PDFs` : ''}
                       </span>
                     </div>
                     <div className={styles.courseFooter}>

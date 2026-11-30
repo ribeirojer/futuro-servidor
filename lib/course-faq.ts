@@ -7,6 +7,7 @@ export type CourseFaqItem = {
 
 export function getCourseFaq(exam: CatalogExam): CourseFaqItem[] {
   const accessMonths = Math.max(1, Math.round(exam.accessDays / 30))
+  const materialPhrase = exam.pdfs > 0 ? `, com ${exam.pdfs} PDFs` : ''
 
   return [
     {
@@ -20,7 +21,7 @@ export function getCourseFaq(exam: CatalogExam): CourseFaqItem[] {
     },
     {
       question: 'O conteúdo cobre as disciplinas do edital?',
-      answer: `A trilha reúne ${exam.subjects.length} disciplinas e ${exam.hours} horas de vídeo, com PDFs para revisar o conteúdo.`,
+      answer: `A trilha reúne ${exam.subjects.length} disciplinas e ${exam.hours} horas de vídeo${materialPhrase} para revisar o conteúdo.`,
     },
     {
       question: 'As atualizações do edital estão inclusas?',

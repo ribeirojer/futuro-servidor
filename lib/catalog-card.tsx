@@ -9,6 +9,17 @@ const originalPrice = (price: string) => {
 }
 
 export function toCourseCardData(exam: CatalogExam): CourseCardData {
+  const metrics: CourseCardData['metrics'] = [
+    { icon: <Video size={13} aria-hidden="true" />, label: <><b>{exam.hours}h</b> de vídeo</> },
+  ]
+
+  if (exam.pdfs > 0) {
+    metrics.push({
+      icon: <FileText size={13} aria-hidden="true" />,
+      label: <><b>{exam.pdfs}</b> PDFs</>,
+    })
+  }
+
   return {
     id: exam.id,
     status: catalogStatusLabel(exam.status),
@@ -18,10 +29,7 @@ export function toCourseCardData(exam: CatalogExam): CourseCardData {
     title: exam.title,
     role: exam.role,
     salary: exam.salary,
-    metrics: [
-      { icon: <Video size={13} aria-hidden="true" />, label: <><b>{exam.hours}h</b> de vídeo</> },
-      { icon: <FileText size={13} aria-hidden="true" />, label: <><b>{exam.pdfs}</b> PDFs</> },
-    ],
+    metrics,
     price: exam.price,
     compareAt: exam.compareAt || originalPrice(exam.price),
     installment: exam.installment,
