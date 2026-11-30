@@ -107,16 +107,15 @@ Cada aula precisa de roteiro, revisão, gravação/TTS, slides, edição, legend
 
 ## 5. Google login
 
-O código já suporta Google OAuth. Para habilitar:
+**Status:** validado em produção em 30/11/2026. O provider está habilitado no Supabase, a variável `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true` está na Vercel e o login com conta Google foi concluído com sucesso.
 
-1. Criar OAuth Client no Google Cloud.
-2. Configurar o provider Google no Supabase com Client ID/Secret.
+Configuração aplicada:
+
+1. OAuth Client no Google Cloud.
+2. Provider Google configurado no Supabase com Client ID/Secret.
 3. Redirect URI: `https://lfomqpmlcvbyiwqvcoyj.supabase.co/auth/v1/callback`.
-4. Definir `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true` na Vercel.
-5. Testar login, criação de perfil e vínculo com e-mail existente.
-6. Fazer deploy.
-
-**Bloqueio atual:** o provider está desabilitado no Supabase (`Unsupported provider`) e não há Client ID/Secret no projeto.
+4. `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true` na Vercel.
+5. Login, criação de perfil e retorno para `/app` validados.
 
 ## 6. Critérios de aceite do lançamento
 
@@ -133,6 +132,5 @@ O código já suporta Google OAuth. Para habilitar:
 1. Produzir e publicar as 30 aulas de Gestão de Sala de Aula.
 2. Validar player, progresso, materiais e e-mail com uma aula real.
 3. Rodar o cutover definitivo sem `--force` (ou manter o modo teste enquanto necessário).
-4. Configurar Google OAuth no Supabase e habilitar `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED`.
-5. Testar compra real, acesso e suporte.
-6. Abrir a venda pública — **não divulgar a venda enquanto 0/30 aulas estiverem publicadas**.
+4. Testar compra real, acesso e suporte.
+5. Abrir a venda pública — **não divulgar a venda enquanto 0/30 aulas estiverem publicadas**.

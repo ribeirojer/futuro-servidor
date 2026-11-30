@@ -2,7 +2,7 @@
 
 > **Status:** produto em produção no alias `trilha-bice.vercel.app` · 30/11/2026
 > **Estrutura SEE-SP:** produto ativo em **modo teste** com 4 cursos, 37 módulos e 192 aulas; 0 aulas publicadas. Catálogo reduzido ao SEE-SP.
-> **Decisões de 30/11/2026:** piloto **SEE-SP**; catálogo reduzido ao SEE-SP; **venda aberta**; **sem certificado** por enquanto; **Google login habilitado**.
+> **Decisões de 30/11/2026:** piloto **SEE-SP**; catálogo reduzido ao SEE-SP; **venda aberta**; **sem certificado** por enquanto; **Google login validado em produção**.
 > **Premissa:** não abrir novas frentes de produto antes de conteúdo, jurídico, pagamento e operação estarem coerentes com o que o site promete.
 
 ## 1. O que já está pronto
@@ -159,8 +159,7 @@ Não criar `/app/certificados`, validação pública, tabela, PDF ou emissão at
 - Preço: R$ 397,00/ano, em até 12x.
 - Venda: catálogo reduzido e SEE-SP ativo em modo teste; venda pública após as 30 aulas de Gestão publicadas.
 - Certificados: arquivados.
-- Google login: provider configurado, variável ativa e botão publicado; falta validar um login real.
+- Google login: provider configurado, variável ativa e **login validado em produção**.
 
 **Ainda precisam de decisão**
 1. Data-alvo para publicar as 30 aulas de Gestão.
-2. Validar o primeiro login real com uma conta Google.

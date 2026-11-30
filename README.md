@@ -122,7 +122,7 @@ Variáveis já configuradas na Vercel (Production + Preview): `NEXT_PUBLIC_APP_U
 - O perfil é criado automaticamente pelo trigger `handle_new_user`.
 - Perfil e logout em `/app/perfil`.
 
-O Google está implementado no código, mas **desabilitado por padrão** (`NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false`). Para habilitar:
+O Google está implementado e **habilitado em produção desde 30/11/2026**. Em novos ambientes, começa desabilitado (`NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false`). Para habilitar:
 
 1. No Supabase: Authentication → Providers → Google, com Client ID/Secret.
 2. No Google Cloud: redirect URI `https://lfomqpmlcvbyiwqvcoyj.supabase.co/auth/v1/callback`.
