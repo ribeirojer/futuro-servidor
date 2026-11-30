@@ -530,6 +530,7 @@ export default async function HomePage() {
                 <strong>Estudar</strong>
                 <Link href="/catalogo">Preparatórios</Link>
                 <Link href="/concursos">Concursos</Link>
+                <Link href="/blog">Blog</Link>
                 <Link href="/#como-funciona">Como funciona</Link>
                 <Link href="/#a-cadeira">A cadeira</Link>
                 <Link href="/faq">Dúvidas</Link>
@@ -537,6 +538,7 @@ export default async function HomePage() {
               <div className={styles.footerColumn}>
                 <strong>Institucional</strong>
                 <Link href="/sobre">Sobre</Link>
+                <Link href="/como-produzimos">Como produzimos</Link>
                 <Link href="/ajuda">Ajuda</Link>
                 <Link href="/contato">Contato</Link>
                 <Link href="/termos">Termos de uso</Link>

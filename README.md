@@ -29,6 +29,8 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - `loading.tsx`, `error.tsx` e `not-found.tsx` cobrem carregamento, falha e rota inexistente com os patterns do DS.
 - Páginas institucionais `/sobre`, `/contato`, `/ajuda` e `/faq`, com central de ajuda, perguntas frequentes indexáveis, canais de suporte e formulário de contato com envio real via Resend.
 - Hub indexável em `/concursos`, agrupado por situação, com JSON-LD `CollectionPage` e `BreadcrumbList` e links canônicos para cada concurso.
+- Blog editorial em `/blog`, com artigos sobre concursos, método e bastidores, JSON-LD `Blog`/`BlogPosting` e páginas individuais indexáveis.
+- Página `/como-produzimos` com o pipeline editorial de curadoria, IA, revisão técnica, voz, slides e publicação.
 - Autoatendimento em `/app/seguranca`: troca de senha, encerramento das outras sessões, exportação JSON dos dados e solicitação de exclusão com retenção legal.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
@@ -237,7 +239,7 @@ E2E_BASE_URL=https://trilha-bice.vercel.app RUN_MP_E2E=1 pnpm exec playwright te
 
 ```
 app/
-  (public)/          Homepage, catálogo, concursos, sobre, contato, checkout, pedido e páginas legais
+  (public)/          Homepage, catálogo, concursos, blog, como produzimos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
   (app)/app/         Dashboard, meus pacotes, pedidos, segurança, curso, aula e perfil
@@ -270,6 +272,7 @@ lib/
   payments/          Mercado Pago, preços, webhook e fulfillment
   supabase/          Clientes browser/server/admin/public e proxy
   brand.ts           Nome, domínio, e-mail e cores da marca
+  blog.ts            Artigos editoriais e metadados do blog
   catalog.ts         Consulta do catálogo no Supabase
   catalog-demo.ts    Fallback de demonstração
   catalog-types.ts   Tipos compartilhados do catálogo

@@ -1,0 +1,239 @@
+.page {
+  min-height: 100vh;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.content {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 80px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 30px;
+  padding: 26px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.intro p {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.intro p:first-child {
+  color: var(--ds-text);
+  font-family: var(--ds-font-serif);
+  font-size: var(--ds-text-xl);
+  line-height: var(--ds-leading-snug);
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding-top: 16px;
+  border-top: 1px solid var(--ds-border-strong);
+}
+
+.stepNumber {
+  display: block;
+  color: var(--ds-accent);
+  font-family: var(--ds-font-serif);
+  font-size: var(--ds-text-lg);
+  line-height: 1;
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 12px;
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-primary) 14%, transparent);
+  color: var(--ds-primary);
+}
+
+.step h3 {
+  margin: 10px 0 5px;
+  color: var(--ds-text-strong);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.step p {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.splitCard {
+  padding: 22px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.splitLabel {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.splitCard ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splitCard li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+
+.splitCard li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ds-accent);
+}
+
+.splitCard:last-child li svg {
+  color: var(--ds-success);
+}
+
+.transparency {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 32px;
+  align-items: center;
+  margin-top: 48px;
+  padding: 28px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-bg-subtle);
+}
+
+.transparency h2 {
+  margin: 8px 0;
+  color: var(--ds-text-strong);
+  font-family: var(--ds-font-serif);
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-weight-regular);
+  letter-spacing: -0.02em;
+  line-height: var(--ds-leading-snug);
+}
+
+.transparency p {
+  max-width: 68ch;
+  margin: 0 0 10px;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-relaxed);
+}
+
+.transparencyActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ds-border);
+  color: var(--ds-text-subtle);
+  font-size: var(--ds-text-xs);
+}
+
+.footer a {
+  color: var(--ds-text-muted);
+}
+
+.footer a:hover {
+  color: var(--ds-text);
+}
+
+@media (max-width: 1000px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .transparency {
+    grid-template-columns: 1fr;
+  }
+
+  .transparencyActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .intro,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    width: calc(100% - 32px);
+    padding-top: 20px;
+  }
+
+  .intro,
+  .transparency {
+    padding: 22px;
+  }
+
+  .transparencyActions {
+    flex-direction: column;
+  }
+
+  .transparencyActions :global(.ds-button) {
+    width: 100%;
+  }
+}
