@@ -19,6 +19,7 @@ import { getOptionalUser } from '@/lib/auth/session'
 import { getCatalogExams } from '@/lib/catalog'
 import { demoExams } from '@/lib/catalog-demo'
 import { catalogStatusLabel } from '@/lib/catalog-types'
+import { MobileMenu } from './mobile-menu'
 import styles from './home.module.css'
 
 export const metadata: Metadata = {
@@ -149,6 +150,7 @@ export default async function HomePage() {
   const [exams, user] = await Promise.all([getCatalogExams(), getOptionalUser()])
   const featuredExam = exams[0] ?? demoExams[0]!
   const compactExams = (exams.length ? exams : demoExams).slice(1, 3)
+  const hasCompactPair = compactExams.length === 2
 
   return (
     <>
@@ -194,7 +196,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <details className={styles.mobileMenu}>
+            <MobileMenu className={styles.mobileMenu}>
               <summary className={styles.mobileSummary}>
                 <Menu size={16} aria-hidden="true" /> Menu
               </summary>
@@ -212,7 +214,7 @@ export default async function HomePage() {
                   {user ? 'Continuar estudando' : 'Começar agora'}
                 </Link>
               </div>
-            </details>
+            </MobileMenu>
           </div>
         </header>
 
@@ -290,7 +292,9 @@ export default async function HomePage() {
                 </p>
               </div>
 
-              <div className={styles.courseGrid}>
+              <div
+                className={`${styles.courseGrid} ${hasCompactPair ? '' : styles.courseGridStacked}`}
+              >
                 <article className={`${styles.courseCard} ${styles.courseFeatured}`}>
                   <Image
                     src="/brand/mark-dark.svg"
