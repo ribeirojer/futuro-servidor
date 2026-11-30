@@ -399,6 +399,32 @@ export type Database = {
           },
         ]
       }
+      notification_reads: {
+        Row: {
+          notification_key: string
+          read_at: string
+          user_id: string
+        }
+        Insert: {
+          notification_key: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          notification_key?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           created_at: string

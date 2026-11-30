@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import {
   ArrowLeft,
+  Bell,
   BookOpen,
   FileText,
   Home,
@@ -21,6 +22,7 @@ type Section =
   | 'pacotes'
   | 'materiais'
   | 'pedidos'
+  | 'notificacoes'
   | 'suporte'
   | 'seguranca'
   | 'perfil'
@@ -30,6 +32,7 @@ const navItems: Array<{ id: Section; label: string; href: string; icon: typeof B
   { id: 'pacotes', label: 'Meus pacotes', href: '/app/meus-pacotes', icon: Home },
   { id: 'materiais', label: 'Materiais', href: '/app/materiais', icon: FileText },
   { id: 'pedidos', label: 'Pedidos', href: '/app/pedidos', icon: ReceiptText },
+  { id: 'notificacoes', label: 'Notificações', href: '/app/notificacoes', icon: Bell },
   { id: 'suporte', label: 'Suporte', href: '/app/suporte', icon: LifeBuoy },
   { id: 'seguranca', label: 'Segurança', href: '/app/seguranca', icon: ShieldCheck },
   { id: 'perfil', label: 'Meu perfil', href: '/app/perfil', icon: UserRound },

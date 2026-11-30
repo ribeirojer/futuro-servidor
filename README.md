@@ -35,9 +35,10 @@ Etapas 0, 1, 2 e 3 implementadas (28–29/11/2026):
 - Autoatendimento em `/app/seguranca`: troca de senha, encerramento das outras sessões, exportação JSON dos dados e solicitação de exclusão com retenção legal.
 - Biblioteca central em `/app/materiais`, com PDFs e arquivos das aulas dos pacotes ativos e links de download assinados.
 - Suporte em `/app/suporte`: abertura de solicitações, histórico e acompanhamento de status, com fila operacional em `/admin/suporte`.
+- Central de notificações em `/app/notificacoes`: pedidos, acesso, edital, suporte e avaliações, com estado de leitura persistido.
 - Homepage pública em `/`, catálogo em `/catalogo` e dashboard em `/app`.
 - Repositório publicado em [github.com/ribeirojer/futuro-servidor](https://github.com/ribeirojer/futuro-servidor).
-- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com onze migrações aplicadas e RLS validada.
+- Projeto Supabase atual: **`lfomqpmlcvbyiwqvcoyj`** (São Paulo), com doze migrações aplicadas e RLS validada.
 - Autenticação com e-mail/senha, confirmação de e-mail, recuperação de senha, perfil e logout.
 - Rotas protegidas por proxy: `/app`, `/checkout` e `/pedido`; login obrigatório no checkout.
 - Catálogo e homepage lendo do banco, com seed de 6 concursos, disciplinas e 64 aulas de demonstração.
@@ -174,6 +175,7 @@ Enquanto as credenciais não estiverem configuradas, a página de checkout conti
 - `/app/seguranca` permite trocar a senha, encerrar outras sessões, baixar os dados da conta e solicitar exclusão com análise de retenção legal.
 - `/app/materiais` reúne PDFs e arquivos de todas as aulas dos pacotes ativos, com links assinados de 1 hora.
 - `/app/suporte` permite abrir solicitações, acompanhar status e consultar o histórico; a equipe responde pelo e-mail da conta.
+- `/app/notificacoes` reúne avisos de pedidos, acesso, edital, suporte e avaliações; cada item pode ser marcado como lido.
 - `/app/meus-pacotes` lista os pacotes ativos, validade e disciplinas.
 - `/app/curso/[courseId]` mostra módulos, aulas, progresso e o botão de continuar.
 - `/app/curso/[courseId]/aula/[lessonId]` entrega o player, materiais, navegação e conclusão.
@@ -248,7 +250,7 @@ app/
   (public)/          Homepage, catálogo, concursos, blog, como produzimos, depoimentos, sobre, contato, checkout, pedido e páginas legais
   (public)/design-system/  Vitrine do design system e patterns
   (auth)/            Entrar, criar conta, recuperar e redefinir senha
-  (app)/app/         Dashboard, meus pacotes, materiais, pedidos, suporte, segurança, curso, aula e perfil
+  (app)/app/         Dashboard, meus pacotes, materiais, pedidos, notificações, suporte, segurança, curso, aula e perfil
   admin/             Painel de conteúdo, catálogo, alunos, pedidos, cupons, relatórios e suporte
   api/admin/         Assinatura de upload e Direct Creator Upload do Stream
   api/checkout/      Cotação e criação de pedido
@@ -335,6 +337,7 @@ Migrações aplicadas:
 9. `20261129180000_product_reviews.sql` — avaliações reais com moderação.
 10. `20261129181000_optimize_review_policies.sql` — políticas de leitura e moderação de avaliações.
 11. `20261129210000_support_requests.sql` — solicitações de suporte com status, RLS e fila administrativa.
+12. `20261129220000_notification_reads.sql` — estado de leitura das notificações derivadas da conta.
 
 > **Importante:** o MCP do Supabase conectado a este ambiente aponta para o projeto `flashcards-premium`, que tem dados de produção. **Não aplique as migrações nele.**
 
