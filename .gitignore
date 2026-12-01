@@ -35,3 +35,8 @@ next-env.d.ts
 # artefatos locais
 project.zip
 .DS_Store
+
+# teste de vídeo
+/video/node_modules
+/video/out
+/video/.env

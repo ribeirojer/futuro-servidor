@@ -1,0 +1,20 @@
+{
+  "name": "futuro-servidor-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:google-tts": "node test-google-tts.mjs",
+    "compare:voices": "node compare-voices.mjs",
+    "compare:premium": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local compare-premium-voices.mjs",
+    "compare:openai-hd": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local compare-openai-hd.mjs",
+    "compare:azure-hd": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local compare-azure-hd.mjs",
+    "build:pilot": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local build-pilot.mjs",
+    "build:lesson": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local build-pilot.mjs",
+    "build:colocacao": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local build-pilot.mjs --aula aulas/lingua-portuguesa-see-sp/colocacao-pronominal/roteiro.md --out colocacao-pronominal --preview",
+    "captions:pilot": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local make-captions.mjs",
+    "stream:upload": "node --env-file-if-exists=.env --env-file-if-exists=../.env.local upload-stream.mjs"
+  },
+  "dependencies": {
+    "google-tts-api": "^2.0.2"
+  }
+}

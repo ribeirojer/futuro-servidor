@@ -363,6 +363,10 @@ Como os vídeos ainda serão produzidos, o desenvolvimento usa conteúdo de demo
 - Guardar os arquivos originais fora do Stream (backup e reedição).
 - Subir um vídeo piloto na Etapa 1 para validar encoding, legenda e token assinado.
 
+> **Planos por disciplina:** `docs/conteudo/prf/` — núcleo de 160h, vertical de 120h e planos detalhados das 10 disciplinas do núcleo (480 aulas, 20 min cada). O `prf-core-160h.xlsx` tem uma aba por disciplina e abas detalhadas (`01b` a `10b`).
+>
+> **Planos SEE SP:** `docs/conteudo/see-sp/` — Gestão de Sala de Aula (10h) + Língua Portuguesa (54h), combo de 64h. Edital PEFM nº 01/2026 (FGV), inscrições até 15/02/2027.
+
 ---
 
 ## 7. Rotas e telas

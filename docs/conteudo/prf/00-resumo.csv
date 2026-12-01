@@ -1,0 +1,21 @@
+﻿Bloco;Disciplina;Código;Horas;Aulas;Módulos;Itens PRF 2021;% da prova;Prioridade;Status
+Core;Língua Portuguesa;LP;30;90;15;18;0.1500;1;Não iniciado
+Core;Raciocínio Lógico-Matemático;RLM;20;60;10;6;0.0500;2;Não iniciado
+Core;Informática;INF;15;45;8;7;0.0583;2;Não iniciado
+Core;Ética e Cidadania;ETI;10;30;5;6;0.0500;2;Não iniciado
+Core;Direito Constitucional;CONST;20;60;10;7;0.0583;1;Não iniciado
+Core;Direito Administrativo;ADM;20;60;10;7;0.0583;1;Não iniciado
+Core;Direito Penal;PEN;15;45;8;5;0.0417;1;Não iniciado
+Core;Direito Processual Penal;PP;15;45;8;5;0.0417;1;Não iniciado
+Core;Legislação Especial;LEG;10;30;5;6;0.0500;2;Não iniciado
+Core;Direitos Humanos;DH;5;15;3;5;0.0417;3;Não iniciado
+Subtotal;Núcleo policial/judicial;CORE;160;480;82;72;0.6000;;
+Vertical;Legislação de Trânsito;TRA;40;120;20;30;0.2500;1;Não iniciado
+Vertical;Física;FIS;15;45;8;5;0.0417;2;Não iniciado
+Vertical;Geopolítica;GEO;10;30;5;5;0.0417;2;Não iniciado
+Vertical;Língua Estrangeira;LING;5;15;3;8;0.0667;3;Não iniciado
+Vertical;Redação/discursiva;RED;10;30;5;0;;2;Não iniciado
+Vertical;Aprofundamento jurídico;APR;20;60;10;0;;2;Não iniciado
+Vertical;Revisão/questões/simulados;REV;20;60;10;0;;2;Não iniciado
+Subtotal;Vertical PRF;VERT;120;360;61;48;0.4000;;
+Total;Pacote PRF;PRF;280;840;143;120;1.0000;;
