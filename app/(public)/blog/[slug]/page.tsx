@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
+import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/patterns/page-header'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { blogPosts, getBlogPost } from '@/lib/blog'
 import styles from './post.module.css'
@@ -65,7 +64,6 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 export default async function BlogPostPage({ params }: PostPageProps) {
   const { slug } = await params
   const post = getBlogPost(slug)
-  const user = await getOptionalUser()
 
   if (!post) notFound()
 
@@ -129,8 +127,6 @@ export default async function BlogPostPage({ params }: PostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/blog" backLabel="Voltar para o blog" />
-
       <main className={styles.content}>
         <PageHeader
           breadcrumb={
@@ -227,15 +223,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           </aside>
         </div>
 
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/blog">Blog</Link> · <Link href="/concursos">Concursos</Link> ·{' '}
-            <Link href="/como-produzimos">Como produzimos</Link> · <Link href="/contato">Contato</Link>
-          </span>
-        </footer>
+        <NewsletterForm source="blog" headingLevel={2} />
       </main>
     </div>
   )

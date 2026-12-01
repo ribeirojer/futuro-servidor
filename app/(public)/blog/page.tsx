@@ -4,8 +4,7 @@ import { ArrowRight, BookOpen, Sparkles } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { EmptyState } from '@/components/patterns/state-panel'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
+import { NewsletterForm } from '@/components/newsletter-form'
 import { brand } from '@/lib/brand'
 import { blogPosts, featuredBlogPost } from '@/lib/blog'
 import styles from './blog.module.css'
@@ -42,7 +41,6 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
 })
 
 export default async function BlogPage() {
-  const user = await getOptionalUser()
   const baseUrl = brand.url.replace(/\/$/, '')
   const featured = featuredBlogPost
   const rest = blogPosts.filter((post) => post.slug !== featured.slug)
@@ -72,8 +70,6 @@ export default async function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
-
       <main className={styles.content}>
         <PageHeader
           kicker="Blog"
@@ -175,15 +171,7 @@ export default async function BlogPage() {
           </>
         )}
 
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/concursos">Concursos</Link> · <Link href="/catalogo">Preparatórios</Link>{' '}
-            · <Link href="/como-produzimos">Como produzimos</Link> · <Link href="/faq">FAQ</Link>
-          </span>
-        </footer>
+        <NewsletterForm source="blog" headingLevel={2} />
       </main>
     </div>
   )

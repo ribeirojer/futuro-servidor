@@ -9,18 +9,16 @@ import {
   Clock3,
   CreditCard,
   FileText,
-  Menu,
   PlayCircle,
   RefreshCw,
   ShieldCheck,
   Video,
 } from 'lucide-react'
 import { brand } from '@/lib/brand'
-import { getOptionalUser } from '@/lib/auth/session'
 import { getCatalogExams } from '@/lib/catalog'
 import { demoExams } from '@/lib/catalog-demo'
 import { catalogStatusLabel } from '@/lib/catalog-types'
-import { MobileMenu } from './mobile-menu'
+import { NewsletterForm } from '@/components/newsletter-form'
 import styles from './home.module.css'
 
 export const metadata: Metadata = {
@@ -29,14 +27,6 @@ export const metadata: Metadata = {
     'Preparatórios para concursos públicos organizados pelo edital, com aulas em vídeo, materiais e uma trilha para acompanhar sua evolução até a prova.',
   alternates: { canonical: '/' },
 }
-
-const nav = [
-  { label: 'Preparatórios', href: '/catalogo' },
-  { label: 'Concursos', href: '/concursos' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Sobre', href: '/sobre' },
-  { label: 'Dúvidas', href: '#faq' },
-]
 
 const heroMethod = [
   'Edital organizado',
@@ -166,7 +156,7 @@ function ChairLarge({
 }
 
 export default async function HomePage() {
-  const [exams, user] = await Promise.all([getCatalogExams(), getOptionalUser()])
+  const exams = await getCatalogExams()
   const featuredExam = exams[0] ?? demoExams[0]!
   const compactExams = (exams.length ? exams : demoExams).slice(1, 3)
   const hasCompactPair = compactExams.length === 2
@@ -188,66 +178,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className={styles.page}>
-        <a href="#conteudo" className={styles.skipLink}>
-          Pular para o conteúdo
-        </a>
-
-        <header className={styles.header}>
-          <div className={styles.headerInner}>
-            <Link href="/" className={styles.logo} aria-label="Futuro Servidor — início">
-              <Image
-                src="/brand/logo-dark.svg"
-                alt="Futuro Servidor"
-                width={220}
-                height={62}
-                priority
-              />
-            </Link>
-
-            <nav className={styles.nav} aria-label="Navegação principal">
-              {nav.map((item) => (
-                <Link key={item.href} href={item.href} className={styles.navLink}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className={styles.headerActions}>
-              <Link href={user ? '/app' : '/entrar'} className={styles.loginLink}>
-                {user ? 'Minha área' : 'Entrar'}
-              </Link>
-              <Link
-                href={user ? '/app' : '/catalogo'}
-                className={`${styles.primaryButton} ${styles.headerCta}`}
-              >
-                {user ? 'Continuar estudando' : 'Começar agora'}{' '}
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-
-            <MobileMenu className={styles.mobileMenu}>
-              <summary className={styles.mobileSummary}>
-                <Menu size={16} aria-hidden="true" /> Menu
-              </summary>
-              <div className={styles.mobilePanel}>
-                {nav.map((item) => (
-                  <Link key={item.href} href={item.href} className={styles.mobileLink}>
-                    {item.label}
-                  </Link>
-                ))}
-                <div className={styles.mobileDivider} />
-                <Link href={user ? '/app' : '/entrar'} className={styles.mobileLink}>
-                  {user ? 'Minha área' : 'Entrar'}
-                </Link>
-                <Link href={user ? '/app' : '/catalogo'} className={styles.mobileCta}>
-                  {user ? 'Continuar estudando' : 'Começar agora'}
-                </Link>
-              </div>
-            </MobileMenu>
-          </div>
-        </header>
-
-        <main id="conteudo">
+        <main>
           <section className={styles.hero} aria-labelledby="hero-title">
             <div className={styles.heroInner}>
               <div className={styles.heroCopy}>
@@ -723,6 +654,8 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
+
+              <NewsletterForm source="home" headingLevel={3} />
             </div>
           </section>
 
@@ -818,64 +751,6 @@ export default async function HomePage() {
             </div>
           </section>
         </main>
-
-        <footer className={styles.footer}>
-          <div className={styles.footerInner}>
-            <div className={styles.footerBrand}>
-              <Image
-                src="/brand/logo-dark.svg"
-                alt="Futuro Servidor"
-                width={220}
-                height={62}
-              />
-              <p>
-                Preparação para concursos públicos com método, conteúdo sério e uma comunidade
-                que leva o serviço público a sério.
-              </p>
-              <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>
-            </div>
-
-            <div className={styles.footerColumns}>
-              <div className={styles.footerColumn}>
-                <strong>Estudar</strong>
-                <Link href="/catalogo">Preparatórios</Link>
-                <Link href="/concursos">Concursos</Link>
-                <Link href="/blog">Blog</Link>
-                <Link href="/#como-funciona">Como funciona</Link>
-                <Link href="/#a-cadeira">A cadeira</Link>
-                <Link href="/faq">Dúvidas</Link>
-              </div>
-              <div className={styles.footerColumn}>
-                <strong>Institucional</strong>
-                <Link href="/sobre">Sobre</Link>
-                <Link href="/depoimentos">Depoimentos</Link>
-                <Link href="/como-produzimos">Como produzimos</Link>
-                <Link href="/ajuda">Ajuda</Link>
-                <Link href="/contato">Contato</Link>
-                <Link href="/termos">Termos de uso</Link>
-                <Link href="/privacidade">Privacidade</Link>
-              </div>
-              <div className={styles.footerColumn}>
-                <strong>Acesso</strong>
-                {user ? (
-                  <>
-                    <Link href="/app">Minha área</Link>
-                    <Link href="/app/perfil">Meu perfil</Link>
-                  </>
-                ) : (
-                  <>
-                    <Link href="/entrar">Entrar</Link>
-                    <Link href="/criar-conta">Criar conta</Link>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className={styles.footerBottom}>
-            <span>© 2026 Futuro Servidor. Escola de concursos.</span>
-            <span>Feito para quem vai servir.</span>
-          </div>
-        </footer>
       </div>
     </>
   )
