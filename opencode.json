@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "oauth": {
+          "scope": "offline_access user:read account:read stream.read stream.write stream.metadata_read"
+        }
+      }
+    }
+  }
+}
