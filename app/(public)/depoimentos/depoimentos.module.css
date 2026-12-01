@@ -30,7 +30,7 @@
 
 .average {
   color: var(--ds-text-strong);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: 40px;
   font-weight: var(--ds-weight-regular);
   letter-spacing: -0.04em;
@@ -149,7 +149,7 @@
 
 .stepNumber {
   color: var(--ds-accent);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: var(--ds-text-lg);
   line-height: 1;
 }

@@ -60,7 +60,7 @@
 
 .brandTitle {
   margin: 18px 0 16px;
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: clamp(38px, 5vw, 62px);
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-tight);
@@ -150,7 +150,7 @@
 .title {
   margin: 12px 0 8px;
   color: var(--ds-text-strong);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: clamp(1.75rem, 3.2vw, 2.25rem);
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-tight);

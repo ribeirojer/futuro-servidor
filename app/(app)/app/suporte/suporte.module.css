@@ -16,7 +16,7 @@
 .formHead h2 {
   margin: 9px 0 6px;
   color: var(--ds-text-strong);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: var(--ds-text-2xl);
   font-weight: var(--ds-weight-regular);
   letter-spacing: -0.03em;

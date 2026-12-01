@@ -55,7 +55,7 @@
   max-width: 22ch;
   margin: 0;
   color: var(--ds-text-strong);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: clamp(28px, 4vw, 42px);
   font-weight: var(--ds-weight-regular);
   letter-spacing: -0.03em;

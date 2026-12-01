@@ -58,7 +58,7 @@
 
 .title {
   margin: 12px 0 8px;
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: clamp(28px, 4vw, 38px);
   font-weight: 400;
   line-height: 1.08;

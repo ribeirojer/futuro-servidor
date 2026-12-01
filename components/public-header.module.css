@@ -225,6 +225,7 @@
   }
 
   .logo img {
+    width: auto;
     height: 26px;
   }
 }

@@ -55,7 +55,7 @@
   max-width: 12ch;
   margin: 18px 0 12px;
   color: var(--ds-text-strong);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-tight);

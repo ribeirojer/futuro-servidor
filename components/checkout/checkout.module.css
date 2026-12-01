@@ -397,7 +397,7 @@
 
 .summaryTitle {
   margin: 13px 0 5px;
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: 24px;
   font-weight: 400;
   line-height: 1.1;
@@ -543,7 +543,7 @@
 
 .alreadyTitle {
   margin: 10px 0 7px;
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: 28px;
   font-weight: 400;
   letter-spacing: -0.8px;

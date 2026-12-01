@@ -87,7 +87,7 @@
   width: 22px;
   flex-shrink: 0;
   color: var(--ds-accent);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
   font-size: 15px;
   line-height: 1;
 }
