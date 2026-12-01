@@ -1474,7 +1474,7 @@
   max-width: 66ch;
   margin: 10px 0 14px;
   color: var(--ink);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--ds-font-serif);
   font-size: clamp(18px, 2vw, 22px);
   font-style: italic;
   line-height: 1.55;
@@ -1537,7 +1537,7 @@
 .storyQuote {
   margin: 16px 0 24px;
   color: var(--ink);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--ds-font-serif);
   font-size: clamp(30px, 3.6vw, 46px);
   font-style: italic;
   line-height: 1.2;

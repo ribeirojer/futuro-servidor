@@ -63,7 +63,7 @@
 .quote {
   margin: 0;
   color: var(--ds-text-muted);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--ds-font-serif);
   font-size: var(--ds-text-sm);
   line-height: var(--ds-leading-relaxed);
 }

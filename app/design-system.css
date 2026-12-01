@@ -83,7 +83,7 @@
 
   /* Typography */
   --ds-font-sans: 'Lexend', 'Inter', Arial, sans-serif;
-  --ds-font-serif: Georgia, 'Times New Roman', serif;
+  --ds-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
   --ds-text-xs: 0.75rem;
   --ds-text-sm: 0.875rem;

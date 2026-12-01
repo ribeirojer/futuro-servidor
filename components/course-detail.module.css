@@ -336,7 +336,7 @@
   max-width: 68ch;
   margin: 10px 0 14px;
   color: var(--ds-text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--ds-font-serif);
   font-size: var(--ds-text-lg);
   line-height: 1.7;
 }
