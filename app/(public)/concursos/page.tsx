@@ -4,8 +4,6 @@ import { ArrowRight } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { EmptyState } from '@/components/patterns/state-panel'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { getCatalogExams } from '@/lib/catalog'
 import { catalogStatusLabel, catalogStatusTone } from '@/lib/catalog-types'
@@ -74,7 +72,7 @@ function groupExams(exams: CatalogExam[]) {
 }
 
 export default async function ExamsHubPage() {
-  const [exams, user] = await Promise.all([getCatalogExams(), getOptionalUser()])
+  const exams = await getCatalogExams()
   const grouped = groupExams(exams)
   const baseUrl = brand.url.replace(/\/$/, '')
 
@@ -126,8 +124,6 @@ export default async function ExamsHubPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
-
       <main className={styles.content}>
         <PageHeader
           kicker="Concursos"
@@ -242,16 +238,6 @@ export default async function ExamsHubPage() {
             </section>
           </>
         )}
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/catalogo">Preparatórios</Link> · <Link href="/sobre">Sobre</Link> ·{' '}
-            <Link href="/faq">FAQ</Link> · <Link href="/contato">Contato</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

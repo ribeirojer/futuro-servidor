@@ -4,7 +4,6 @@ import { ArrowRight, MessageSquareQuote, Star } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
 import { EmptyState } from '@/components/patterns/state-panel'
-import { PublicHeader } from '@/components/public-header'
 import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { averageRating, getPublishedSiteReviews } from '@/lib/reviews'
@@ -130,8 +129,6 @@ export default async function TestimonialsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
-
       <main className={styles.content}>
         <PageHeader
           kicker="Depoimentos"
@@ -260,17 +257,6 @@ export default async function TestimonialsPage() {
             </div>
           ) : null}
         </section>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/sobre">Sobre</Link> · <Link href="/como-produzimos">Como produzimos</Link>{' '}
-            · <Link href="/blog">Blog</Link> · <Link href="/faq">FAQ</Link> ·{' '}
-            <Link href="/contato">Contato</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

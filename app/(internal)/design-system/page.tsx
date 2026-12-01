@@ -99,7 +99,7 @@ const principles = [
   },
   {
     title: 'Editorial, não corporativo',
-    text: 'Lexend na interface, Georgia nas citações. Menos “plataforma”, mais escola séria que respeita o tempo de quem estuda.',
+    text: 'Lexend na interface, Newsreader nas citações. Menos “plataforma”, mais escola séria que respeita o tempo de quem estuda.',
   },
   {
     title: 'Acessível por padrão',
@@ -154,10 +154,10 @@ export default function DesignSystemPage() {
           <div>
             <Link href="/" className={styles.brand} aria-label="Futuro Servidor — início">
               <span className={styles.logoDark}>
-                <Image src="/brand/logo-dark.svg" alt="Futuro Servidor" width={220} height={62} />
+                <Image src="/brand/logo-compact-dark.svg" alt="Futuro Servidor" width={220} height={36} />
               </span>
               <span className={styles.logoLight}>
-                <Image src="/brand/logo.svg" alt="Futuro Servidor" width={220} height={62} />
+                <Image src="/brand/logo-compact.svg" alt="Futuro Servidor" width={220} height={36} />
               </span>
             </Link>
             <p className={styles.brandMeta}>Design System · v2.0</p>
@@ -173,6 +173,7 @@ export default function DesignSystemPage() {
             <a href="#estados">Estados</a>
             <a href="#padroes">Padrões</a>
             <Link href="/design-system/patterns">Patterns de produto</Link>
+            <Link href="/design-system/emails">E-mails</Link>
             <a href="#acessibilidade">Acessibilidade</a>
             <a href="#implementacao">Implementação</a>
             <a href="#roadmap">Roadmap</a>
@@ -301,7 +302,7 @@ export default function DesignSystemPage() {
               <span className="ds-kicker">Tipografia</span>
               <h2 className="ds-h2">Duas vozes, um sistema.</h2>
               <p className="ds-body">
-                Lexend carrega a interface com clareza e energia. Georgia entra só em citações e
+                Lexend carrega a interface com clareza e energia. Newsreader entra só em citações e
                 trechos editoriais, para dar peso e humanidade.
               </p>
             </div>
@@ -312,7 +313,7 @@ export default function DesignSystemPage() {
                 <p className={styles.typeFamilySample}>Sua cadeira está esperando.</p>
               </div>
               <div className={styles.typeFamily}>
-                <span className="ds-caption">Editorial · Georgia</span>
+                <span className="ds-caption">Editorial · Newsreader</span>
                 <p className={`${styles.typeFamilySample} ${styles.serifSample}`}>
                   “Você não está estudando para uma prova.”
                 </p>
@@ -761,6 +762,9 @@ export default function DesignSystemPage() {
             <div className={styles.patternsLink}>
               <Link href="/design-system/patterns" className="ds-button ds-button--secondary">
                 Abrir a biblioteca de patterns <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link href="/design-system/emails" className="ds-button ds-button--secondary">
+                Ver os e-mails <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </section>

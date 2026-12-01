@@ -11,8 +11,6 @@ import {
 } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { highlightedFaqItems } from '@/lib/faq'
 import styles from './ajuda.module.css'
@@ -104,12 +102,8 @@ const supportChecklist = [
 ]
 
 export default async function HelpPage() {
-  const user = await getOptionalUser()
-
   return (
     <div className={styles.page}>
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
-
       <main className={styles.content}>
         <PageHeader
           kicker="Central de ajuda"
@@ -252,16 +246,6 @@ export default async function HelpPage() {
             </p>
           </div>
         </section>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/faq">FAQ</Link> · <Link href="/contato">Contato</Link> ·{' '}
-            <Link href="/termos">Termos</Link> · <Link href="/privacidade">Privacidade</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

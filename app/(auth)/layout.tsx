@@ -10,10 +10,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className={styles.brandPanel}>
         <Link href="/" className={styles.brandLogo} aria-label={`${brand.name} — início`}>
           <Image
-            src="/brand/logo-dark.svg"
+            src="/brand/logo-compact-dark.svg"
             alt={brand.name}
             width={220}
-            height={62}
+            height={36}
             priority
           />
         </Link>
@@ -48,7 +48,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <main className={styles.formPanel}>
         <div className={styles.mobileBrand}>
           <Link href="/" aria-label={`${brand.name} — início`}>
-            <Image src="/brand/logo.svg" alt={brand.name} width={180} height={51} priority />
+            <Image src="/brand/logo-compact.svg" alt={brand.name} width={190} height={31} priority />
           </Link>
         </div>
 

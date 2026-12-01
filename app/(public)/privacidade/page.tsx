@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/legal-page'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 
 export const metadata: Metadata = {
@@ -11,15 +10,12 @@ export const metadata: Metadata = {
 }
 
 export default async function PrivacyPage() {
-  const user = await getOptionalUser()
-
   return (
     <LegalPage
-      isAuthenticated={Boolean(user)}
       kicker="Legal · Privacidade"
       title="Política de Privacidade"
       description="Como tratamos seus dados para liberar o acesso, processar pagamentos e melhorar sua experiência de estudo."
-      updatedAt="29 de novembro de 2026"
+      updatedAt="1º de dezembro de 2026"
       sections={[
         {
           id: 'controlador',
@@ -63,6 +59,10 @@ export default async function PrivacyPage() {
                   atendimento.
                 </li>
                 <li>
+                  <strong>Newsletter:</strong> e-mail, data do consentimento e origem da
+                  inscrição, quando você opta por receber avisos de edital e conteúdos.
+                </li>
+                <li>
                   <strong>Técnicos:</strong> endereço IP, navegador, dispositivo, data e hora
                   de acesso, logs de segurança e eventos de erro.
                 </li>
@@ -86,8 +86,18 @@ export default async function PrivacyPage() {
                 <li>registrar progresso, recomendar próximos passos e melhorar a experiência;</li>
                 <li>cumprir obrigações legais, fiscais, regulatórias e de prevenção a fraude;</li>
                 <li>enviar comunicações operacionais e, quando autorizado, promoções;</li>
+                <li>
+                  enviar avisos de editais e conteúdos, quando você confirma a inscrição na
+                  newsletter;
+                </li>
                 <li>proteger a plataforma, investigar abusos e manter logs de segurança.</li>
               </ul>
+              <p>
+                A inscrição na newsletter é opcional. Usamos o seu e-mail para enviar os
+                avisos e o checklist, com base no consentimento. A inscrição só é ativada
+                depois da confirmação por e-mail, e o descadastro pode ser feito a qualquer
+                momento pelo link presente em cada mensagem.
+              </p>
               <p>
                 As bases legais podem ser a execução do contrato, o cumprimento de obrigação
                 legal, o legítimo interesse, o consentimento e o exercício regular de
@@ -128,7 +138,7 @@ export default async function PrivacyPage() {
                 <li><strong>Supabase:</strong> banco de dados, autenticação e armazenamento;</li>
                 <li><strong>Vercel:</strong> hospedagem e infraestrutura do site;</li>
                 <li><strong>Cloudflare Stream:</strong> hospedagem e entrega de vídeos;</li>
-                <li><strong>Resend:</strong> envio de e-mails transacionais;</li>
+                <li><strong>Resend:</strong> envio de e-mails transacionais e de newsletter;</li>
                 <li><strong>Google:</strong> login com Google, quando essa opção estiver habilitada;</li>
                 <li><strong>Ferramentas de análise:</strong> métricas agregadas de uso e desempenho.</li>
               </ul>

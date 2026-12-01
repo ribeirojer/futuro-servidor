@@ -95,7 +95,7 @@ export function OrderStatus({
   const header = (
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="Futuro Servidor — início">
-        <Image src="/brand/logo.svg" alt="Futuro Servidor" width={190} height={54} priority />
+        <Image src="/brand/logo-compact.svg" alt="Futuro Servidor" width={190} height={31} priority />
       </Link>
       <Link href={backHref} className={styles.back}>
         <ArrowLeft size={14} aria-hidden="true" /> {backLabel}

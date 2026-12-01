@@ -3,8 +3,6 @@ import Link from 'next/link'
 import { ArrowRight, Check, FileText, Mic2, ScanSearch, Sparkles, Workflow } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import styles from './como-produzimos.module.css'
 
@@ -75,7 +73,6 @@ const humanDoes = [
 ]
 
 export default async function HowWeProducePage() {
-  const user = await getOptionalUser()
   const baseUrl = brand.url.replace(/\/$/, '')
 
   const pageJsonLd = {
@@ -116,8 +113,6 @@ export default async function HowWeProducePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
-
       <main className={styles.content}>
         <PageHeader
           kicker="Bastidores"
@@ -228,16 +223,6 @@ export default async function HowWeProducePage() {
             </Link>
           </div>
         </section>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/blog">Blog</Link> · <Link href="/sobre">Sobre</Link> ·{' '}
-            <Link href="/faq">FAQ</Link> · <Link href="/contato">Contato</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

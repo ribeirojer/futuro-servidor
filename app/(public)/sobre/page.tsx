@@ -4,9 +4,6 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Check, ExternalLink, Target, Users } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
-import { brand } from '@/lib/brand'
 import styles from './sobre.module.css'
 
 export const metadata: Metadata = {
@@ -35,11 +32,8 @@ const principles = [
 ]
 
 export default async function AboutPage() {
-  const user = await getOptionalUser()
-
   return (
     <div className={styles.page}>
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
       <main className={styles.content}>
         <PageHeader
           kicker="Sobre o Futuro Servidor"
@@ -156,16 +150,6 @@ export default async function AboutPage() {
             </Link>
           </div>
         </section>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/ajuda">Ajuda</Link> · <Link href="/faq">FAQ</Link> ·{' '}
-            <Link href="/termos">Termos</Link> · <Link href="/privacidade">Privacidade</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

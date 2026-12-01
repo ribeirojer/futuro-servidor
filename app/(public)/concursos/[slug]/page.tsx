@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CourseDetail } from '@/components/course-detail'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { getCatalogExamPage } from '@/lib/catalog'
 import { getCourseFaq } from '@/lib/course-faq'
@@ -52,10 +50,7 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
 
 export default async function ExamPage({ params }: ExamPageProps) {
   const { slug } = await params
-  const [{ exam, related }, user] = await Promise.all([
-    getCatalogExamPage(slug),
-    getOptionalUser(),
-  ])
+  const { exam, related } = await getCatalogExamPage(slug)
 
   if (!exam) notFound()
 
@@ -132,11 +127,6 @@ export default async function ExamPage({ params }: ExamPageProps) {
 
   return (
     <>
-      <PublicHeader
-        isAuthenticated={Boolean(user)}
-        backHref="/concursos"
-        backLabel="Voltar para concursos"
-      />
       <CourseDetail exam={exam} related={related} reviews={reviews} />
       <script
         type="application/ld+json"

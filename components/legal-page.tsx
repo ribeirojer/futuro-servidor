@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
-import { PublicHeader } from '@/components/public-header'
 import { brand } from '@/lib/brand'
 import styles from './legal-page.module.css'
 
@@ -13,14 +12,12 @@ export type LegalSection = {
 }
 
 export function LegalPage({
-  isAuthenticated,
   kicker,
   title,
   description,
   updatedAt,
   sections,
 }: {
-  isAuthenticated: boolean
   kicker: string
   title: string
   description: string
@@ -29,7 +26,6 @@ export function LegalPage({
 }) {
   return (
     <div className={styles.page}>
-      <PublicHeader isAuthenticated={isAuthenticated} />
       <main className={styles.content}>
         <PageHeader
           breadcrumb={
@@ -68,16 +64,6 @@ export function LegalPage({
             ))}
           </article>
         </div>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            Dúvidas sobre este documento?{' '}
-            <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>
-          </span>
-        </footer>
       </main>
     </div>
   )

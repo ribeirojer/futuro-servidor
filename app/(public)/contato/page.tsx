@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Clock3, LifeBuoy, ShieldCheck } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
-import { PublicHeader } from '@/components/public-header'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 import { ContactForm } from './contact-form'
 import styles from './contato.module.css'
@@ -16,11 +14,8 @@ export const metadata: Metadata = {
 }
 
 export default async function ContactPage() {
-  const user = await getOptionalUser()
-
   return (
     <div className={styles.page}>
-      <PublicHeader isAuthenticated={Boolean(user)} backHref="/" backLabel="Voltar para a home" />
       <main className={styles.content}>
         <PageHeader
           kicker="Contato"
@@ -72,16 +67,6 @@ export default async function ContactPage() {
             </section>
           </aside>
         </div>
-
-        <footer className={styles.footer}>
-          <span>
-            {brand.name} · {brand.descriptor}
-          </span>
-          <span>
-            <Link href="/sobre">Sobre</Link> · <Link href="/termos">Termos</Link> ·{' '}
-            <Link href="/privacidade">Privacidade</Link>
-          </span>
-        </footer>
       </main>
     </div>
   )

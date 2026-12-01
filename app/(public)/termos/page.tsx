@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/legal-page'
-import { getOptionalUser } from '@/lib/auth/session'
 import { brand } from '@/lib/brand'
 
 export const metadata: Metadata = {
@@ -11,11 +10,8 @@ export const metadata: Metadata = {
 }
 
 export default async function TermsPage() {
-  const user = await getOptionalUser()
-
   return (
     <LegalPage
-      isAuthenticated={Boolean(user)}
       kicker="Legal · Termos"
       title="Termos de Uso"
       description="As regras para usar a plataforma, comprar um preparatório e estudar com o Futuro Servidor."
