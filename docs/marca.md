@@ -224,6 +224,7 @@ Usar com moderação. A linha é um detalhe, não o logo.
 
 - Remetente: **Futuro Servidor**.
 - Assuntos claros e humanos: “Seu acesso está liberado”, “Sua aula está esperando”.
+- Layout e tokens: `lib/email/layout.ts` e `lib/email/theme.ts`; prévia em `/design-system/emails`.
 - Rodapé com domínio, endereço e canal de privacidade.
 
 ### 10.3 Redes sociais

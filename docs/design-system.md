@@ -11,7 +11,7 @@
 
 1. **Hierarquia antes de borda.** Canvas, sidebar, surface e raised já criam profundidade. A borda entra só quando a diferença de superfície não resolve.
 2. **Contraste com propósito.** Laranja é ação, progresso e atenção. Azul é confiança e link. O resto fica quieto.
-3. **Editorial, não corporativo.** Lexend na interface, Georgia em citações. Menos “plataforma”, mais escola séria que respeita o tempo de quem estuda.
+3. **Editorial, não corporativo.** Lexend na interface, Newsreader em citações. Menos “plataforma”, mais escola séria que respeita o tempo de quem estuda.
 4. **Acessível por padrão.** Contraste, foco visível, alvos de toque e movimento reduzido fazem parte do contrato.
 5. **Uma decisão nova precisa de contrato.** Antes de criar variante, estado ou componente, verifique se o existente resolve. Se não resolver, documente a API antes de usar.
 
@@ -154,7 +154,7 @@ Ativado por `.light-mode` ou `[data-theme="light"]`.
 | Família | Uso |
 |---|---|
 | **Lexend** | Interface, títulos, botões, dados |
-| **Georgia** | Citações e trechos editoriais |
+| **Newsreader** | Citações e trechos editoriais |
 
 ### 4.1 Escala de produto
 
@@ -462,9 +462,12 @@ A vitrine `/design-system` é `noindex` e não aparece na navegação pública. 
 | `app/design-system.css` | Tokens, ponte shadcn/legado e classes `.ds-*` |
 | `app/globals.css` | CSS legado e base do Tailwind/shadcn |
 | `app/(public)/home.module.css` | Homepage |
-| `app/(public)/design-system/` | Vitrine, copy-token e theme-toggle |
+| `app/(internal)/design-system/` | Vitrine, copy-token e theme-toggle |
+| `app/(internal)/design-system/emails/` | Vitrine dos e-mails transacionais |
 | `docs/design-system.md` | Esta documentação |
-| `lib/brand.ts` | Valores concretos para e-mail, OG e exports |
+| `lib/brand.ts` | Valores concretos da marca para OG e exports |
+| `lib/email/theme.ts` | Tokens do tema claro fixados para e-mail |
+| `lib/email/layout.ts` | Cabeçalho, CTA, detalhes e rodapé dos e-mails |
 
 ### Ordem de importação
 
@@ -501,7 +504,23 @@ Os utilitários do shadcn (`bg-primary`, `text-foreground`, `border-border`, `ri
 
 ### Marca e tokens
 
-`lib/brand.ts` guarda hex concretos para e-mail, OG e exports. `app/design-system.css` guarda os tokens da UI. Ao mudar a paleta, atualize os dois e rode a vitrine.
+`lib/brand.ts` guarda hex concretos para OG e exports. `lib/email/theme.ts` guarda os tokens do tema claro fixados para e-mail. `app/design-system.css` guarda os tokens da UI. Ao mudar a paleta, atualize os três e rode a vitrine.
+
+### E-mails
+
+Clientes de e-mail não leem `var(--ds-*)` nem CSS Modules. Por isso `lib/email/theme.ts` fixa os valores do tema claro e `lib/email/layout.ts` monta a composição com tabelas e estilos inline.
+
+Contrato:
+
+- 560 px de largura, corpo de 16 px e apoio de 14 px.
+- Tema claro fixo: canvas `#F5F7FB`, superfície `#FFFFFF`, superfície suave `#F8FAFC` e cabeçalho `#0F172A`.
+- Linha laranja de 3 px entre cabeçalho e conteúdo; um CTA laranja por mensagem, com texto `--ds-accent-contrast`.
+- Links em blue-600 no claro para manter AA sobre superfície e elevação.
+- `color-scheme: light` declarado; `bgcolor` nos blocos principais para clientes que ignoram CSS.
+- Prévia na caixa de entrada e assunto próprios.
+- Rodapé com domínio, privacidade, suporte e descadastro quando houver.
+- Sem CSS externo, imagem de marca decorativa (o wordmark é texto) e nenhum conteúdo essencial depende de imagem.
+- Ao mudar os tokens do tema claro, atualize `lib/email/theme.ts` e confira `/design-system/emails`.
 
 ---
 
