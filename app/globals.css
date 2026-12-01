@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
@@ -8,4 +7,4 @@
   --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --radius-sm: calc(var(--radius) * .6); --radius-md: calc(var(--radius) * .8); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) * 1.4);
 }
 :root{color-scheme:dark;--background:#0f172a;--foreground:#e7edf7;--card:#172338;--card-foreground:#e7edf7;--popover:#1e293b;--popover-foreground:#e7edf7;--primary:#f97316;--primary-foreground:#fff7ed;--secondary:#1e293b;--secondary-foreground:#cbd5e1;--muted:#1e293b;--muted-foreground:#8493a9;--accent:#1e293b;--accent-foreground:#e7edf7;--destructive:#ef4444;--border:#263449;--input:#263449;--ring:#2563eb;--radius:.65rem}
-*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:'Lexend',Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}button,select{font:inherit}button{color:inherit;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-lexend,'Lexend'),Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}button,select{font:inherit}button{color:inherit;cursor:pointer}
