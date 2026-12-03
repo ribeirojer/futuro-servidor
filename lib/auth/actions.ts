@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { safeNext } from '@/lib/auth/next'
-import type { AuthState } from '@/lib/auth/types'
+import type { AuthFieldErrors, AuthState } from '@/lib/auth/types'
 
 const emailSchema = z
   .string()
@@ -25,6 +25,25 @@ function firstError(error: z.ZodError) {
   return error.issues[0]?.message ?? 'Dados inválidos. Revise os campos.'
 }
 
+function fieldErrors(error: z.ZodError): AuthFieldErrors {
+  const result: AuthFieldErrors = {}
+
+  for (const issue of error.issues) {
+    const field = issue.path[0]
+    if (
+      (field === 'email' ||
+        field === 'password' ||
+        field === 'fullName' ||
+        field === 'confirmPassword') &&
+      !result[field]
+    ) {
+      result[field] = issue.message
+    }
+  }
+
+  return result
+}
+
 function getBaseUrl() {
   return (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000').replace(/\/$/, '')
 }
@@ -36,18 +55,49 @@ export async function signIn(_prevState: AuthState, formData: FormData): Promise
   })
 
   if (!parsed.success) {
-    return { error: firstError(parsed.error) }
+    return { fieldErrors: fieldErrors(parsed.error) }
   }
 
   const supabase = await createClient()
-  const { error } = await supabase.auth.signInWithPassword(parsed.data)
 
-  if (error) {
+  let authError: { message: string } | null = null
+  try {
+    const { error } = await supabase.auth.signInWithPassword(parsed.data)
+    authError = error
+  } catch {
     return {
-      error:
-        error.message === 'Invalid login credentials'
-          ? 'E-mail ou senha inválidos.'
-          : 'Não foi possível entrar. Tente novamente.',
+      errorCode: 'connection',
+      error: 'Não foi possível conectar. Verifique sua internet e tente novamente.',
+    }
+  }
+
+  if (authError) {
+    const message = authError.message.toLowerCase()
+
+    if (authError.message === 'Invalid login credentials') {
+      return {
+        errorCode: 'credentials',
+        error: 'E-mail ou senha não conferem. Confira os dados ou recupere seu acesso.',
+      }
+    }
+
+    if (message.includes('email not confirmed')) {
+      return {
+        errorCode: 'unconfirmed',
+        error: 'Confirme seu e-mail para entrar. Verifique a caixa de entrada.',
+      }
+    }
+
+    if (message.includes('fetch') || message.includes('network')) {
+      return {
+        errorCode: 'connection',
+        error: 'Não foi possível conectar. Verifique sua internet e tente novamente.',
+      }
+    }
+
+    return {
+      errorCode: 'unknown',
+      error: 'Não foi possível entrar. Tente novamente em instantes.',
     }
   }
 
@@ -110,18 +160,20 @@ export async function signUp(_prevState: AuthState, formData: FormData): Promise
 export async function signInWithGoogle(formData: FormData) {
   const supabase = await createClient()
   const next = safeNext(formData.get('next'))
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: `${getBaseUrl()}/auth/callback?next=${encodeURIComponent(next)}`,
-    },
-  })
+  const result = await supabase.auth
+    .signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${getBaseUrl()}/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    })
+    .catch(() => null)
 
-  if (error || !data.url) {
-    redirect('/entrar?error=google')
+  if (!result || result.error || !result.data.url) {
+    redirect(`/entrar?error=google&next=${encodeURIComponent(next)}`)
   }
 
-  redirect(data.url)
+  redirect(result.data.url)
 }
 
 export async function requestPasswordReset(
@@ -135,8 +187,11 @@ export async function requestPasswordReset(
   }
 
   const supabase = await createClient()
+  const next = safeNext(formData.get('next'))
+  const resetPath = `/redefinir-senha?next=${encodeURIComponent(next)}`
+
   await supabase.auth.resetPasswordForEmail(parsed.data, {
-    redirectTo: `${getBaseUrl()}/auth/callback?next=/redefinir-senha`,
+    redirectTo: `${getBaseUrl()}/auth/callback?next=${encodeURIComponent(resetPath)}`,
   })
 
   return {
@@ -174,7 +229,7 @@ export async function updatePassword(
     return { error: 'Não foi possível alterar a senha. O link pode ter expirado.' }
   }
 
-  redirect('/app')
+  redirect(safeNext(formData.get('next')))
 }
 
 export async function signOut() {

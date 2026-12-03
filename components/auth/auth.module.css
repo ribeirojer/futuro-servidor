@@ -21,19 +21,25 @@
   color: var(--fs-paper-50);
 }
 
-.brandPanel::after {
-  content: '';
+.chairBackdrop {
   position: absolute;
-  right: -120px;
-  bottom: -150px;
-  width: 430px;
-  height: 430px;
-  border: 1px solid rgba(248, 250, 252, 0.08);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 48px rgba(248, 250, 252, 0.03),
-    0 0 0 110px rgba(248, 250, 252, 0.02);
+  right: 32px;
+  bottom: 30px;
+  z-index: 0;
+  width: clamp(190px, 20vw, 280px);
+  height: auto;
   pointer-events: none;
+}
+
+.chairStroke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--fs-paper-50) 24%, transparent);
+  stroke-linecap: round;
+}
+
+.chairDot {
+  fill: var(--fs-orange-500);
+  opacity: 0.9;
 }
 
 .brandLogo {
@@ -171,15 +177,89 @@
   margin-top: 22px;
 }
 
+.fieldHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fieldLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ds-primary);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-semibold);
+  text-decoration: none;
+}
+
+.fieldLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fieldLink:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-xs);
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordInput {
+  padding-right: 44px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-text-subtle);
+  cursor: pointer;
+  transition:
+    background var(--ds-motion-fast) var(--ds-ease-standard),
+    color var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.passwordToggle:hover {
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+}
+
+.passwordToggle:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 1px;
+}
+
+.fieldError {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fieldError svg {
+  flex-shrink: 0;
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .submit {
   width: 100%;
   margin-top: 4px;
-}
-
-.linksRow {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
 }
 
 .link {
@@ -327,5 +407,15 @@
     border: 0;
     background: transparent;
     padding: 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passwordToggle {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
   }
 }

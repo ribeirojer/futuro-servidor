@@ -65,7 +65,7 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
   test('paga com cartão de teste e libera o acesso', async ({ page }) => {
     await page.goto('/entrar')
     await page.getByLabel('E-mail').fill(email)
-    await page.getByLabel('Senha').fill(password)
+    await page.getByLabel('Senha', { exact: true }).fill(password)
     await page.getByRole('button', { name: /^Entrar$/ }).click()
     await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
 
@@ -111,7 +111,7 @@ test.describe('pagamento Mercado Pago (sandbox)', () => {
   test('gera Pix com QR Code e código copia-e-cola', async ({ page }) => {
     await page.goto('/entrar')
     await page.getByLabel('E-mail').fill(email)
-    await page.getByLabel('Senha').fill(password)
+    await page.getByLabel('Senha', { exact: true }).fill(password)
     await page.getByRole('button', { name: /^Entrar$/ }).click()
     await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
 

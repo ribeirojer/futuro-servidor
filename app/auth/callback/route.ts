@@ -16,5 +16,8 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/entrar?error=auth`)
+  const loginUrl = new URL('/entrar', origin)
+  loginUrl.searchParams.set('error', 'auth')
+  loginUrl.searchParams.set('next', next)
+  return NextResponse.redirect(loginUrl)
 }

@@ -6,7 +6,7 @@ import { updatePassword } from '@/lib/auth/actions'
 import type { AuthState } from '@/lib/auth/types'
 import styles from './auth.module.css'
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(
     updatePassword,
     {} satisfies AuthState
@@ -21,6 +21,8 @@ export function ResetPasswordForm() {
       </p>
 
       <form action={formAction} className={styles.form}>
+        <input type="hidden" name="next" value={next} />
+
         <label className="ds-field">
           <span className="ds-label">Nova senha</span>
           <input

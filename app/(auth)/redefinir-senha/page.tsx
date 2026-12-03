@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getOptionalUser } from '@/lib/auth/session'
+import { safeNext } from '@/lib/auth/next'
 import { ResetPasswordForm } from '@/components/auth/reset-password-form'
 import styles from '@/components/auth/auth.module.css'
 
@@ -9,8 +10,15 @@ export const metadata: Metadata = {
   description: 'Defina uma nova senha para sua conta do Futuro Servidor.',
 }
 
-export default async function ResetPasswordPage() {
+export default async function ResetPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>
+}) {
+  const { next } = await searchParams
+  const destination = safeNext(next)
   const user = await getOptionalUser()
+  const recoverHref = `/recuperar-senha?next=${encodeURIComponent(destination)}`
 
   if (!user) {
     return (
@@ -21,7 +29,7 @@ export default async function ResetPasswordPage() {
           Por segurança, os links de recuperação expiram. Solicite um novo para criar sua senha.
         </p>
         <p className={styles.switch}>
-          <Link href="/recuperar-senha" className={styles.link}>
+          <Link href={recoverHref} className={styles.link}>
             Solicitar novo link
           </Link>
         </p>
@@ -29,5 +37,5 @@ export default async function ResetPasswordPage() {
     )
   }
 
-  return <ResetPasswordForm />
+  return <ResetPasswordForm next={destination} />
 }

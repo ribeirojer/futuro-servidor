@@ -50,14 +50,17 @@ test.describe('fluxo de autenticação', () => {
   })
 
   test('login, dashboard, perfil e logout', async ({ page }) => {
-    await page.goto('/app')
-    await expect(page).toHaveURL(/\/entrar\?next=%2Fapp/)
+    await page.goto('/app/perfil')
+    await expect(page).toHaveURL(/\/entrar\?next=%2Fapp%2Fperfil/)
 
     await page.getByLabel('E-mail').fill(email)
-    await page.getByLabel('Senha').fill(password)
+    await page.getByLabel('Senha', { exact: true }).fill(password)
     await page.getByRole('button', { name: /^Entrar$/ }).click()
 
-    await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
+    await expect(page).toHaveURL(/\/app\/perfil$/, { timeout: 15_000 })
+    await expect(page.getByRole('heading', { name: 'Aluno E2E' })).toBeVisible()
+
+    await page.goto('/app')
     await expect(
       page.getByRole('heading', { name: /Bom dia|Boa tarde|Boa noite/ })
     ).toBeVisible()

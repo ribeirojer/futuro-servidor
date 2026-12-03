@@ -7,11 +7,12 @@ import { requestPasswordReset } from '@/lib/auth/actions'
 import type { AuthState } from '@/lib/auth/types'
 import styles from './auth.module.css'
 
-export function RecoverForm() {
+export function RecoverForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(
     requestPasswordReset,
     {} satisfies AuthState
   )
+  const loginHref = `/entrar?next=${encodeURIComponent(next)}`
 
   return (
     <section className={styles.card}>
@@ -22,6 +23,8 @@ export function RecoverForm() {
       </p>
 
       <form action={formAction} className={styles.form}>
+        <input type="hidden" name="next" value={next} />
+
         <label className="ds-field">
           <span className="ds-label">E-mail</span>
           <input
@@ -63,7 +66,7 @@ export function RecoverForm() {
       </form>
 
       <p className={styles.switch}>
-        <Link href="/entrar" className={styles.link}>
+        <Link href={loginHref} className={styles.link}>
           <ArrowLeft size={13} /> Voltar para o login
         </Link>
       </p>

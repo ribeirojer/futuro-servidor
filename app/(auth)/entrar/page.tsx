@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { LoginForm } from '@/components/auth/login-form'
 import { safeNext } from '@/lib/auth/next'
+import type { AuthErrorCode } from '@/lib/auth/types'
 
 export const metadata: Metadata = {
   title: 'Entrar',
@@ -13,12 +14,8 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string; error?: string }>
 }) {
   const { next, error } = await searchParams
-  const initialError =
-    error === 'auth'
-      ? 'Não foi possível concluir o acesso. Tente novamente.'
-      : error === 'google'
-        ? 'Não foi possível entrar com Google. Use e-mail ou tente novamente.'
-        : undefined
+  const initialErrorCode: AuthErrorCode | undefined =
+    error === 'auth' ? 'auth' : error === 'google' ? 'google' : undefined
 
-  return <LoginForm next={safeNext(next)} initialError={initialError} />
+  return <LoginForm next={safeNext(next)} initialErrorCode={initialErrorCode} />
 }
