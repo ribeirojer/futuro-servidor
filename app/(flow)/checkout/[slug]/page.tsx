@@ -12,6 +12,7 @@ import { createClient } from '@/lib/supabase/server'
 export const metadata: Metadata = {
   title: 'Finalizar matrícula',
   description: 'Finalize sua matrícula no Futuro Servidor com Pix ou cartão.',
+  robots: { index: false, follow: false },
 }
 
 export default async function CheckoutPage({

@@ -67,6 +67,8 @@ export default async function ExamPage({ params }: ExamPageProps) {
     description: `Preparatório completo para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo${pdfLabel}.`,
     image: [`${baseUrl}/brand/og.png`],
     url: `${baseUrl}/concursos/${exam.slug}`,
+    sku: exam.id,
+    inLanguage: 'pt-BR',
     brand: { '@type': 'Brand', name: brand.name },
     category: 'Curso preparatório para concurso público',
     ...(reviews.length
@@ -76,6 +78,22 @@ export default async function ExamPage({ params }: ExamPageProps) {
             ratingValue: reviewAverage.toFixed(1),
             reviewCount: reviews.length,
           },
+          review: reviews.map((review) => ({
+            '@type': 'Review',
+            ...(review.title ? { name: review.title } : {}),
+            reviewBody: review.body,
+            datePublished: review.createdAt,
+            author: {
+              '@type': 'Person',
+              name: review.authorName,
+            },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: review.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          })),
         }
       : {}),
     offers: {
@@ -84,6 +102,12 @@ export default async function ExamPage({ params }: ExamPageProps) {
       priceCurrency: 'BRL',
       price: (exam.priceCents / 100).toFixed(2),
       availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: brand.name,
+        url: baseUrl,
+      },
     },
   }
 
@@ -98,6 +122,38 @@ export default async function ExamPage({ params }: ExamPageProps) {
         text: item.answer,
       },
     })),
+  }
+
+  const courseJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: `Preparatório ${exam.title} — ${exam.role}`,
+    description: `Preparatório para ${exam.title} (${exam.role}) com ${exam.hours}h de vídeo${pdfLabel}.`,
+    url: `${baseUrl}/concursos/${exam.slug}`,
+    inLanguage: 'pt-BR',
+    educationalLevel: 'Concurso público',
+    teaches: exam.subjects,
+    provider: {
+      '@id': `${baseUrl}/#organization`,
+    },
+    hasCourseInstance: [
+      {
+        '@type': 'CourseInstance',
+        courseMode: 'online',
+        courseWorkload: `PT${exam.hours}H`,
+        location: {
+          '@type': 'VirtualLocation',
+          url: `${baseUrl}/concursos/${exam.slug}`,
+        },
+      },
+    ],
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'BRL',
+      price: (exam.priceCents / 100).toFixed(2),
+      availability: 'https://schema.org/InStock',
+      url: `${baseUrl}/concursos/${exam.slug}`,
+    },
   }
 
   const breadcrumbJsonLd = {
@@ -131,6 +187,10 @@ export default async function ExamPage({ params }: ExamPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"

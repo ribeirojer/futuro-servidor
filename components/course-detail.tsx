@@ -44,8 +44,10 @@ export function CourseDetail({
         <PageHeader
           breadcrumb={
             <nav aria-label="Breadcrumb">
-              <Link href="/catalogo">Catálogo</Link>{' '}
-              <span aria-hidden="true">/</span> <span>{exam.category}</span>
+              <Link href="/">Início</Link>{' '}
+              <span aria-hidden="true">/</span>{' '}
+              <Link href="/concursos">Concursos</Link>{' '}
+              <span aria-hidden="true">/</span> <span>{exam.title}</span>
             </nav>
           }
           kicker={`Preparatório · ${exam.board}`}

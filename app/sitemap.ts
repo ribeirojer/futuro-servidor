@@ -5,39 +5,57 @@ import { getCatalogExams } from '@/lib/catalog'
 
 const baseUrl = brand.url.replace(/\/$/, '')
 
+// Data estável para páginas institucionais. Atualize quando o conteúdo mudar.
+const institutionalUpdatedAt = new Date('2026-11-29T12:00:00-03:00')
+
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const exams = await getCatalogExams()
+  const latestExamUpdate = exams.reduce((latest, exam) => {
+    const value = exam.updatedAt ? new Date(exam.updatedAt).getTime() : 0
+    return Math.max(latest, value)
+  }, 0)
+  const latestBlogUpdate = blogPosts.reduce(
+    (latest, post) => Math.max(latest, new Date(post.publishedAt).getTime()),
+    0
+  )
+  const latestContentUpdate = new Date(
+    Math.max(
+      institutionalUpdatedAt.getTime(),
+      latestExamUpdate,
+      latestBlogUpdate
+    )
+  )
 
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date(),
+      lastModified: latestContentUpdate,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/catalogo`,
-      lastModified: new Date(),
+      lastModified: latestContentUpdate,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/concursos`,
-      lastModified: new Date(),
+      lastModified: latestContentUpdate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     ...exams.map((exam) => ({
       url: `${baseUrl}/concursos/${exam.slug}`,
-      lastModified: new Date(),
+      lastModified: exam.updatedAt ? new Date(exam.updatedAt) : institutionalUpdatedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: latestBlogUpdate ? new Date(latestBlogUpdate) : institutionalUpdatedAt,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
@@ -49,55 +67,55 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/como-produzimos`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/depoimentos`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'weekly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/sobre`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/checklist-edital`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/ajuda`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/contato`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/termos`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'yearly',
       priority: 0.2,
     },
     {
       url: `${baseUrl}/privacidade`,
-      lastModified: new Date(),
+      lastModified: institutionalUpdatedAt,
       changeFrequency: 'yearly',
       priority: 0.2,
     },

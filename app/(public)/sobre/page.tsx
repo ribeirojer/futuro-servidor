@@ -4,10 +4,11 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Check, ExternalLink, Target, Users } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
 import { SectionHeader } from '@/components/patterns/section-header'
+import { brand } from '@/lib/brand'
 import styles from './sobre.module.css'
 
 export const metadata: Metadata = {
-  title: 'Sobre o Futuro Servidor',
+  title: 'Sobre',
   description:
     'A história, os princípios e o método do Futuro Servidor, escola de concursos criada por Eduardo Ribeiro.',
   alternates: { canonical: '/sobre' },
@@ -32,8 +33,29 @@ const principles = [
 ]
 
 export default async function AboutPage() {
+  const baseUrl = brand.url.replace(/\/$/, '')
+
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Sobre o Futuro Servidor',
+    description:
+      'A história, os princípios e o método do Futuro Servidor, escola de concursos criada por Eduardo Ribeiro.',
+    url: `${baseUrl}/sobre`,
+    inLanguage: 'pt-BR',
+    mainEntity: {
+      '@id': `${baseUrl}/#organization`,
+    },
+  }
+
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <main className={styles.content}>
         <PageHeader
           kicker="Sobre o Futuro Servidor"

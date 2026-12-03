@@ -22,10 +22,27 @@ import { NewsletterForm } from '@/components/newsletter-form'
 import styles from './home.module.css'
 
 export const metadata: Metadata = {
-  title: 'Sua cadeira está esperando',
+  title: 'Preparatórios para concursos públicos',
   description:
     'Preparatórios para concursos públicos organizados pelo edital, com aulas em vídeo, materiais e uma trilha para acompanhar sua evolução até a prova.',
   alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: brand.name,
+    title: 'Preparatórios para concursos públicos — Futuro Servidor',
+    description:
+      'Preparatórios organizados pelo edital, com aulas em vídeo, materiais e acompanhamento até a prova.',
+    url: '/',
+    images: [
+      {
+        url: '/brand/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'Futuro Servidor — preparatórios para concursos públicos',
+      },
+    ],
+  },
 }
 
 const heroMethod = [
@@ -93,14 +110,17 @@ const faqs = [
   },
 ]
 
-const jsonLd = {
+const faqJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: brand.name,
-  url: brand.url,
-  description: brand.description,
-  slogan: brand.tagline,
-  email: brand.supportEmail,
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
 }
 
 function ChairLarge({
@@ -175,7 +195,9 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <div className={styles.page}>
         <main>

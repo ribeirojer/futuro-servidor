@@ -46,9 +46,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${brand.name} — Preparação para Concursos Públicos`,
-    description: brand.description,
-    images: ['/brand/og.png'],
   },
   icons: {
     icon: [
@@ -77,6 +74,62 @@ export const viewport: Viewport = {
   ],
 }
 
+const baseUrl = brand.url.replace(/\/$/, '')
+
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${baseUrl}/#organization`,
+      name: brand.name,
+      alternateName: brand.wordmark,
+      url: baseUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${baseUrl}/brand/monogram-512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${baseUrl}/brand/og.png`,
+      description: brand.description,
+      slogan: brand.tagline,
+      email: brand.supportEmail,
+      areaServed: {
+        '@type': 'Country',
+        name: 'Brasil',
+      },
+      knowsLanguage: 'pt-BR',
+      founder: {
+        '@type': 'Person',
+        name: 'Eduardo Ribeiro',
+        jobTitle: 'Fundador e desenvolvedor',
+        url: `${baseUrl}/sobre`,
+        sameAs: ['https://github.com/ribeirojer'],
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: brand.supportEmail,
+        url: `${baseUrl}/contato`,
+        availableLanguage: ['pt-BR'],
+      },
+      publishingPrinciples: `${baseUrl}/como-produzimos`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      url: baseUrl,
+      name: brand.name,
+      description: brand.description,
+      inLanguage: 'pt-BR',
+      publisher: {
+        '@id': `${baseUrl}/#organization`,
+      },
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -85,6 +138,12 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${lexend.variable} ${newsreader.variable}`}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

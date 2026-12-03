@@ -9,6 +9,7 @@ import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: 'Acompanhar pedido',
+  robots: { index: false, follow: false },
 }
 
 export default async function OrderPage({

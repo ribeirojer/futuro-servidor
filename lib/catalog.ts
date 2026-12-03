@@ -34,6 +34,7 @@ type CatalogRow = {
   mock_count: number
   includes: unknown
   display_order: number
+  updated_at: string
   exams: ExamRow | ExamRow[] | null
   courses: CourseRow[] | null
 }
@@ -82,6 +83,7 @@ export async function getCatalogExams(
           mock_count,
           includes,
           display_order,
+          updated_at,
           exams!inner ( title, board, role_title, salary_cents, status, category ),
           courses ( title, order_index )
         `
@@ -93,7 +95,7 @@ export async function getCatalogExams(
     if (error) throw error
     if (!data?.length) return fallback ? demoExams : []
 
-    const mapped = data.map(row => {
+    const mapped = data.map((row): CatalogExam | null => {
       const exam = Array.isArray(row.exams) ? row.exams[0] : row.exams
       if (!exam) return null
 
@@ -121,6 +123,7 @@ export async function getCatalogExams(
         compareAtCents: compareCents,
         installments: row.installments,
         accessDays: row.access_days ?? 365,
+        updatedAt: row.updated_at,
         iconName: iconFor(exam),
         subjects,
         includes: includesFromJson(row.includes),

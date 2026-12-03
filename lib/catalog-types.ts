@@ -21,6 +21,7 @@ export type CatalogExam = {
   compareAtCents: number
   installments: number
   accessDays: number
+  updatedAt?: string
   iconName: CatalogIconName
   subjects: string[]
   includes: string[]

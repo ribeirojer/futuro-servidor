@@ -3,7 +3,7 @@ import styles from './page-loading.module.css'
 
 export function PageLoading() {
   return (
-    <main className={styles.page} role="status" aria-live="polite">
+    <div className={styles.page} role="status" aria-live="polite">
       <span className="ds-sr-only">Carregando página…</span>
       <div className={styles.content} aria-hidden="true">
         <div className={styles.header}>
@@ -17,6 +17,6 @@ export function PageLoading() {
           <CourseCardSkeleton />
         </div>
       </div>
-    </main>
+    </div>
   )
 }

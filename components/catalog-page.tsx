@@ -53,7 +53,7 @@ export function CatalogPage({ exams = demoExams }: { exams?: CatalogExam[] }) {
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <span className={styles.eyebrow}>
@@ -188,6 +188,6 @@ export function CatalogPage({ exams = demoExams }: { exams?: CatalogExam[] }) {
           />
         )}
       </section>
-    </main>
+    </div>
   )
 }
