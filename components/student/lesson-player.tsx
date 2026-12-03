@@ -47,6 +47,22 @@ export function LessonPlayer({
   const lastSavedRef = useRef(initialPosition)
   const lastReportedRef = useRef(initialPosition)
   const seekedRef = useRef(false)
+  const touchedLessonRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (!hasAccess || touchedLessonRef.current === lessonId) return
+    touchedLessonRef.current = lessonId
+
+    void fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lessonId,
+        positionSeconds: Math.max(0, Math.round(initialPosition)),
+        completed: false,
+      }),
+    }).catch(() => undefined)
+  }, [hasAccess, initialPosition, lessonId])
 
   useEffect(() => {
     if (!streamUid || !streamConfigured || !hasAccess) {

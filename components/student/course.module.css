@@ -54,7 +54,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 9px;
 }
 
 .progressTop strong {
@@ -65,20 +64,6 @@
 .progressTop span {
   color: var(--ds-text-subtle);
   font-size: 8px;
-}
-
-.progressTrack {
-  height: 6px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--ds-border);
-}
-
-.progressFill {
-  display: block;
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--ds-primary-strong), var(--ds-primary));
 }
 
 .progressCaption {

@@ -63,10 +63,6 @@ export function LessonView({
         .sort((a, b) => a.order_index - b.order_index)
     )
   const currentIndex = flatLessons.findIndex((item) => item.id === lesson.id)
-  const coursePercent =
-    currentIndex >= 0 && flatLessons.length
-      ? Math.round(((currentIndex + 1) / flatLessons.length) * 100)
-      : 0
   const status = completed ? 'completed' : position > 0 ? 'in-progress' : 'not-started'
 
   return (
@@ -153,10 +149,7 @@ export function LessonView({
       progress={
         <div>
           <span className="ds-kicker">Progresso do curso</span>
-          <div className="ds-progress" style={{ marginTop: 10 }}>
-            <span style={{ width: `${coursePercent}%` }} />
-          </div>
-          <p className="ds-hint" style={{ marginTop: 8 }}>
+          <p className="ds-hint" style={{ marginTop: 10 }}>
             Aula {Math.max(1, currentIndex + 1)} de {flatLessons.length}
           </p>
         </div>

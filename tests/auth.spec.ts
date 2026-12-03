@@ -58,7 +58,9 @@ test.describe('fluxo de autenticação', () => {
     await page.getByRole('button', { name: /^Entrar$/ }).click()
 
     await expect(page).toHaveURL(/\/app$/, { timeout: 15_000 })
-    await expect(page.getByRole('heading', { name: 'Sala de estudos' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: /Bom dia|Boa tarde|Boa noite/ })
+    ).toBeVisible()
     await expect(page.getByText('Aluno E2E').first()).toBeVisible()
 
     await page.goto('/checkout/tj-sp-escrevente-completo')

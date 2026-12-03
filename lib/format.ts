@@ -9,6 +9,10 @@ export function formatInstallment(cents: number, installments: number) {
   return `${installments}x de ${formatBRL(Math.round(cents / installments))}`
 }
 
+export function formatCount(count: number, singular: string, plural: string) {
+  return `${count} ${count === 1 ? singular : plural}`
+}
+
 export function formatDuration(seconds: number) {
   if (!seconds) return '0 min'
 

@@ -13,7 +13,7 @@ import { StudentShell } from '@/components/student/student-shell'
 import { CourseReviewForm } from '@/components/student/course-review-form'
 import type { ExistingProductReview } from '@/components/student/course-review-form'
 import { requireUser } from '@/lib/auth/session'
-import { formatDuration } from '@/lib/format'
+import { formatCount, formatDuration } from '@/lib/format'
 import { isEntitlementActive } from '@/lib/payments/entitlement'
 import { createClient } from '@/lib/supabase/server'
 import styles from '@/components/student/course.module.css'
@@ -202,9 +202,6 @@ export default async function CoursePage({
     progressRows.filter(row => row.completed_at).map(row => row.lesson_id)
   )
   const completedCount = lessons.filter(lesson => completedIds.has(lesson.id)).length
-  const percent = lessons.length
-    ? Math.round((completedCount / lessons.length) * 100)
-    : 0
   const continueLesson =
     lessons.find(lesson => !completedIds.has(lesson.id)) ?? lessons[0] ?? null
 
@@ -224,8 +221,9 @@ export default async function CoursePage({
           <h1 className={styles.title}>{course.title}</h1>
           <div className={styles.meta}>
             <span>
-              <BookOpen size={13} aria-hidden="true" /> {modules.length} módulos ·{' '}
-              {lessons.length} aulas
+              <BookOpen size={13} aria-hidden="true" />{' '}
+              {formatCount(modules.length, 'módulo', 'módulos')} ·{' '}
+              {formatCount(lessons.length, 'aula', 'aulas')}
             </span>
             <span>
               <Clock3 size={13} aria-hidden="true" />{' '}
@@ -237,18 +235,19 @@ export default async function CoursePage({
 
         <div className={styles.progressBox}>
           <div className={styles.progressTop}>
-            <strong>{percent}%</strong>
+            <strong>
+              {completedCount}/{lessons.length}
+            </strong>
             <span>
-              {completedCount}/{lessons.length} aulas
+              {lessons.length === 1 ? 'aula concluída' : 'aulas concluídas'}
             </span>
           </div>
-          <div className={styles.progressTrack}>
-            <span className={styles.progressFill} style={{ width: `${percent}%` }} />
-          </div>
           <p className={styles.progressCaption}>
-            {completedCount === lessons.length && lessons.length > 0
-              ? 'Curso concluído. Hora de revisar.'
-              : 'Seu progresso fica salvo automaticamente.'}
+            {lessons.length === 0
+              ? 'Conteúdo em preparação.'
+              : completedCount === lessons.length
+                ? 'Curso concluído. Hora de revisar.'
+                : 'Seu progresso fica salvo automaticamente.'}
           </p>
           {continueLesson && (
             <Link
@@ -256,7 +255,11 @@ export default async function CoursePage({
               className={styles.continue}
             >
               <PlayCircle size={14} aria-hidden="true" />{' '}
-              {completedCount > 0 ? 'Continuar de onde parei' : 'Começar o curso'}
+              {completedCount === lessons.length && lessons.length > 0
+                ? 'Revisar curso'
+                : completedCount > 0
+                  ? 'Continuar de onde parei'
+                  : 'Começar o curso'}
             </Link>
           )}
         </div>
@@ -269,7 +272,7 @@ export default async function CoursePage({
               <strong>
                 {String(moduleIndex + 1).padStart(2, '0')} · {module.title}
               </strong>
-              <span>{module.lessons.length} aulas</span>
+              <span>{formatCount(module.lessons.length, 'aula', 'aulas')}</span>
             </header>
             <div className={styles.lessonList}>
               {module.lessons.map(lesson => {

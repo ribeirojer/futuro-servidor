@@ -27,15 +27,30 @@ type Section =
   | 'seguranca'
   | 'perfil'
 
-const navItems: Array<{ id: Section; label: string; href: string; icon: typeof BookOpen }> = [
-  { id: 'sala', label: 'Sala de estudos', href: '/app', icon: BookOpen },
-  { id: 'pacotes', label: 'Meus pacotes', href: '/app/meus-pacotes', icon: Home },
-  { id: 'materiais', label: 'Materiais', href: '/app/materiais', icon: FileText },
-  { id: 'pedidos', label: 'Pedidos', href: '/app/pedidos', icon: ReceiptText },
-  { id: 'notificacoes', label: 'Notificações', href: '/app/notificacoes', icon: Bell },
-  { id: 'suporte', label: 'Suporte', href: '/app/suporte', icon: LifeBuoy },
-  { id: 'seguranca', label: 'Segurança', href: '/app/seguranca', icon: ShieldCheck },
-  { id: 'perfil', label: 'Meu perfil', href: '/app/perfil', icon: UserRound },
+type NavItem = { id: Section; label: string; href: string; icon: typeof BookOpen }
+
+const navGroups: Array<{ label: string; items: NavItem[] }> = [
+  {
+    label: 'Estudar',
+    items: [
+      { id: 'sala', label: 'Sala de estudos', href: '/app', icon: BookOpen },
+      { id: 'pacotes', label: 'Meus pacotes', href: '/app/meus-pacotes', icon: Home },
+      { id: 'materiais', label: 'Materiais', href: '/app/materiais', icon: FileText },
+    ],
+  },
+  {
+    label: 'Minha conta',
+    items: [
+      { id: 'pedidos', label: 'Pedidos', href: '/app/pedidos', icon: ReceiptText },
+      { id: 'notificacoes', label: 'Notificações', href: '/app/notificacoes', icon: Bell },
+      { id: 'perfil', label: 'Meu perfil', href: '/app/perfil', icon: UserRound },
+      { id: 'seguranca', label: 'Segurança', href: '/app/seguranca', icon: ShieldCheck },
+    ],
+  },
+  {
+    label: 'Ajuda',
+    items: [{ id: 'suporte', label: 'Suporte', href: '/app/suporte', icon: LifeBuoy }],
+  },
 ]
 
 export function StudentShell({
@@ -62,7 +77,7 @@ export function StudentShell({
       .join('')
       .toUpperCase() || 'FS'
 
-  const nav = navItems.map(item => {
+  const renderNavItem = (item: NavItem) => {
     const Icon = item.icon
     return (
       <Link
@@ -74,7 +89,7 @@ export function StudentShell({
         <span>{item.label}</span>
       </Link>
     )
-  })
+  }
 
   return (
     <div className={styles.shell}>
@@ -89,10 +104,16 @@ export function StudentShell({
           </span>
         </Link>
 
-        <span className={styles.navLabel}>MINHA ÁREA</span>
-        <nav className={styles.nav} aria-label="Área do aluno">
-          {nav}
-        </nav>
+        <div className={styles.navGroups}>
+          {navGroups.map((group) => (
+            <div key={group.label} className={styles.navGroup}>
+              <span className={styles.navLabel}>{group.label}</span>
+              <nav className={styles.nav} aria-label={`Área do aluno — ${group.label}`}>
+                {group.items.map(renderNavItem)}
+              </nav>
+            </div>
+          ))}
+        </div>
 
         <div className={styles.sidebarBottom}>
           <Link href="/app/perfil" className={styles.profile}>
@@ -130,7 +151,12 @@ export function StudentShell({
         </header>
 
         <nav className={styles.mobileNav} aria-label="Área do aluno no celular">
-          {nav}
+          {navGroups.map((group) => (
+            <div key={group.label} className={styles.mobileGroup}>
+              <span className={styles.mobileGroupLabel}>{group.label}</span>
+              {group.items.map(renderNavItem)}
+            </div>
+          ))}
         </nav>
 
         <main className={styles.content}>{children}</main>
