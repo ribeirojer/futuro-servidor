@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useActionState, useId } from 'react'
-import { ArrowRight, Loader2, Mail } from 'lucide-react'
+import { ArrowRight, Check, Loader2, Mail } from 'lucide-react'
 import { subscribeNewsletterAction } from '@/lib/newsletter/actions'
 import type { NewsletterActionState } from '@/lib/newsletter/types'
 import styles from './newsletter-form.module.css'
@@ -10,27 +10,49 @@ import styles from './newsletter-form.module.css'
 type NewsletterFormProps = {
   source: 'home' | 'blog'
   headingLevel?: 2 | 3
+  variant?: 'default' | 'blog'
 }
 
-export function NewsletterForm({ source, headingLevel = 2 }: NewsletterFormProps) {
+export function NewsletterForm({
+  source,
+  headingLevel = 2,
+  variant = 'default',
+}: NewsletterFormProps) {
   const [state, formAction, pending] = useActionState<NewsletterActionState, FormData>(
     subscribeNewsletterAction,
     {}
   )
   const id = useId()
   const Heading = headingLevel === 3 ? 'h3' : 'h2'
+  const isBlog = variant === 'blog'
 
   return (
     <section className={styles.newsletter} aria-labelledby={`${id}-title`}>
       <div className={styles.copy}>
-        <span className={styles.kicker}>Aviso de edital</span>
+        <span className={styles.kicker}>{isBlog ? 'Material gratuito' : 'Aviso de edital'}</span>
         <Heading id={`${id}-title`} className={styles.title}>
-          Receba o próximo edital e o checklist.
+          {isBlog
+            ? 'Seu próximo edital pode virar um plano.'
+            : 'Receba o próximo edital e o checklist.'}
         </Heading>
         <p className={styles.text}>
-          Um e-mail quando sair um edital que importa e o checklist para transformar o
-          documento em um plano de estudo. Sem spam.
+          {isBlog
+            ? 'Receba o checklist para analisar o edital, o roteiro para organizar disciplinas e o planejamento inicial de estudos.'
+            : 'Um e-mail quando sair um edital que importa e o checklist para transformar o documento em um plano de estudo. Sem spam.'}
         </p>
+        {isBlog ? (
+          <ul className={styles.materialsList}>
+            <li>
+              <Check size={13} aria-hidden="true" /> Checklist para analisar um edital
+            </li>
+            <li>
+              <Check size={13} aria-hidden="true" /> Roteiro para organizar disciplinas
+            </li>
+            <li>
+              <Check size={13} aria-hidden="true" /> Planejamento inicial de estudos
+            </li>
+          </ul>
+        ) : null}
       </div>
 
       {state.success ? (
@@ -72,7 +94,8 @@ export function NewsletterForm({ source, headingLevel = 2 }: NewsletterFormProps
                 </>
               ) : (
                 <>
-                  Receber o checklist <ArrowRight size={14} aria-hidden="true" />
+                  {isBlog ? 'Receber meu checklist' : 'Receber o checklist'}{' '}
+                  <ArrowRight size={14} aria-hidden="true" />
                 </>
               )}
             </button>

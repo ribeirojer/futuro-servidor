@@ -1,0 +1,205 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--ds-motion-fast) var(--ds-ease-standard),
+    background var(--ds-motion-fast) var(--ds-ease-standard),
+    transform var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.card:hover {
+  border-color: var(--ds-border-strong);
+  background: var(--ds-surface-raised);
+  transform: translateY(-2px);
+}
+
+.visual {
+  --blog-accent: var(--ds-accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 154px;
+  overflow: hidden;
+  padding: 18px;
+  border-bottom: 1px solid var(--ds-border);
+  background:
+    radial-gradient(
+      circle at 88% 0%,
+      color-mix(in srgb, var(--blog-accent) 22%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(150deg, var(--fs-navy-850), var(--fs-navy-950) 78%);
+}
+
+.visual[data-category='Concursos'] {
+  --blog-accent: var(--ds-primary);
+}
+
+.visual[data-category='Método'] {
+  --blog-accent: var(--ds-accent);
+}
+
+.visual[data-category='Planejamento'] {
+  --blog-accent: var(--ds-success);
+}
+
+.visual[data-category='Por dentro'] {
+  --blog-accent: var(--ds-warning);
+}
+
+.visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ds-text) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ds-text) 6%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 30% 30%, #000, transparent 78%);
+  pointer-events: none;
+}
+
+.visualTop,
+.visualFoot {
+  position: relative;
+  z-index: 1;
+  color: var(--ds-text-subtle);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.visualIndex {
+  position: relative;
+  z-index: 1;
+  color: var(--ds-text-strong);
+  font-size: 54px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.visualLine {
+  position: absolute;
+  right: 22px;
+  bottom: 28px;
+  left: 22px;
+  z-index: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--blog-accent) 60%, transparent);
+}
+
+.visualFoot {
+  color: var(--blog-accent);
+}
+
+.visualMark {
+  position: absolute;
+  right: 8px;
+  bottom: -12px;
+  width: 92px;
+  height: 92px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ds-text-subtle);
+  font-size: 10px;
+}
+
+.category {
+  color: var(--ds-text-muted);
+  font-weight: 600;
+}
+
+.category::after {
+  content: '·';
+  margin-left: 8px;
+  color: var(--ds-text-subtle);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-text-strong);
+  font-size: 21px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--ds-primary);
+  font-size: 12px;
+  font-weight: var(--ds-weight-semibold);
+}
+
+.foot svg {
+  transition: transform var(--ds-motion-fast) var(--ds-ease-standard);
+}
+
+.card:hover .foot svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .visual {
+    min-height: 132px;
+  }
+
+  .visualIndex {
+    font-size: 44px;
+  }
+
+  .title {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .foot svg {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

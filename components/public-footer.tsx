@@ -32,7 +32,7 @@ export function PublicFooter({ isAuthenticated }: PublicFooterProps) {
             <strong>Estudar</strong>
             <Link href="/catalogo">Preparatórios</Link>
             <Link href="/concursos">Concursos</Link>
-            <Link href="/blog">Blog</Link>
+            <Link href="/blog">Conhecimento</Link>
             <Link href="/#por-dentro">Por dentro</Link>
             <Link href="/checklist-edital">Checklist do edital</Link>
             <Link href="/#como-funciona">Como funciona</Link>

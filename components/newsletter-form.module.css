@@ -54,6 +54,30 @@
   line-height: var(--ds-leading-relaxed);
 }
 
+.materialsList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-normal);
+  list-style: none;
+}
+
+.materialsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.materialsList svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ds-accent);
+}
+
 .form {
   display: flex;
   flex-direction: column;

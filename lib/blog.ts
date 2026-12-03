@@ -1,4 +1,4 @@
-export type BlogCategory = 'Concursos' | 'Método' | 'Bastidores'
+import type { BlogCategory } from './blog-taxonomy'
 
 export type BlogSection = {
   id: string
@@ -21,6 +21,8 @@ export type BlogPost = {
   readingMinutes: number
   author: string
   featured?: boolean
+  coverLabel?: string
+  relatedExamSlug?: string
   sections: BlogSection[]
   sources: BlogSource[]
 }
@@ -36,6 +38,8 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 6,
     author: 'Redação Futuro Servidor',
     featured: true,
+    coverLabel: 'SEE-SP',
+    relatedExamSlug: 'see-sp-pefm-completo',
     sections: [
       {
         id: 'quatro-etapas',
@@ -118,6 +122,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: '2026-11-29T12:00:00-03:00',
     readingMinutes: 5,
     author: 'Redação Futuro Servidor',
+    relatedExamSlug: 'see-sp-pefm-completo',
     sections: [
       {
         id: 'comando',
@@ -173,7 +178,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Como montar uma rotina de estudo que caiba na semana',
     excerpt:
       'Blocos curtos, revisão espaçada e prática de questões: um jeito de organizar a preparação sem depender de dias perfeitos.',
-    category: 'Método',
+    category: 'Planejamento',
     publishedAt: '2026-11-29T12:00:00-03:00',
     readingMinutes: 4,
     author: 'Redação Futuro Servidor',
@@ -214,7 +219,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Como produzimos aulas com IA sem terceirizar a verdade',
     excerpt:
       'O roteiro nasce de uma fonte, passa por revisão e só então vira voz, slide e vídeo. Entenda o processo que estamos construindo.',
-    category: 'Bastidores',
+    category: 'Por dentro',
     publishedAt: '2026-11-29T12:00:00-03:00',
     readingMinutes: 4,
     author: 'Redação Futuro Servidor',

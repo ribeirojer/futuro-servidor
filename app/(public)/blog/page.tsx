@@ -1,33 +1,34 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BookOpen, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Landmark, ListChecks, Sparkles } from 'lucide-react'
 import { PageHeader } from '@/components/patterns/page-header'
-import { SectionHeader } from '@/components/patterns/section-header'
 import { EmptyState } from '@/components/patterns/state-panel'
+import { BlogExplorer } from './blog-explorer'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { brand } from '@/lib/brand'
 import { blogPosts, featuredBlogPost } from '@/lib/blog'
 import styles from './blog.module.css'
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Conhecimento',
   description:
-    'Guias de estudo, concursos e bastidores da produção de conteúdo do Futuro Servidor.',
+    'Guias, análises e ferramentas para transformar a preparação para concursos em um plano concreto.',
   alternates: { canonical: '/blog' },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
     siteName: brand.name,
-    title: 'Blog — Futuro Servidor',
+    title: 'Conhecimento — Futuro Servidor',
     description:
-      'Guias de estudo, concursos e bastidores da produção de conteúdo do Futuro Servidor.',
+      'Guias, análises e ferramentas para transformar a preparação para concursos em um plano concreto.',
     url: '/blog',
     images: [
       {
         url: '/brand/og.png',
         width: 1200,
         height: 630,
-        alt: 'Blog — Futuro Servidor',
+        alt: 'Conhecimento — Futuro Servidor',
       },
     ],
   },
@@ -43,14 +44,23 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
 export default async function BlogPage() {
   const baseUrl = brand.url.replace(/\/$/, '')
   const featured = featuredBlogPost
-  const rest = blogPosts.filter((post) => post.slug !== featured.slug)
+  const cardPosts = blogPosts.map(
+    ({ slug, title, excerpt, category, readingMinutes, publishedAt }) => ({
+      slug,
+      title,
+      excerpt,
+      category,
+      readingMinutes,
+      publishedAt,
+    })
+  )
 
   const blogJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: `Blog — ${brand.name}`,
+    name: `Conhecimento — ${brand.name}`,
     description:
-      'Guias de estudo, concursos e bastidores da produção de conteúdo do Futuro Servidor.',
+      'Guias, análises e ferramentas para transformar a preparação para concursos em um plano concreto.',
     url: `${baseUrl}/blog`,
     blogPost: blogPosts.map((post) => ({
       '@type': 'BlogPosting',
@@ -72,88 +82,60 @@ export default async function BlogPage() {
       />
       <main className={styles.content}>
         <PageHeader
-          kicker="Blog"
-          title="Estudo com direção."
-          description="Guias para entender o edital, organizar a rotina e estudar com critério. Também abrimos os bastidores de como o conteúdo é produzido."
+          kicker="Conhecimento"
+          title="Estude com direção."
+          description="Guias, análises e ferramentas para transformar sua preparação em um plano concreto."
           meta={
             <span>
-              {blogPosts.length} {blogPosts.length === 1 ? 'artigo' : 'artigos'}
+              {blogPosts.length} {blogPosts.length === 1 ? 'artigo' : 'artigos'} · 4 assuntos
             </span>
           }
           actions={
-            <Link href="/como-produzimos" className="ds-button ds-button--secondary">
-              Como produzimos
+            <Link href="#materiais" className="ds-button ds-button--secondary">
+              Materiais gratuitos
             </Link>
           }
         />
 
-        {blogPosts.length === 0 ? (
-          <div className={styles.empty}>
-            <EmptyState
-              icon={<BookOpen size={20} aria-hidden="true" />}
-              title="Os primeiros artigos estão em produção."
-              description="Enquanto isso, conheça os preparatórios disponíveis."
-              action={
-                <Link href="/catalogo" className="ds-button ds-button--primary ds-button--sm">
-                  Ver preparatórios <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              }
-            />
-          </div>
-        ) : (
+        {featured ? (
           <>
-            <section className={styles.featuredSection} aria-label="Artigo em destaque">
-              <SectionHeader
-                kicker="Em destaque"
-                title="Comece por aqui."
-                description="O artigo que ajuda a entender o momento atual."
-              />
+            <section className={styles.featuredSection} aria-labelledby="destaque-title">
+              <div className={styles.featuredHead}>
+                <span className="ds-kicker">Destaque editorial</span>
+                <span className={styles.featuredHeadNote}>Seleção da redação</span>
+              </div>
+
               <Link href={`/blog/${featured.slug}`} className={styles.featured}>
-                <span className={styles.category}>{featured.category}</span>
-                <h2>{featured.title}</h2>
-                <p>{featured.excerpt}</p>
-                <span className={styles.meta}>
-                  {dateFormatter.format(new Date(featured.publishedAt))} ·{' '}
-                  {featured.readingMinutes} min de leitura
-                </span>
-                <span className={styles.readMore}>
-                  Ler artigo <ArrowRight size={14} aria-hidden="true" />
-                </span>
+                <div className={styles.featuredCopy}>
+                  <div className={styles.featuredMeta}>
+                    <span className={styles.category}>{featured.category}</span>
+                    <span>{dateFormatter.format(new Date(featured.publishedAt))}</span>
+                    <span>{featured.readingMinutes} min de leitura</span>
+                  </div>
+                  <h2 id="destaque-title">{featured.title}</h2>
+                  <p>{featured.excerpt}</p>
+                  <span className={styles.readMore}>
+                    Ler artigo <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+
+                <div className={styles.featuredCover} aria-hidden="true">
+                  <span className={styles.coverTop}>Edital em foco</span>
+                  <strong className={styles.coverLabel}>{featured.coverLabel ?? 'Destaque'}</strong>
+                  <span className={styles.coverLine} />
+                  <span className={styles.coverFoot}>{featured.category}</span>
+                  <Image
+                    src="/brand/mark-dark.svg"
+                    alt=""
+                    width={150}
+                    height={150}
+                    className={styles.coverMark}
+                  />
+                </div>
               </Link>
             </section>
 
-            <section className={styles.listSection} aria-label="Outros artigos">
-              <SectionHeader
-                title="Outros artigos"
-                description="Método, concursos e decisões de produção."
-                meta={
-                  <span>
-                    {rest.length} {rest.length === 1 ? 'artigo' : 'artigos'}
-                  </span>
-                }
-              />
-
-              {rest.length === 0 ? (
-                <p className={styles.note}>Novos artigos em breve.</p>
-              ) : (
-                <div className={styles.grid}>
-                  {rest.map((post) => (
-                    <Link key={post.slug} href={`/blog/${post.slug}`} className={styles.card}>
-                      <span className={styles.category}>{post.category}</span>
-                      <h3>{post.title}</h3>
-                      <p>{post.excerpt}</p>
-                      <span className={styles.cardFoot}>
-                        <span>
-                          {dateFormatter.format(new Date(post.publishedAt))} ·{' '}
-                          {post.readingMinutes} min
-                        </span>
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </section>
+            <BlogExplorer posts={cardPosts} excludeSlug={featured.slug} />
 
             <section className={styles.transparency}>
               <span className={styles.transparencyIcon}>
@@ -169,9 +151,51 @@ export default async function BlogPage() {
               </div>
             </section>
           </>
+        ) : (
+          <div className={styles.empty}>
+            <EmptyState
+              icon={<BookOpen size={20} aria-hidden="true" />}
+              title="Os primeiros artigos estão em produção."
+              description="Enquanto isso, conheça os preparatórios disponíveis."
+              action={
+                <Link href="/catalogo" className="ds-button ds-button--primary ds-button--sm">
+                  Ver preparatórios <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              }
+            />
+          </div>
         )}
 
-        <NewsletterForm source="blog" headingLevel={2} />
+        <section id="materiais" className={styles.materials} aria-labelledby="materiais-title">
+          <div className={styles.materialsCopy}>
+            <span className="ds-kicker">Materiais gratuitos</span>
+            <h2 id="materiais-title">Ferramentas para a próxima etapa.</h2>
+            <p>
+              Checklists, guias de concursos e preparatórios para transformar leitura em
+              estudo aplicado.
+            </p>
+          </div>
+
+          <div className={styles.materialLinks}>
+            <Link href="/checklist-edital" className={styles.materialLink}>
+              <ListChecks size={18} aria-hidden="true" />
+              <strong>Checklist do edital</strong>
+              <span>Transforme o documento em um plano de estudo.</span>
+            </Link>
+            <Link href="/concursos" className={styles.materialLink}>
+              <Landmark size={18} aria-hidden="true" />
+              <strong>Guias de concursos</strong>
+              <span>Cargo, banca, disciplinas e caminhos de preparação.</span>
+            </Link>
+            <Link href="/catalogo" className={styles.materialLink}>
+              <BookOpen size={18} aria-hidden="true" />
+              <strong>Preparatórios</strong>
+              <span>Aulas, materiais e trilha organizados pelo edital.</span>
+            </Link>
+          </div>
+        </section>
+
+        <NewsletterForm source="blog" headingLevel={2} variant="blog" />
       </main>
     </div>
   )

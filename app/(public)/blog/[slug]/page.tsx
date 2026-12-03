@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
+import { BlogCard } from '@/components/blog-card'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/patterns/page-header'
 import { brand } from '@/lib/brand'
 import { blogPosts, getBlogPost } from '@/lib/blog'
+import { getCatalogExamPage } from '@/lib/catalog'
 import styles from './post.module.css'
 
 type PostPageProps = {
@@ -68,6 +70,17 @@ export default async function BlogPostPage({ params }: PostPageProps) {
   if (!post) notFound()
 
   const baseUrl = brand.url.replace(/\/$/, '')
+  const relatedExam = post.relatedExamSlug
+    ? (await getCatalogExamPage(post.relatedExamSlug)).exam
+    : null
+  const relatedPosts = blogPosts
+    .filter((item) => item.slug !== post.slug)
+    .sort(
+      (a, b) =>
+        Number(b.category === post.category) - Number(a.category === post.category)
+    )
+    .slice(0, 2)
+  const isBehindTheScenes = post.category === 'Por dentro'
 
   const postJsonLd = {
     '@context': 'https://schema.org',
@@ -105,7 +118,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Blog',
+        name: 'Conhecimento',
         item: `${baseUrl}/blog`,
       },
       {
@@ -132,7 +145,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           breadcrumb={
             <nav aria-label="Breadcrumb">
               <Link href="/">Início</Link> <span aria-hidden="true">/</span>{' '}
-              <Link href="/blog">Blog</Link> <span aria-hidden="true">/</span>{' '}
+              <Link href="/blog">Conhecimento</Link> <span aria-hidden="true">/</span>{' '}
               <span>{post.category}</span>
             </nav>
           }
@@ -213,17 +226,74 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             ) : null}
 
             <section className={styles.asideCta} aria-labelledby="post-cta-title">
-              <span className="ds-kicker">Próximo passo</span>
-              <h2 id="post-cta-title">Transforme leitura em preparação.</h2>
-              <p>Escolha o concurso e veja o preparatório disponível.</p>
-              <Link href="/catalogo" className="ds-button ds-button--primary ds-button--sm">
-                Ver preparatórios <ArrowRight size={14} aria-hidden="true" />
-              </Link>
+              {relatedExam ? (
+                <>
+                  <span className="ds-kicker">Continue sua preparação</span>
+                  <h2 id="post-cta-title">{relatedExam.title}</h2>
+                  <p>
+                    {relatedExam.role}. Organize os estudos com um preparatório estruturado
+                    para o conteúdo do edital.
+                  </p>
+                  <Link
+                    href={`/concursos/${relatedExam.slug}`}
+                    className="ds-button ds-button--primary ds-button--sm"
+                  >
+                    Conhecer preparatório <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link href="/checklist-edital" className={styles.asideLink}>
+                    Checklist do edital
+                  </Link>
+                </>
+              ) : isBehindTheScenes ? (
+                <>
+                  <span className="ds-kicker">Por dentro</span>
+                  <h2 id="post-cta-title">Entenda como produzimos.</h2>
+                  <p>
+                    Veja o pipeline editorial por trás das aulas, das fontes e da revisão
+                    técnica.
+                  </p>
+                  <Link href="/como-produzimos" className="ds-button ds-button--primary ds-button--sm">
+                    Conhecer o processo <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link href="/catalogo" className={styles.asideLink}>
+                    Ver preparatórios
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <span className="ds-kicker">Material gratuito</span>
+                  <h2 id="post-cta-title">Transforme leitura em plano.</h2>
+                  <p>
+                    Use o checklist para transformar o edital em prioridades, disciplinas e
+                    próximos passos.
+                  </p>
+                  <Link href="/checklist-edital" className="ds-button ds-button--primary ds-button--sm">
+                    Abrir checklist <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link href="/catalogo" className={styles.asideLink}>
+                    Ver preparatórios
+                  </Link>
+                </>
+              )}
             </section>
           </aside>
         </div>
 
-        <NewsletterForm source="blog" headingLevel={2} />
+        {relatedPosts.length ? (
+          <section className={styles.related} aria-labelledby="related-title">
+            <div className={styles.relatedHead}>
+              <span className="ds-kicker">Continue lendo</span>
+              <h2 id="related-title">Outros caminhos.</h2>
+            </div>
+            <div className={styles.relatedGrid}>
+              {relatedPosts.map((relatedPost, index) => (
+                <BlogCard key={relatedPost.slug} post={relatedPost} index={index} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <NewsletterForm source="blog" headingLevel={2} variant="blog" />
       </main>
     </div>
   )
